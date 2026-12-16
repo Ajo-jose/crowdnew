@@ -1,0 +1,25 @@
+# Crowd website
+
+Home v3 of thisiscrowd.com. Vanilla HTML, CSS and JS. No build step.
+
+- `index.html` is the home page. `site.css` holds its styles. `a/` holds fonts, logos, images, video.
+- `components/` holds the reusable pieces. Load order on every page:
+
+```html
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="components/components.css">
+<script src="components/site-data.js"></script>
+<script src="components/crowd-nav.js"></script>
+<script src="components/crowd-footer.js"></script>
+<script src="components/crowd-logo-wall.js"></script>
+```
+
+| Element | Use |
+|---|---|
+| `<crowd-nav home="#hero">` | Navbar: letter-roll links, frosted strip on scroll, mobile pill and sheet |
+| `<crowd-footer>` | Footer. Add `globe` on pages that run the office globe (Home) |
+| `<crowd-logo-wall heading="Brands … <b>impact</b>" columns="5">` | Marquee headline and client logo tiles with pointer glow |
+
+Links, tagline, legal text, socials and logos live in `components/site-data.js`. See `components/index.html` for a demo.
+
+Home keeps its own tile-mosaic logo wall (driven by the page's WebGL mosaic). `<crowd-logo-wall>` is the standalone version for inner pages.
