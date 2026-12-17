@@ -25,7 +25,6 @@
 .rlx-b{margin:0 0 clamp(20px,3.4vh,34px);max-width:44ch;font-size:clamp(15px,min(1.15vw,2.4vh),18px);line-height:1.5;color:#c9c9c9}
 .rlx-go,.rle-b{white-space:nowrap}.rlx-go svg,.rle-b svg{width:14px;height:14px;flex:none}
 .rlx-go:hover{background:#fff;color:var(--ink);border-color:#fff}
-.rlx-px{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
 .rlx-t{position:absolute;z-index:6;left:var(--m);right:var(--m);bottom:22px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .rlx-t button{all:unset;cursor:pointer;box-sizing:border-box;min-height:36px;padding:0 14px;display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;font-size:14px;color:var(--mut);transition:color .25s,border-color .25s,background .25s}
 .rlx-t button:hover{color:#fff;border-color:#fff}
@@ -44,6 +43,6 @@
   .rli,.rle{grid-template-columns:1fr}
   .rlx{height:auto}.rlx-stick{position:static;height:auto;overflow:visible}.rlx-track{display:block;width:auto;transform:none!important}
   .rlx-p{display:grid;grid-template-columns:1fr;padding:clamp(40px,7vh,72px) var(--m);border-top:1px solid var(--line)}.rlx-p:first-child{border-top:0}
-  .rlx-a{width:100%}.rlx-px,.rlx-t{display:none}
+  .rlx-a{width:100%}.rlx-t{display:none}
 }
 @media(prefers-reduced-motion:reduce){.rlx-go,.rle-b,.rlx-t button{transition:none}}

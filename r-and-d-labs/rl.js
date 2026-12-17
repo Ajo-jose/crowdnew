@@ -1,5 +1,5 @@
 /* R&D Labs: (1) hero ASCII fluid field (characters exist only where the cursor has just been),
-   (2) pinned horizontal product track with continuous 3D ASCII mark rotation, (3) pixel cover/reveal between panels. */
+   (2) pinned horizontal product track with continuous 3D ASCII mark rotation, (3) scroll-driven panel tracking. */
 (()=>{
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches,FINE=matchMedia('(hover:hover) and (pointer:fine)').matches;
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -99,29 +99,12 @@ class Mark{
   }
 }
 
-/* pixel cover: cells flash orange as they flip, then sit in page ink */
-class Pix{
-  constructor(cv){this.cv=cv;this.cx=cv.getContext('2d');this.c=-1;this.cols=34;this.w=0;this.h=0;this.th=null;this.st=null;this.ft=null}
-  size(w,h){if(w===this.w&&h===this.h)return;this.w=this.cv.width=w;this.h=this.cv.height=h;this.u=Math.ceil(w/this.cols);this.rows=Math.ceil(h/this.u);
-    const n=this.cols*this.rows;this.th=Float32Array.from({length:n},()=>Math.random());this.st=new Uint8Array(n);this.ft=new Float32Array(n).fill(-1e9)}
-  set(cover,now){
-    this.size(Math.max(2,this.cv.clientWidth),Math.max(2,this.cv.clientHeight));
-    const x=this.cx,n=this.th.length,u=this.u;let busy=false;x.clearRect(0,0,this.w,this.h);
-    for(let i=0;i<n;i++){const on=this.th[i]<cover?1:0;if(on!==this.st[i]){this.st[i]=on;this.ft[i]=now}
-      const age=now-this.ft[i],fl=age<260?1-age/260:0;
-      if(!on&&!fl)continue;if(fl)busy=true;
-      const px=(i%this.cols)*u,py=Math.floor(i/this.cols)*u;
-      x.fillStyle=fl>0?`rgb(255,${Math.round(95+(on?0:80)*(1-fl))},15)`:'#101010';
-      x.globalAlpha=on||fl>0?1:0;x.fillRect(px,py,u+1,u+1)}
-    x.globalAlpha=1;this.c=cover;return busy}
-}
-
 (()=>{
   const sec=$('#products');if(!sec)return;
   const panels=$$('.rlx-p'),N=panels.length,marks=$$('.rlx-a').map(el=>new Mark(el));
-  const stacked=matchMedia('(max-width:900px)'),track=$('.rlx-track'),tabs=$$('.rlx-t button'),bar=$('.rlx-bar i'),pix=new Pix($('.rlx-px'));
+  const stacked=matchMedia('(max-width:900px)'),track=$('.rlx-track'),tabs=$$('.rlx-t button'),bar=$('.rlx-bar i');
   const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),sm=t=>t*t*(3-2*t);
-  let vis=false,raf=0,entered=RM,tEnter=0,pos=0;
+  let vis=false,raf=0,pos=0;
   const frame=now=>{
     raf=0;if(!vis||document.hidden)return;
     if(stacked.matches||RM){
@@ -131,9 +114,6 @@ class Pix{
     const r=sec.getBoundingClientRect(),span=sec.offsetHeight-innerHeight,p=clamp(-r.top/span),f=p*(N-1),i=Math.min(N-2,Math.floor(f)),fr=f-i;
     const tt=clamp((fr-.3)/.4),e=sm(tt);pos=p>=1?N-1:i+e;
     track.style.transform=`translate3d(${(-pos*100/N).toFixed(3)}%,0,0)`;
-    if(!entered&&r.top<innerHeight*.4){entered=true;tEnter=now}
-    const cEnter=entered?1-sm(clamp((now-tEnter)/1200)):1,cTr=p>=1||tt<=0||tt>=1?0:Math.pow(Math.sin(Math.PI*tt),.7);
-    const busy=pix.set(Math.max(cEnter,cTr),now);
     const cur=Math.round(pos);tabs.forEach((b,k)=>b.setAttribute('aria-current',k===cur?'true':'false'));bar.style.transform=`scaleX(${p.toFixed(3)})`;
     marks.forEach((m,k)=>{m.vis=Math.abs(pos-k)<.95;if(m.vis)m.draw(now)});
     raf=requestAnimationFrame(frame)};
