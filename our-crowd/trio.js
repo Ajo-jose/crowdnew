@@ -64,37 +64,50 @@ function drawBlocks(ctx,t){
 
 /* ---------- 2 · SUSTAINABILITY: leaves as rotating 3D ASCII ---------- */
 const LEAF=(()=>{
-  const pts=[],N=7,UL=70,VL=26,rad=Math.PI/180;
-  const surf=(u,v)=>{const w=.3*Math.pow(Math.sin(Math.PI*Math.pow(u,.75)),.85);const x=v*w;return[x,u*1.5,-.35*Math.abs(x)-.28*u*u]};
-  for(let k=0;k<N;k++){
-    const sc=1-k*.07,h=k*.19,tilt=(30+k*7)*rad,ang=k*137.5*rad,ct=Math.cos(tilt),st=Math.sin(tilt),ca=Math.cos(ang),sa=Math.sin(ang);
-    const place=p=>{let x=p[0]*sc,y=p[1]*sc,z=p[2]*sc;let y2=y*ct-z*st,z2=y*st+z*ct;y=y2+h;z=z2;return[x*ca+z*sa,y,-x*sa+z*ca]};
+  /* a sprig: curved stem + 5 cupped leaves around it (phyllotaxis), sampled densely for a z-buffered ASCII render */
+  const pts=[],UL=64,VL=30;
+  const W=u=>.36*Math.pow(Math.sin(Math.PI*Math.pow(u,.7)),.8);
+  const stemX=y=>.16*Math.sin(1.5*y+.4),NODES=[[-.62,.8,0],[-.34,.74,2.4],[-.04,.64,4.8],[.26,.56,7.2],[.56,.5,9.6]];
+  NODES.forEach(([ny0,sc,ph],k)=>{
+    const al=(k===4?.28:.95-.07*k),ca=Math.cos(al),sa=Math.sin(al),cp=Math.cos(ph),sp=Math.sin(ph),ox=stemX(ny0),oy=ny0;
+    const surf=(u,v)=>{const x=v*W(u)*sc,y=u*1.5*sc,z=(-.34*Math.abs(v*W(u))-.28*u*u)*sc;return[x,y,z]};
+    const tf=(p)=>{let y=p[1]*ca-p[2]*sa,z=p[1]*sa+p[2]*ca,x=p[0];return[x*cp+z*sp+ox,y+oy,-x*sp+z*cp]};
+    const tn=(n)=>{let y=n[1]*ca-n[2]*sa,z=n[1]*sa+n[2]*ca,x=n[0];return[x*cp+z*sp,y,-x*sp+z*cp]};
     for(let a=0;a<=UL;a++)for(let b=0;b<=VL;b++){
-      const u=a/UL*.98+.01,v=b/VL*2-1,p=surf(u,v),pu=surf(u+.01,v),pv=surf(u,v+.02);
+      const u=a/UL*.985+.01,v=b/VL*2-1,p=surf(u,v),pu=surf(Math.min(.995,u+.01),v),pv=surf(u,Math.max(-1,Math.min(1,v+.03)));
       const du=[pu[0]-p[0],pu[1]-p[1],pu[2]-p[2]],dv=[pv[0]-p[0],pv[1]-p[1],pv[2]-p[2]];
       let nx=du[1]*dv[2]-du[2]*dv[1],ny=du[2]*dv[0]-du[0]*dv[2],nz=du[0]*dv[1]-du[1]*dv[0];const m=Math.hypot(nx,ny,nz)||1;
-      const q=place(p),o=place([p[0]+nx/m*.1,p[1]+ny/m*.1,p[2]+nz/m*.1]);
-      const mn=Math.hypot(o[0]-q[0],o[1]-q[1],o[2]-q[2])||1;
-      pts.push(q[0],q[1],q[2],(o[0]-q[0])/mn,(o[1]-q[1])/mn,(o[2]-q[2])/mn,Math.abs(v)<.06?1:0)}
-  }
-  for(let s=0;s<=60;s++){const y=s/60*1.05;pts.push(0,y,0,0,0,1,2)}
+      const P=tf(p),N=tn([nx/m,ny/m,nz/m]);
+      const vein=Math.abs(v)<.05?1:Math.sin(u*34-Math.abs(v)*7)>.93?1:0;
+      pts.push(P[0],P[1],P[2],N[0],N[1],N[2],vein?1:0)}});
+  for(let q=0;q<=60;q++){const y=-.78+q/60*1.58;pts.push(stemX(y),y,0,0,0,1,2)}
   return new Float32Array(pts)})();
-const CW=10,CH=18,COLS=64,ROWS=36,RAMP=' .:-=+*#%@';
-const ZB=new Float32Array(COLS*ROWS),LB=new Float32Array(COLS*ROWS);
+const CW=8,CH=14,COLS=80,ROWS=46;
+const ZB=new Float32Array(COLS*ROWS),LB=new Float32Array(COLS*ROWS),NB=new Float32Array(COLS*ROWS*2);
+const hs=(c,r)=>{const n=Math.sin(c*12.9898+r*78.233)*43758.5453;return n-Math.floor(n)};
+function glyph(l,nx,ny,c,r){
+  const h=hs(c,r);
+  if(l>.78)return h<.5?'#':h<.8?'O':'0';
+  if(l>.58)return h<.45?'0':h<.75?'O':(nx>0?'>':'<');
+  if(l>.4)return Math.abs(ny)>Math.abs(nx)*1.2?'/':(nx>0?'>':'<');
+  if(l>.26)return h<.5?'-':h<.8?':':(nx>0?'>':'<');
+  return h<.6?'.':h<.85?',':'-'}
 function drawLeaves(ctx,t){
   ctx.clearRect(0,0,L,L);
   ZB.fill(-1e9);LB.fill(-1);
-  const th=t*.6,cT=Math.cos(th),sT=Math.sin(th),tl=.5+.1*Math.sin(t*.7),cP=Math.cos(tl),sP=Math.sin(tl),S=L*.34;
+  const th=t*.6,cT=Math.cos(th),sT=Math.sin(th),tl=.2+.12*Math.sin(t*.7),cP=Math.cos(tl),sP=Math.sin(tl),S=L*.46;
   for(let i=0;i<LEAF.length;i+=7){
-    let x=LEAF[i],y=LEAF[i+1]-.55,z=LEAF[i+2],nx=LEAF[i+3],ny=LEAF[i+4],nz=LEAF[i+5];
-    let X=x*cT+z*sT,Z=-x*sT+z*cT,NX=nx*cT+nz*sT,NZ=-nx*sT+nz*cT;
+    const x=LEAF[i],y=LEAF[i+1]-.05,z=LEAF[i+2],nx=LEAF[i+3],ny=LEAF[i+4],nz=LEAF[i+5];
+    const X=x*cT+z*sT,Z=-x*sT+z*cT,NX=nx*cT+nz*sT,NZ=-nx*sT+nz*cT;
     const Y=y*cP-Z*sP,Z2=y*sP+Z*cP,NY=ny*cP-NZ*sP,NZ2=ny*sP+NZ*cP;
     const c=Math.floor((L/2+X*S)/CW),r=Math.floor((L/2-Y*S)/CH);if(c<0||c>=COLS||r<0||r>=ROWS)continue;
     const id=r*COLS+c;if(Z2<=ZB[id])continue;ZB[id]=Z2;
-    const kind=LEAF[i+6];let lum=kind===2?.45:.18+.82*Math.abs(NX*.35+NY*.55+NZ2*.75);if(kind===1)lum=Math.min(1,lum+.25);LB[id]=Math.min(1,lum)}
-  ctx.font='bold 16px ui-monospace,Menlo,Consolas,monospace';ctx.textBaseline='top';
-  for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){const l=LB[r*COLS+c];if(l<0)continue;
-    ctx.fillStyle=`rgba(140,222,108,${(.3+.7*l).toFixed(2)})`;ctx.fillText(RAMP[Math.max(1,Math.min(9,Math.floor(l*9.99)))],c*CW,r*CH)}
+    const kind=LEAF[i+6];let lum;
+    if(kind===2)lum=.5;else{const d=Math.abs(NX*-.35+NY*.5+NZ2*.8),sp=Math.pow(d,14);lum=.12+.66*d+.3*sp;if(kind===1)lum*=.55}
+    LB[id]=Math.min(1,lum);NB[id*2]=NX;NB[id*2+1]=NY}
+  ctx.font='600 13px ui-monospace,Menlo,Consolas,monospace';ctx.textBaseline='top';
+  for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){const id=r*COLS+c,l=LB[id];if(l<0)continue;
+    ctx.fillStyle=`rgba(238,238,238,${(.22+.78*Math.min(1,l*1.15)).toFixed(2)})`;ctx.fillText(glyph(l,NB[id*2],NB[id*2+1],c,r),c*CW,r*CH)}
 }
 
 /* ---------- tabs + loop ---------- */

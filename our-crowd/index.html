@@ -13,7 +13,7 @@
 #hero .inner{width:100%;padding-inline:var(--m);position:relative;z-index:3}
 .kick{position:absolute;left:var(--m);top:clamp(96px,14vh,150px);z-index:4;display:flex;align-items:center;gap:12px}
 .kick i{display:block;width:34px;height:1px;background:var(--or)}
-.ohl{margin:0;display:block;position:static;max-width:15ch;font-size:clamp(38px,min(7.6vw,13vh),128px)}
+.ohl{margin:0;display:block;position:static;max-width:15ch;font-size:clamp(38px,min(7.6vw,13vh),118px)}
 .ohl span{display:block}
 .ohl .ln{justify-content:flex-start;display:flex;align-items:center;flex-wrap:wrap;gap:0 .26em}
 /* the chip that grows into the film */
@@ -189,7 +189,9 @@ html{overflow-x:clip}
 /* Team / R&D / Sustainability tabs */
 #trio{background:var(--ink);position:relative;z-index:41}
 .tr-run{height:300vh}
-.tr-stick{position:sticky;top:0;min-height:100vh;display:flex;align-items:center;padding:clamp(70px,10vh,120px) var(--m)}
+.tr-stick{position:sticky;top:max(84px,calc((100vh - min(30vw,66vh))/2));padding:0 var(--m)}
+#trio{padding-bottom:0}
+.tr-run{margin-bottom:calc(min(30vw,66vh)*-.12)}
 .tr-stick .tr{width:100%}
 .tr{display:grid;grid-template-columns:minmax(0,1fr) min(30vw,66vh) minmax(0,1fr);grid-template-areas:"t v c";grid-template-rows:auto;column-gap:clamp(20px,3vw,56px);align-items:start;max-width:1700px;margin-inline:auto}
 .tr-t{grid-area:t}.tr-c{grid-area:c}.tr-v{grid-area:v;align-self:center}
@@ -205,6 +207,8 @@ html{overflow-x:clip}
 .tr-go{margin-top:clamp(20px,3vh,32px)}
 .tr-go svg{width:14px;height:14px}.tr-go:hover{background:#fff;color:var(--ink)}
 @media(max-width:900px){
+  .tr-run{margin-bottom:0}
+  .tr-stick{top:0;min-height:100vh;display:flex;align-items:center;padding:clamp(70px,10vh,120px) var(--m)}
   .tr{grid-template-columns:1fr;grid-template-areas:"t" "v" "c";grid-template-rows:auto;gap:24px}.tr-v{grid-row:auto}
   .tr-t{flex-direction:row;flex-wrap:wrap;gap:6px 22px}.tr-t button{font-size:clamp(26px,7.4vw,44px)}
   .tr-go{display:flex;justify-content:center}
