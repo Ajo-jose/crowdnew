@@ -28,3 +28,10 @@ Home keeps its own tile-mosaic logo wall (driven by the page's WebGL mosaic). `<
 ## Pages
 - `/` Home v3
 - `/our-crowd/` Our Crowd (first draft). Uses the shared `<crowd-nav>`; uses the shared footer and `<crowd-next>`.
+- `/team/` Team. Roster lives in `team/team-data.js` (sample names, roles and bios are placeholders: replace before publishing). Filter, search, hover and flip bio in `team/team.js`; GSAP, ScrollTrigger and Lenis load from the CDN and the page works without them.
+
+## Page rules (every page)
+- Home is the brand guideline. Titles use the `.d` class from `site.css`. No per-page caps, spacing or weight overrides.
+- Never restyle `<crowd-nav>`, `<crowd-footer>`, `<crowd-next>` or `<crowd-logo-wall>` from a page. Change them in `components/` only.
+- Page CSS uses a unique class prefix (e.g. `.tr-`, `.th-`). Never reuse a name from `site.css` or `components/` (a page `.oc` once broke the footer popup).
+- No eyebrows. Aeonik only.
