@@ -13,9 +13,9 @@
 #hero .inner{width:100%;padding-inline:var(--m);position:relative;z-index:3}
 .kick{position:absolute;left:var(--m);top:clamp(96px,14vh,150px);z-index:4;display:flex;align-items:center;gap:12px}
 .kick i{display:block;width:34px;height:1px;background:var(--or)}
-.hl{margin:0;max-width:15ch;font-size:clamp(38px,min(7.6vw,13vh),128px)}
-.hl span{display:block}
-.hl .ln{justify-content:flex-start;display:flex;align-items:center;flex-wrap:wrap;gap:0 .26em}
+.ohl{margin:0;display:block;position:static;max-width:15ch;font-size:clamp(38px,min(7.6vw,13vh),128px)}
+.ohl span{display:block}
+.ohl .ln{justify-content:flex-start;display:flex;align-items:center;flex-wrap:wrap;gap:0 .26em}
 /* the chip that grows into the film */
 .vslot{display:inline-block;width:2.05em;height:.62em;vertical-align:.02em;flex:0 0 auto}
 #vbox{position:absolute;left:0;top:0;z-index:5;overflow:hidden;background:var(--ink-2);box-shadow:inset 0 0 0 1px rgba(255,95,15,.85);will-change:transform,width,height;pointer-events:none}
@@ -193,7 +193,7 @@ html{overflow-x:clip}
 .offices{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .fan{position:relative;isolation:isolate;height:clamp(520px,88svh,840px);margin-inline:calc(var(--m)*-1);overflow:hidden;cursor:grab;user-select:none;-webkit-user-select:none;touch-action:pan-y}
 .fan.dn{cursor:grabbing}
-.fan::before{content:"";position:absolute;z-index:0;top:0;bottom:0;left:clamp(40px,6.3vw,90px);width:10px;border:1px solid #fff;border-top:0;border-bottom:0;opacity:.12;pointer-events:none}
+.fan::before{display:none;content:"";position:absolute;z-index:0;top:0;bottom:0;left:clamp(40px,6.3vw,90px);width:10px;border:1px solid #fff;border-top:0;border-bottom:0;opacity:.12;pointer-events:none}
 .fan .cap{position:absolute;z-index:6;left:clamp(18px,2.6vw,48px);bottom:clamp(20px,4vh,56px);font-family:var(--display,inherit);font-weight:400;font-size:clamp(40px,6.4vw,112px);line-height:.98;letter-spacing:-.035em;color:#fff;pointer-events:none}.fan .cap em{font-style:normal;color:var(--or)}@media(max-width:700px){.fan .cap{font-size:clamp(34px,11vw,52px);bottom:18px}}
 .fan .hint{position:absolute;z-index:3;right:var(--m);bottom:20px;pointer-events:none}
 .fi{--w:clamp(150px,30vw,300px);--h:clamp(200px,40vw,400px);--x:calc(var(--active)*800%);--y:calc(var(--active)*200%);--rot:calc(var(--active)*120deg);--op:calc(var(--z)/var(--n)*3 - 2);
@@ -221,7 +221,7 @@ html{overflow-x:clip}
 <section id="hero">
   <div class="ascdisc fade" id="ascdisc" aria-hidden="true"></div><div class="herofade" aria-hidden="true"></div>
   <div class="inner">
-    <h1 class="d hl fade" id="hl">
+    <h1 class="d ohl fade" id="hl">
       <span class="ln">Every market</span>
       <span class="ln">has a<span class="vslot" id="vslot"></span>crowd.</span>
     </h1>
@@ -303,7 +303,7 @@ html{overflow-x:clip}
   <div class="sh"><h2>Eight offices.<br><span class="or">One crowd.</span></h2></div>
   <div class="fan" id="fan" role="group" aria-label="Crowd offices, drag or scroll">
     <div class="cap">Eight offices.<br><em>One crowd.</em></div>
-    <span class="lab mut hint">Drag or scroll →</span>
+    
     <div class="cur"></div><div class="cur c2"></div>
   </div>
   <ul class="offices" id="offices"></ul>
@@ -320,7 +320,7 @@ html{overflow-x:clip}
   <div class="faq-wrap">
     <div class="faq-l">
       <div class="sh"><h2>Ask the<br><span class="or">crowd.</span></h2></div>
-      <p class="faq-p">Tap a question. We answer the way we would across the table.</p>
+      <p class="faq-p">Tap a question. We answer the way we would across the table: plainly, with the detail you need to decide.</p><p class="faq-p">Crowd is a global agency of strategists, creators and technologists. We find the audience that already wants what you make, then build the work that moves them, in the language and the market where they live.</p><p class="faq-p">Whether you are entering a new country, reaching a new generation or rethinking how you are found, start here. If the answer you need is not below, a real person will reply within a day.</p>
       <p class="faq-p lab mut">Something else?</p><div class="faq-btns"><a href="/#cta" class="pill cta">Start a project</a><a href="/our-crowd/#next" class="pill">Join us</a></div>
     </div>
     <div class="fq" id="fq" role="list"></div>
@@ -438,7 +438,14 @@ strip.innerHTML=SHOTS.map(g=>`<figure><span class="ph"><img src="${g[0]}" alt=""
  strip.addEventListener('pointerdown',e=>{down=true;sx=e.clientX;sl=strip.scrollLeft;last=e.clientX;v=0;cancelAnimationFrame(raf);raf=0;strip.classList.add('grabbing');strip.setPointerCapture(e.pointerId)});
  strip.addEventListener('pointermove',e=>{if(!down)return;strip.scrollLeft=sl-(e.clientX-sx);v=e.clientX-last;last=e.clientX});
  const end=()=>{if(!down)return;down=false;strip.classList.remove('grabbing');if(!raf)raf=requestAnimationFrame(glide)};
- strip.addEventListener('pointerup',end);strip.addEventListener('pointercancel',end);}
+ strip.addEventListener('pointerup',end);strip.addEventListener('pointercancel',end);
+ /* autoscroll: drifts left, pauses on hover/drag/offscreen, loops back at the end */
+ const RMo=matchMedia('(prefers-reduced-motion: reduce)').matches;let auto=!RMo,vis=false,hov=false,pos=0,tl=0;
+ new IntersectionObserver(es=>{vis=es[0].isIntersecting}).observe(strip);
+ strip.addEventListener('pointerenter',()=>{if(matchMedia('(hover:hover)').matches)hov=true});strip.addEventListener('pointerleave',()=>{hov=false});
+ strip.addEventListener('touchstart',()=>{auto=false;setTimeout(()=>{auto=!RMo},4000)},{passive:true});
+ const drift=t=>{const dt=Math.min(64,t-tl);tl=t;if(auto&&vis&&!hov&&!down&&!raf){const mx=strip.scrollWidth-strip.clientWidth;if(Math.abs(strip.scrollLeft-pos)>2)pos=strip.scrollLeft;pos+=dt*.045;if(pos>=mx)pos=0;strip.scrollLeft=pos}else pos=strip.scrollLeft;requestAnimationFrame(drift)};
+ strip.style.scrollSnapType='none';requestAnimationFrame(drift);}
 
 /* ---- 10 next: rows with a preview that follows the cursor ---- */
 const NEXT=[['Results','/#cases','a/t-head-bw.jpg'],['Solutions','/#wwd','a/t-sumsub-bw.jpg'],['Join Us','#foot','a/face-p04-bw.jpg']];
