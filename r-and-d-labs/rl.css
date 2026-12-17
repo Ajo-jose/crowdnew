@@ -2,10 +2,11 @@
 /* HERO */
 .rlh{position:relative;min-height:100svh;padding:calc(76px + clamp(20px,5vh,64px)) var(--m) clamp(28px,6vh,72px);display:flex;align-items:center;overflow:hidden}
 .rlh-f{position:absolute;inset:0;z-index:0;width:100%;height:100%;display:block;pointer-events:none;user-select:none}
-.rlh-c{position:relative;z-index:2;width:100%}
+.rlh-c{position:relative;z-index:2;width:100%;padding-left:25.8%;box-sizing:border-box}
 .rlh h1{margin:0 0 clamp(18px,4vh,44px);font-weight:400;font-size:clamp(41px,calc(10.4vw - 8px),118px);line-height:.9;letter-spacing:-.05em}
 .rl-m{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
 .rl-w{display:block}.rl-or{color:var(--or)}
+.rlh h1 .rl-m:nth-child(2){padding-left:.94em}
 .rlh p{margin:0;max-width:30ch;font-size:clamp(17px,1.5vw,24px);line-height:1.4;color:#d8d8d8;text-wrap:pretty}
 
 /* INTRO */
@@ -38,7 +39,7 @@
 .rle h2{margin:0 0 clamp(20px,3.6vh,36px);font-size:clamp(40px,min(6.4vw,11vh),96px);line-height:.9;letter-spacing:-.05em;max-width:12ch}
 .rle-b:hover{background:#fff;color:var(--ink);border-color:#fff}
 
-@media(max-width:991px){.rlh h1{font-size:clamp(48px,17vw,72px)}}
+@media(max-width:991px){.rlh h1{font-size:clamp(48px,17vw,72px)}.rlh-c{padding-left:0}.rlh h1 .rl-m:nth-child(2){padding-left:.5em}}
 @media(max-width:900px){
   .rli,.rle{grid-template-columns:1fr}
   .rlx{height:auto}.rlx-stick{position:static;height:auto;overflow:visible}.rlx-track{display:block;width:auto;transform:none!important}
