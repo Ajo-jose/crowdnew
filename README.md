@@ -23,3 +23,7 @@ Home v3 of thisiscrowd.com. Vanilla HTML, CSS and JS. No build step.
 Links, tagline, legal text, socials and logos live in `components/site-data.js`. See `components/index.html` for a demo.
 
 Home keeps its own tile-mosaic logo wall (driven by the page's WebGL mosaic). `<crowd-logo-wall>` is the standalone version for inner pages.
+
+## Pages
+- `/` Home v3
+- `/our-crowd/` Our Crowd (first draft). Uses the shared `<crowd-nav>`; keeps its own footer for now.
