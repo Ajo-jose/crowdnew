@@ -860,3 +860,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 #wwd .card:hover{background:linear-gradient(180deg,rgba(255,95,15,.14),rgba(255,255,255,.035) 50%,rgba(16,16,16,.35));border-color:rgba(255,255,255,.2);border-top-color:var(--or);transform:translateY(-4px)}
 #wwd .card .svc>div{border-color:rgba(255,255,255,.12)}
 @media(prefers-reduced-motion:reduce){#wwd .card:hover{transform:none}}
+
+/* WHO headings: more leading so descenders (g, p, y) clear the next line */
+#who .who-q h2,#who .stepn h3,#who .stepn h3.d{line-height:1.1!important}
+@media (min-width:992px){#who .who-q h2,#who .stepn h3{line-height:1.1!important}}
