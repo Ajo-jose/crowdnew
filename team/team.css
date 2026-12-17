@@ -76,9 +76,9 @@
 .tcta h2{margin:0 0 clamp(28px,5vh,60px);max-width:14ch;font-weight:400;font-size:clamp(48px,9vw,170px);line-height:.88;letter-spacing:-.055em}
 .tcta h2 span{display:block;overflow:hidden;padding-bottom:.06em}.tcta h2 em{display:block;font-style:normal}
 .tcta-a{display:flex;gap:12px;flex-wrap:wrap}
-.tcta-b{display:inline-flex;align-items:center;gap:12px;min-height:56px;padding:0 28px;background:var(--ink);color:#fff;font-size:16px;transition:background .3s,color .3s}
+.tcta-b{background:var(--ink);color:#fff;border-color:var(--ink);transition:background .3s,color .3s,border-color .3s}
 .tcta-b svg{width:14px;height:14px}.tcta-b:hover{background:#fff;color:var(--ink)}
-.tcta-b.o{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}.tcta-b.o:hover{background:var(--ink);color:#fff}
+.tcta-b.o{background:transparent;color:var(--ink);border-color:var(--ink)}.tcta-b.o:hover{background:var(--ink);color:#fff}
 
 @media(max-width:1200px){.tg ul{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:860px){

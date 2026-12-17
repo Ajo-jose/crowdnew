@@ -110,11 +110,17 @@ function select(i,user){
   if(user){userDid=true;clearInterval(auto)}
   fit();kick();
 }
-tabs.forEach((b,i)=>{b.addEventListener('click',()=>select(i,true));
-  b.addEventListener('keydown',e=>{const d={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];if(!d)return;e.preventDefault();const n=(cur+d+3)%3;select(n,true);tabs[n].focus()})});
+/* scroll-driven: the section is 300vh tall and sticky; scroll position picks the tab */
+const run=root.querySelector('.tr-run');
+const span=()=>run.offsetHeight-innerHeight;
+const onScroll=()=>{if(reduce&&false)return;const r=run.getBoundingClientRect(),p=Math.min(.9999,Math.max(0,-r.top/Math.max(1,span())));const i=Math.floor(p*3);if(i!==cur)select(i)};
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);
+const goTo=i=>{const top=scrollY+run.getBoundingClientRect().top+(i+.5)/3*span();scrollTo({top,behavior:reduce?'auto':'smooth'})};
+tabs.forEach((b,i)=>{b.addEventListener('click',()=>goTo(i));
+  b.addEventListener('keydown',e=>{const d={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];if(!d)return;e.preventDefault();const n=(cur+d+3)%3;goTo(n);tabs[n].focus()})});
 new ResizeObserver(()=>{fit();if(reduce)paint(STILL[cur])}).observe(root);
 new IntersectionObserver(e=>{vis=e[0].isIntersecting;
-  if(vis){kick();if(!reduce&&!userDid){clearInterval(auto);auto=setInterval(()=>select((cur+1)%3),8000)}}else clearInterval(auto)},{threshold:.2}).observe(root);
+  if(vis){kick();onScroll()}},{threshold:.01}).observe(root);
 FACES.forEach(f=>f.im.addEventListener('load',()=>{if(reduce&&cur===0)paint(STILL[0])}));
 fit();
 })();
