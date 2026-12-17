@@ -64,20 +64,20 @@
 .deckwrap{position:relative;max-width:1180px;margin-inline:auto}
 .dk{position:sticky;top:clamp(90px,13vh,150px);border-radius:16px;padding:clamp(26px,2.6vw,46px);
   display:grid;grid-template-columns:minmax(0,1fr) clamp(170px,19vw,290px);gap:clamp(20px,3vw,50px);
-  align-items:start;min-height:clamp(320px,44vh,470px);box-shadow:0 30px 70px rgba(0,0,0,.5);
+  align-items:stretch;min-height:clamp(340px,46vh,480px);box-shadow:0 30px 70px rgba(0,0,0,.5);
   will-change:transform;transition:none}
 .dk+.dk{margin-top:clamp(26px,4vh,60px)}
 .dk h3{margin:0;font-size:clamp(34px,4.4vw,78px);line-height:.92;letter-spacing:-.05em;font-weight:400}
 .dk ul{list-style:none;margin:clamp(18px,2.6vh,34px) 0 0;padding:0;display:flex;flex-direction:column;gap:10px;max-width:40ch}
 .dk li{font-size:clamp(15px,1.2vw,19px);line-height:1.6;opacity:.9}
-.dk .go{display:inline-flex;align-items:center;gap:10px;margin-top:auto;padding-top:26px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:500}
+.dk .go{align-self:flex-start;display:inline-flex;align-items:center;gap:10px;margin-top:auto;padding:8px 18px 8px 8px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:500;border-radius:999px;background:var(--ink);color:#fff;transition:background .3s,color .3s}.dk .go:hover{background:#fff;color:var(--ink)}.dk.kInk .go{background:var(--or);color:var(--ink)}.dk.kInk .go:hover{background:#fff}.dk .col>ul{margin-bottom:26px}
 .dk .go i{display:grid;place-items:center;width:28px;height:28px;border:1px solid currentColor;border-radius:50%;font-style:normal}
 .dk .go svg{width:11px;height:11px}
 .dk .col{display:flex;flex-direction:column;min-height:100%}
-.dk .asc{position:relative;aspect-ratio:1;overflow:visible}
+.dk .asc{position:relative;aspect-ratio:1;overflow:visible;align-self:center}
 .kOr{background:var(--or);color:var(--ink)}
 .kInk{background:var(--ink-2);color:#fff;outline:1px solid var(--line-card);outline-offset:-1px}
-.kGr{background:var(--green);color:var(--ink)}
+.kGr{background:#0b3d29;color:#fff}
 
 
 .shead{display:flex;justify-content:space-between;align-items:center;gap:24px;border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:clamp(26px,4vh,50px)}
@@ -151,7 +151,7 @@
   .dk .asc{max-width:160px}
 }
 html{overflow-x:clip}
-@media(min-width:801px){.duo{--d:min(74svh,55vw);grid-template-columns:minmax(0,1fr) var(--d);gap:clamp(16px,2vw,32px)}.duo.flip{grid-template-columns:var(--d) minmax(0,1fr)}.duo .ddisc{width:var(--d);height:var(--d);aspect-ratio:auto}.duo .dcard{min-height:0;height:var(--d)}.dcard h2{max-width:15ch;margin-bottom:24px}}
+@media(min-width:801px){.duo{--d:min(74svh,55vw);grid-template-columns:minmax(0,1fr) var(--d);gap:clamp(16px,2vw,32px)}.duo.flip{grid-template-columns:var(--d) minmax(0,1fr)}.duo .ddisc{width:var(--d);height:var(--d);aspect-ratio:auto}.duo .dcard{min-height:0;height:var(--d)}.dcard h2{font-size:clamp(40px,5vw,96px);max-width:14ch;margin-bottom:24px}.dcard p{font-size:clamp(16px,1.4vw,24px);max-width:46ch}}
 
 /* shared section heading */
 .sh{margin-bottom:clamp(26px,5vh,56px)}
@@ -173,7 +173,7 @@ html{overflow-x:clip}
 /* faq: tap a question, the answer opens under it */
 #faq{background:var(--ink);padding:clamp(60px,10vh,130px) var(--m)}
 .faq-wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,90px);align-items:start}
-.faq-p{color:#cfcfcf;max-width:36ch;margin:0 0 14px}.faq-p a{text-decoration:underline;text-underline-offset:3px}
+.faq-p{color:#cfcfcf;max-width:36ch;margin:0 0 14px}.faq-btns{display:flex;flex-wrap:wrap;gap:10px}.faq-btns .pill:not(.cta):hover{background:#fff;color:var(--ink)}
 .fq{display:flex;flex-direction:column;align-items:flex-start;gap:10px;max-width:640px}
 .fq .q{font:inherit;font-size:clamp(15px,1.15vw,18px);color:#fff;background:#262626;border:0;border-radius:18px;padding:12px 20px;cursor:pointer;text-align:left;transition:background .3s,transform .3s}
 .fq .q:hover{background:#333}.fq .q[aria-expanded=true]{background:#303030}
@@ -285,7 +285,7 @@ html{overflow-x:clip}
     <article class="dk kGr" data-rot="-1.6">
       <div class="col">
         <h3>Sustainability</h3>
-        <ul><li>ISO 42001 and ISO 27001 certified.</li><li>Commitments published with the numbers behind them.</li><li>We hold our own campaigns to the standard we sell.</li></ul>
+        <ul><li>ISO 42001 and ISO 27001 certified.</li><li>Commitments published with the numbers behind them.</li><li>We hold our own campaigns to the standard we sell.</li><li>Lower-impact production: fewer shoots, more reuse, leaner builds.</li><li>Clean, efficient code so every site we ship runs lighter.</li><li>Clients get a clear impact brief before work begins.</li></ul>
         <span class="go"><i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 12L12 4M5.5 4H12V10.5"/></svg></i>Our commitments</span>
       </div>
       <div class="asc" data-asc="leaf"></div>
@@ -293,7 +293,7 @@ html{overflow-x:clip}
   </div>
 </section>
 
-<crowd-logo-wall heading="Brands we've made an <b>impact</b> for."></crowd-logo-wall>
+<crowd-logo-wall heading="Brands we've made an <b>impact</b> for." filters="All|Destinations, Places &amp; Experiences|Energy, Sustainability &amp; Infrastructure|Industrial &amp; B2B Technology|Education, Knowledge &amp; Talent|Other"></crowd-logo-wall>
 
 <!-- 08 global -->
 <section id="global">
@@ -316,9 +316,9 @@ html{overflow-x:clip}
 <section id="faq">
   <div class="faq-wrap">
     <div class="faq-l">
-      <div class="sh"><span class="lab mut">FAQ</span><h2>Ask the <span class="or">crowd.</span></h2></div>
+      <div class="sh"><span class="lab mut">FAQ</span><h2>Ask the<br><span class="or">crowd.</span></h2></div>
       <p class="faq-p">Tap a question. We answer the way we would across the table.</p>
-      <p class="faq-p lab mut">Something else? <a href="/#cta" class="or">Start a project</a> or <a href="/our-crowd/#next" class="or">Join us</a>.</p>
+      <p class="faq-p lab mut">Something else?</p><div class="faq-btns"><a href="/#cta" class="pill cta">Start a project</a><a href="/our-crowd/#next" class="pill">Join us</a></div>
     </div>
     <div class="fq" id="fq" role="list"></div>
   </div>
@@ -343,7 +343,7 @@ logoAscii3D(document.getElementById('ascdisc'), { color:'255,95,15', cell:12, sp
 /* ---- one animating ASCII icon per card, each on its own loop ---- */
 document.querySelectorAll('.asc').forEach(el=>{
   const ink = el.closest('.dk').classList.contains('kInk');
-  asciiIcon(el, { shape: el.dataset.asc, cell:9, speed: .9, color: ink ? '255,95,15' : '16,16,16' });
+  asciiIcon(el, { shape: el.dataset.asc, cell:9, speed: .9, color: ink ? '255,95,15' : (el.closest('.dk').classList.contains('kGr') ? '255,255,255' : '16,16,16') });
 });
 
 /* ---- marquee ---- */
@@ -450,12 +450,12 @@ document.getElementById('rows').innerHTML=NEXT.map((n,i)=>`<a href="${n[1]}" dat
 
 /* ---- faq: question pills, answer opens under the tapped one ---- */
 {const QA=[
- ['How many offices do you have?','Eight, across four continents: Dubai, London, Riyadh, Amman, Mumbai, Shanghai, New York and Manila. Teams work on local time.'],
- ['Who is in the crowd?','25+ nationalities and 17 languages. Strategy, creative, media, technology and production sit under one roof.'],
- ['Which brands do you work with?','Costa, Puma, Converse and Premier Inn are on our wall, among others. The Results page has the work behind them.'],
- ['Do you build your own tools?','Yes. We build our own products before we recommend anything, so every tool ships for us first. The Labs page has the detail.'],
- ['Are you certified?','Yes. We are ISO 42001 and ISO 27001 certified.'],
- ['How do we start?','Use Start a project and tell us what you need. Looking for a role instead? Head to Join Us.']];
+ ['How many offices do you have, and do the teams work together across time zones?','Eight, across four continents: Dubai, London, Riyadh, Amman, Mumbai, Shanghai, New York and Manila. Teams work on local time and hand work over so a project keeps moving.'],
+ ['Who is actually in the crowd, and what can you do under one roof?','25+ nationalities and 17 languages. Strategy, creative, media, technology and production sit together, so one team can take an idea from first insight to launch.'],
+ ['Which brands have you worked with, and where can we see the results?','Costa, Puma, Converse and Premier Inn are on our wall, among others. The Results page has the work and the numbers behind it.'],
+ ['Do you build your own tools, or only use what is already on the market?','We do both. We build our own products before we recommend anything, so every tool ships for us first. The Labs page has the detail.'],
+ ['Are you certified, and how do you handle security and responsible AI?','Yes. We are ISO 42001 and ISO 27001 certified, and our commitments are published with the numbers behind them.'],
+ ['How do we start a project with you, and what happens in the first week?','Use Start a project and tell us what you need. We reply within a day, set up a call and share a short plan. Looking for a role instead? Head to Join Us.']];
 const fq=document.getElementById('fq');
 fq.innerHTML=QA.map((x,i)=>`<button type="button" class="q" id="q${i}" aria-expanded="false" aria-controls="a${i}" role="listitem">${x[0]}</button><div class="a" id="a${i}" role="region" aria-labelledby="q${i}"><div><p>${x[1]}</p><img src="a-mark.svg" alt=""></div></div>`).join('');
 const open=i=>{fq.querySelectorAll('.q').forEach((b,k)=>{const on=k===i&&b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',String(on));document.getElementById('a'+k).classList.toggle('open',on)})};
