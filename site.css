@@ -849,3 +849,14 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
   #who .stepn>div{max-width:min(32ch,62%)}
   #who .stepn p{max-width:30ch}
 }
+
+/* WWD cards: blurred glass panel over the tile layer */
+#wwd .card{
+  background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.025) 45%,rgba(16,16,16,.35));
+  -webkit-backdrop-filter:blur(22px) saturate(1.25);backdrop-filter:blur(22px) saturate(1.25);
+  border:1px solid rgba(255,255,255,.12);border-top:2px solid var(--or);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 24px 60px -28px rgba(0,0,0,.8);
+  transition:background .4s,border-color .4s,transform .5s cubic-bezier(.23,1,.32,1)}
+#wwd .card:hover{background:linear-gradient(180deg,rgba(255,95,15,.14),rgba(255,255,255,.035) 50%,rgba(16,16,16,.35));border-color:rgba(255,255,255,.2);border-top-color:var(--or);transform:translateY(-4px)}
+#wwd .card .svc>div{border-color:rgba(255,255,255,.12)}
+@media(prefers-reduced-motion:reduce){#wwd .card:hover{transform:none}}
