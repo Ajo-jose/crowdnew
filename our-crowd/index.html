@@ -47,9 +47,9 @@
 .ddisc{position:relative;border-radius:50%;overflow:hidden;aspect-ratio:1;background:transparent;width:100%;isolation:isolate;transform:translateZ(0)}
 .ddisc video,.ddisc img{width:100%;height:100%;object-fit:cover;display:block;border-radius:50%;background:var(--ink);filter:grayscale(1) contrast(1.05) brightness(1.1)}
 /* reveal from the sides */
-.sl{opacity:0;transform:translateX(-11vw);transition:transform 1.05s var(--ease-card,cubic-bezier(.7,0,.15,1)),opacity .7s ease}
-.sr{opacity:0;transform:translateX(11vw);transition:transform 1.05s var(--ease-card,cubic-bezier(.7,0,.15,1)),opacity .7s ease}
-.on.sl,.on.sr{opacity:1;transform:none}
+.rl{opacity:0;transform:translateX(-11vw);transition:transform 1.05s var(--ease-card,cubic-bezier(.7,0,.15,1)),opacity .7s ease}
+.rr{opacity:0;transform:translateX(11vw);transition:transform 1.05s var(--ease-card,cubic-bezier(.7,0,.15,1)),opacity .7s ease}
+.on.rl,.on.rr{opacity:1;transform:none}
 
 /* ---------- 05 MARQUEE ---------- */
 #marq{background:var(--or);color:var(--ink);padding-block:clamp(18px,2.8vh,32px);overflow:hidden;position:relative;z-index:41}
@@ -146,12 +146,12 @@
   .ascdisc{opacity:.45}
   .duo,.duo.flip{grid-template-columns:1fr;gap:26px}
   .duo.flip .dcard,.duo.flip .ddisc{order:initial}
-  .sl,.sr{transform:translateY(40px)}
+  .rl,.rr{transform:translateY(40px)}
   .dk{grid-template-columns:1fr;position:relative;top:auto;min-height:0}
   .dk .asc{max-width:160px}
 }
 html{overflow-x:clip}
-@media(min-width:801px){.duo{grid-template-columns:minmax(0,1fr) auto;gap:clamp(16px,2vw,32px)}.duo.flip{grid-template-columns:auto minmax(0,1fr)}.duo .ddisc{width:74svh;max-width:55vw}.duo .dcard{min-height:0;height:min(74svh,100%)}.dcard h2{max-width:15ch;margin-bottom:24px}}
+@media(min-width:801px){.duo{--d:min(74svh,55vw);grid-template-columns:minmax(0,1fr) var(--d);gap:clamp(16px,2vw,32px)}.duo.flip{grid-template-columns:var(--d) minmax(0,1fr)}.duo .ddisc{width:var(--d);height:var(--d);aspect-ratio:auto}.duo .dcard{min-height:0;height:var(--d)}.dcard h2{max-width:15ch;margin-bottom:24px}}
 
 /* shared section heading */
 .sh{margin-bottom:clamp(26px,5vh,56px)}
@@ -234,26 +234,26 @@ html{overflow-x:clip}
 <!-- 03 vision -->
 <section class="art pad" id="vision">
   <div class="duo">
-    <div class="dcard sl">
+    <div class="dcard rl">
       <span class="lab">Vision</span>
       <h2>Find the crowd that already wants it.</h2>
       <p>Markets are not territories, they are people. We work out who yours are, where they already gather, and what will actually move them — then build the work around that answer.</p>
       <span class="go"><i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 12L12 4M5.5 4H12V10.5"/></svg></i>Our approach</span>
     </div>
-    <div class="ddisc sr"><video src="a/team-v3.mp4" muted loop playsinline preload="metadata"></video></div>
+    <div class="ddisc rr"><video src="a/team-v3.mp4" muted loop playsinline preload="metadata"></video></div>
   </div>
 </section>
 
 <!-- 04 beliefs -->
 <section class="art pad" id="beliefs">
   <div class="duo flip">
-    <div class="dcard sr">
+    <div class="dcard rr">
       <span class="lab">Beliefs</span>
       <h2>Craft, owned outcomes, no theatre.</h2>
       <p>We sweat the craft and we own the result. We build our own products before we recommend anything, and we say so early when a plan needs to change. Nobody here is paid to look busy.</p>
       <span class="go"><i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 12L12 4M5.5 4H12V10.5"/></svg></i>What we believe</span>
     </div>
-    <div class="ddisc sl"><video src="a/team-v6.mp4" muted loop playsinline preload="metadata"></video></div>
+    <div class="ddisc rl"><video src="a/team-v6.mp4" muted loop playsinline preload="metadata"></video></div>
   </div>
 </section>
 
@@ -464,7 +464,7 @@ let started=false;new IntersectionObserver((es,o)=>{if(es[0].isIntersecting&&!st
 
 /* ---- side reveals ---- */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.18});
-document.querySelectorAll('.sl,.sr').forEach(el=>io.observe(el));
+document.querySelectorAll('.rl,.rr').forEach(el=>io.observe(el));
 document.querySelectorAll('.ddisc video').forEach(v=>{v.play().catch(()=>{})});
 
 /* ---- deck: cards keep their tilt, straightening as they land ---- */
