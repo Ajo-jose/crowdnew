@@ -210,7 +210,7 @@ html{overflow-x:clip}
     <p>Strategists, creators and technologists in eight offices, working where the audience already is.</p>
     <span class="lab mut">Scroll ↓</span>
   </div>
-  <div id="vbox"><video id="hv" muted loop playsinline preload="auto"></video><span class="vlab">Our Crowd — the film</span></div>
+  <div id="vbox"><video id="hv" poster="/a/our-crowd-film.jpg" muted loop playsinline preload="auto"></video><span class="vlab">Our Crowd — the film</span></div>
 </section>
 </div>
 
@@ -223,7 +223,7 @@ html{overflow-x:clip}
       <p>Markets are not territories, they are people. We work out who yours are, where they already gather, and what will actually move them — then build the work around that answer.</p>
       <span class="go"><i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 12L12 4M5.5 4H12V10.5"/></svg></i>Our approach</span>
     </div>
-    <div class="ddisc rr"><video src="a/team-v3.mp4" muted loop playsinline preload="metadata"></video></div>
+    <div class="ddisc rr"><video src="/a/our-crowd-film.mp4" poster="/a/our-crowd-film.jpg" muted loop playsinline preload="metadata"></video></div>
   </div>
 </section>
 
@@ -236,7 +236,7 @@ html{overflow-x:clip}
       <p>We sweat the craft and we own the result. We build our own products before we recommend anything, and we say so early when a plan needs to change. Nobody here is paid to look busy.</p>
       <span class="go"><i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 12L12 4M5.5 4H12V10.5"/></svg></i>What we believe</span>
     </div>
-    <div class="ddisc rl"><video src="a/team-v6.mp4" muted loop playsinline preload="metadata"></video></div>
+    <div class="ddisc rl"><video src="/a/our-crowd-film.mp4" poster="/a/our-crowd-film.jpg" muted loop playsinline preload="metadata"></video></div>
   </div>
 </section>
 
@@ -335,7 +335,7 @@ document.getElementById('mrow').innerHTML=`<span>${line}</span><span>${line}</sp
 const wrap=document.getElementById('heroWrap'),hero=document.getElementById('hero'),
       slot=document.getElementById('vslot'),box=document.getElementById('vbox'),vid=document.getElementById('hv'),
       fades=[...document.querySelectorAll('.fade')];
-const CLIPS=['a/team-v1.mp4','a/team-v4.mp4','a/team-v7.mp4'];
+const CLIPS=['/a/our-crowd-film.mp4'];
 vid.src=CLIPS[0];vid.play().catch(()=>{});
 const lerp=(a,b,t)=>a+(b-a)*t;
 const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
