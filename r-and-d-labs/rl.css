@@ -1,42 +1,49 @@
 /* R&D Labs page. Prefix: rl (hero rlh, intro rli, product rlp, end rle) */
 /* HERO */
 .rlh{position:relative;min-height:100svh;padding:calc(76px + clamp(20px,5vh,64px)) var(--m) clamp(28px,6vh,72px);display:flex;align-items:center;overflow:hidden}
-.rlh-v{position:absolute;z-index:0;right:calc(var(--m)*-.6);top:50%;width:min(60vw,90svh);aspect-ratio:1;transform:translateY(-46%)}
-.rlh-v canvas{display:block;width:100%;height:100%}
+.rlh-f{position:absolute;inset:0;z-index:0;width:100%;height:100%;display:block;pointer-events:none;user-select:none}
 .rlh-c{position:relative;z-index:2;width:100%}
-.rlh h1{margin:0 0 clamp(18px,4vh,44px);font-weight:400;font-size:clamp(41px,calc(8.6vw - 4px),118px);line-height:.9;letter-spacing:-.05em}
+.rlh h1{margin:0 0 clamp(18px,4vh,44px);font-weight:400;font-size:clamp(41px,calc(10.4vw - 8px),118px);line-height:.9;letter-spacing:-.05em}
 .rl-m{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
 .rl-w{display:block}.rl-or{color:var(--or)}
 .rlh p{margin:0;max-width:30ch;font-size:clamp(17px,1.5vw,24px);line-height:1.4;color:#d8d8d8;text-wrap:pretty}
 
 /* INTRO */
 .rli{display:grid;grid-template-columns:1.3fr 1fr;gap:clamp(24px,5vw,96px);align-items:end;padding:clamp(72px,14vh,160px) var(--m);border-top:1px solid var(--line)}
-.rli h2{margin:0;font-size:clamp(36px,calc(6.2vw - 4px),100px);line-height:.88;letter-spacing:-.05em;max-width:14ch}
+.rli h2{margin:0;font-size:clamp(40px,min(6.4vw,11vh),96px);line-height:.88;letter-spacing:-.05em;max-width:14ch}
 .rli p{margin:0;max-width:34ch;font-size:clamp(17px,1.5vw,24px);line-height:1.4;color:#d8d8d8;padding-bottom:.4em}
 
-/* PRODUCTS */
-.rlp{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,5vw,96px);align-items:center;padding:clamp(48px,9vh,110px) var(--m);border-top:1px solid var(--line)}
-.rlp--r .rlp-t{order:2}
-.rlp-t{position:relative;aspect-ratio:1;width:100%;max-width:min(46vw,78vh);justify-self:start;border-radius:6px;overflow:hidden;background:#0b0b0b;cursor:crosshair;touch-action:manipulation}
-.rlp--r .rlp-t{justify-self:end}
-.rlp-t canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.rlp-h{position:absolute;left:16px;bottom:14px;font-size:13px;color:rgba(255,255,255,.55);pointer-events:none;transition:opacity .3s}.rlp-h::before{content:'Tap to explore'}@media(hover:hover) and (pointer:fine){.rlp-h::before{content:'Hover to explore'}}.rlp-t:hover .rlp-h{opacity:0}
-.rlp-n{margin:0 0 clamp(14px,2.4vh,26px);font-size:clamp(40px,calc(6.4vw - 6px),104px);line-height:.88;letter-spacing:-.05em}
-.rlp-l{margin:0 0 clamp(12px,2vh,20px);max-width:24ch;font-size:clamp(20px,1.9vw,30px);line-height:1.22;letter-spacing:-.01em;color:#fff;text-wrap:balance}
-.rlp-b{margin:0 0 clamp(20px,3.4vh,34px);max-width:44ch;font-size:clamp(15px,1.15vw,18px);line-height:1.5;color:#c9c9c9}
-.rlp-go,.rle-b{white-space:nowrap}.rlp-go svg,.rle-b svg{width:14px;height:14px;flex:none}
-.rlp-go:hover{background:#fff;color:var(--ink);border-color:#fff}
+/* PRODUCTS: pinned section, vertical scroll drives a horizontal track; pixel reveal between panels */
+.rlx{position:relative;height:400vh;border-top:1px solid var(--line)}
+.rlx-stick{position:sticky;top:0;height:100vh;overflow:hidden}
+.rlx-track{display:flex;width:300%;height:100%;will-change:transform}
+.rlx-p{flex:0 0 33.3333%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,96px);align-items:center;padding:calc(76px + 2vh) var(--m) 84px}
+.rlx-a{position:relative;aspect-ratio:1;width:min(100%,calc(100vh - 230px));justify-self:center;user-select:none}
+.rlx-a canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.rlx-n{margin:0 0 clamp(14px,2.4vh,26px);font-size:clamp(40px,min(6.4vw,11vh),96px);line-height:.88;letter-spacing:-.05em}
+.rlx-l{margin:0 0 clamp(12px,2vh,20px);max-width:24ch;font-size:clamp(20px,min(1.9vw,3.4vh),30px);line-height:1.22;letter-spacing:-.01em;color:#fff;text-wrap:balance}
+.rlx-b{margin:0 0 clamp(20px,3.4vh,34px);max-width:44ch;font-size:clamp(15px,min(1.15vw,2.4vh),18px);line-height:1.5;color:#c9c9c9}
+.rlx-go,.rle-b{white-space:nowrap}.rlx-go svg,.rle-b svg{width:14px;height:14px;flex:none}
+.rlx-go:hover{background:#fff;color:var(--ink);border-color:#fff}
+.rlx-px{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+.rlx-t{position:absolute;z-index:6;left:var(--m);right:var(--m);bottom:22px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.rlx-t button{all:unset;cursor:pointer;box-sizing:border-box;min-height:36px;padding:0 14px;display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;font-size:14px;color:var(--mut);transition:color .25s,border-color .25s,background .25s}
+.rlx-t button:hover{color:#fff;border-color:#fff}
+.rlx-t button[aria-current=true]{background:#fff;color:var(--ink);border-color:#fff}
+.rlx-t button:focus-visible{outline:2px solid var(--or);outline-offset:2px}
+.rlx-bar{flex:1;height:1px;background:var(--line);margin-left:12px;position:relative;min-width:40px}
+.rlx-bar i{position:absolute;left:0;top:-1px;height:3px;width:100%;background:var(--or);transform-origin:0 50%;transform:scaleX(0)}
 
 /* END */
 .rle{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,120px);padding:clamp(72px,14vh,160px) var(--m);border-top:1px solid var(--line)}
-.rle h2{margin:0 0 clamp(20px,3.6vh,36px);font-size:clamp(34px,calc(5vw - 4px),84px);line-height:.9;letter-spacing:-.05em;max-width:11ch}
+.rle h2{margin:0 0 clamp(20px,3.6vh,36px);font-size:clamp(40px,min(6.4vw,11vh),96px);line-height:.9;letter-spacing:-.05em;max-width:12ch}
 .rle-b:hover{background:#fff;color:var(--ink);border-color:#fff}
 
+@media(max-width:991px){.rlh h1{font-size:clamp(48px,17vw,72px)}}
 @media(max-width:900px){
-  .rlh-v{width:118vw;right:-30vw;top:38%}
   .rli,.rle{grid-template-columns:1fr}
-  .rlp{grid-template-columns:1fr}
-  .rlp--r .rlp-t{order:0}
-  .rlp-t,.rlp--r .rlp-t{max-width:none;justify-self:stretch}
+  .rlx{height:auto}.rlx-stick{position:static;height:auto;overflow:visible}.rlx-track{display:block;width:auto;transform:none!important}
+  .rlx-p{display:grid;grid-template-columns:1fr;padding:clamp(40px,7vh,72px) var(--m);border-top:1px solid var(--line)}.rlx-p:first-child{border-top:0}
+  .rlx-a{width:100%}.rlx-px,.rlx-t{display:none}
 }
-@media(prefers-reduced-motion:reduce){.rlp-go,.rle-b{transition:none}}
+@media(prefers-reduced-motion:reduce){.rlx-go,.rle-b,.rlx-t button{transition:none}}

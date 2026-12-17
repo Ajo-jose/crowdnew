@@ -73,7 +73,7 @@
 
 /* CTA */
 .tcta{background:var(--or);color:var(--ink);padding:clamp(70px,14vh,180px) var(--m)}
-.tcta h2{margin:0 0 clamp(28px,5vh,60px);max-width:14ch;font-weight:400;font-size:clamp(41px,calc(10.4vw - 8px),118px);line-height:.9;letter-spacing:-.05em}
+.tcta h2{margin:0 0 clamp(28px,5vh,60px);max-width:14ch;font-weight:400;font-size:clamp(40px,min(6.4vw,11vh),96px);line-height:.9;letter-spacing:-.05em}
 .tcta h2 span{display:block;overflow:hidden;padding-bottom:.06em}.tcta h2 em{display:block;font-style:normal}
 .tcta-a{display:flex;gap:12px;flex-wrap:wrap}
 .tcta-b{background:var(--ink);color:#fff;border-color:var(--ink);transition:background .3s,color .3s,border-color .3s}
