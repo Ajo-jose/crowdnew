@@ -52,11 +52,14 @@
 .on.rl,.on.rr{opacity:1;transform:none}
 
 /* ---------- 05 MARQUEE ---------- */
-#marq{background:var(--or);color:var(--ink);padding-block:clamp(18px,2.8vh,32px);overflow:hidden;position:relative;z-index:41}
-.mrow{display:flex;gap:clamp(30px,4vw,64px);width:max-content;animation:mv 42s linear infinite;align-items:center}
-.mrow span{font-size:clamp(15px,1.5vw,24px);letter-spacing:-.02em;white-space:nowrap;display:flex;align-items:center;gap:clamp(14px,1.6vw,26px)}
-.mrow b{font-weight:400;border:1px solid currentColor;border-radius:999px;padding:.4em 1.05em;white-space:nowrap;line-height:1.1}
-.mrow em{font-style:normal;opacity:.5;font-size:.82em}
+#marq{background:#1a1a1a;color:var(--ink);padding-block:clamp(20px,3.4vh,38px);overflow:hidden;position:relative;z-index:41;--h:clamp(38px,3.6vw,56px)}
+.mrow{display:flex;width:max-content;animation:mv 46s linear infinite;align-items:center}
+.mrow span{display:flex;align-items:center;gap:clamp(10px,1vw,16px);padding-right:clamp(10px,1vw,16px)}
+.mrow b{font-weight:400;background:var(--or);color:var(--ink);border-radius:999px;height:var(--h);display:inline-flex;align-items:center;padding:0 clamp(20px,2.2vw,34px);font-size:clamp(15px,1.5vw,24px);letter-spacing:-.02em;white-space:nowrap}
+.mrow i{display:block;flex:none;font-style:normal}
+.mrow .st{color:var(--or);font-weight:700;font-size:calc(var(--h)*1.7);line-height:1;width:var(--h);text-align:center;transform:translateY(.1em)}
+.mrow .ci{width:calc(var(--h)*.85);height:calc(var(--h)*.85);border-radius:50%;background:#4a4a4a}
+.mrow .rc{width:calc(var(--h)*2.6);height:var(--h);border-radius:calc(var(--h)*.14);background:var(--or)}
 @keyframes mv{to{transform:translateX(-50%)}}
 
 /* ---------- 06 STACKED, ROTATED CARDS ---------- */
@@ -349,7 +352,8 @@ document.querySelectorAll('.asc').forEach(el=>{
 
 /* ---- marquee ---- */
 const WORDS=['Every market has a crowd','We find yours','25+ nationalities','17 languages','Four continents','Eight offices'];
-const line=WORDS.map(w=>`<b>${w}</b><em>✳</em>`).join('');
+const SEP=['<i class="st">*</i>','<i class="ci"></i>','<i class="rc"></i>','<i class="st">*</i>'];
+const line=WORDS.map((w,i)=>`<b>${w}</b>${SEP[i%4]}`).join('');
 document.getElementById('mrow').innerHTML=`<span>${line}</span><span>${line}</span>`;
 
 /* ---- hero video: the inline chip grows into the film ---- */
