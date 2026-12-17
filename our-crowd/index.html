@@ -179,7 +179,7 @@
   .dk .asc{max-width:160px}
 }
 html{overflow-x:clip}
-@media(min-width:801px){.duo .ddisc{width:min(100%,74svh);justify-self:center}.duo .dcard{min-height:0;height:min(74svh,100%)}.dcard h2{max-width:15ch;margin-bottom:24px}}
+@media(min-width:801px){.duo{grid-template-columns:minmax(0,1fr) auto;gap:clamp(16px,2vw,32px)}.duo.flip{grid-template-columns:auto minmax(0,1fr)}.duo .ddisc{width:74svh;max-width:55vw}.duo .dcard{min-height:0;height:min(74svh,100%)}.dcard h2{max-width:15ch;margin-bottom:24px}}
 </style></head>
 <body>
 <div class="grain" aria-hidden="true"></div>
