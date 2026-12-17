@@ -62,23 +62,6 @@
 .mrow .rc{min-width:calc(var(--h)*1.6);padding:0 clamp(16px,1.6vw,26px);height:var(--h);border-radius:calc(var(--h)*.14);background:var(--or);color:var(--ink);display:grid;place-items:center;font-size:clamp(15px,1.5vw,24px);letter-spacing:-.02em;white-space:nowrap;font-weight:700}
 @keyframes mv{to{transform:translateX(-50%)}}
 
-/* ---------- 06 STACKED, ROTATED CARDS ---------- */
-#deck{position:relative;z-index:41;background:var(--ink);overflow-x:clip;padding:clamp(60px,10vh,130px) var(--m) clamp(90px,16vh,220px)}
-.deckwrap{position:relative;max-width:1180px;margin-inline:auto}
-.dk{position:sticky;top:clamp(90px,13vh,150px);border-radius:4px;padding:clamp(26px,2.6vw,46px);
-  display:grid;grid-template-columns:minmax(0,1fr) clamp(170px,19vw,290px);gap:clamp(20px,3vw,50px);
-  align-items:stretch;min-height:clamp(340px,46vh,480px);box-shadow:0 30px 70px rgba(0,0,0,.5);
-  will-change:transform;transition:none}
-.dk+.dk{margin-top:clamp(26px,4vh,60px)}
-.dk h3{margin:0;font-size:clamp(34px,4.4vw,78px);line-height:.92;letter-spacing:-.05em;font-weight:400}
-.dk ul{list-style:none;margin:clamp(18px,2.6vh,34px) 0 0;padding:0;display:flex;flex-direction:column;gap:10px;max-width:40ch}
-.dk li{font-size:clamp(15px,1.2vw,19px);line-height:1.5;opacity:.9;text-wrap:pretty}
-.dk .go{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;margin-top:auto;padding:10px 18px;min-height:44px;font-size:15px;letter-spacing:0;text-transform:none;font-weight:400;border-radius:999px;background:#fff;color:var(--ink);transition:background .3s,color .3s}
-.dk .go:hover{background:var(--ink);color:#fff}.dk.kInk .go:hover{background:var(--or);color:var(--ink)}
-.dk .go i{order:2;display:grid;place-items:center;width:auto;height:auto;border:0;border-radius:0;font-style:normal}
-.dk .go svg{width:12px;height:12px}.dk .col>ul{margin-bottom:26px;max-width:46ch}@media(max-width:900px){.dk .col>ul{max-width:none}}
-.dk .col{display:flex;flex-direction:column;min-height:100%}
-.dk .asc{position:relative;aspect-ratio:1;overflow:visible;align-self:center}
 .kOr{background:var(--or);color:var(--ink)}
 .kInk{background:var(--ink-2);color:#fff;outline:1px solid var(--line-card);outline-offset:-1px}
 .kGr{background:#0b3d29;color:#fff}
@@ -131,8 +114,6 @@
   .duo,.duo.flip{grid-template-columns:1fr;gap:26px}
   .duo.flip .dcard,.duo.flip .ddisc{order:initial}
   .rl,.rr{transform:translateY(40px)}
-  .dk{grid-template-columns:1fr;position:relative;top:auto;min-height:0}
-  .dk .asc{max-width:160px}
 }
 html{overflow-x:clip}
 @media(min-width:801px){.duo{--d:min(74svh,55vw);grid-template-columns:minmax(0,1fr) var(--d);gap:clamp(16px,2vw,32px)}.duo.flip{grid-template-columns:var(--d) minmax(0,1fr)}.duo .ddisc{width:var(--d);height:var(--d);aspect-ratio:auto}.duo .dcard{min-height:0;height:var(--d)}.dcard h2{font-size:clamp(40px,5vw,96px);max-width:14ch;margin-bottom:24px}.dcard p{font-size:clamp(16px,1.4vw,24px);max-width:46ch}}
@@ -205,34 +186,23 @@ html{overflow-x:clip}
 @keyframes dcm{to{transform:translateX(-50%)}}
 @media(hover:none),(prefers-reduced-motion:reduce){.dcur{display:none}.fan.hascur,.fan.hascur *{cursor:grab!important}}
 
-/* Team section: stepped-tiles layout (ink ground, paper panel, image tiles) */
-#team{background:var(--ink);padding:clamp(40px,7vh,90px) var(--m);position:relative;z-index:41}
-.tm{display:grid;grid-template-columns:repeat(12,1fr);grid-template-rows:repeat(7,1fr);height:clamp(420px,43vw,700px);max-width:1500px;margin-inline:auto}
-.tm>*{min-width:0;min-height:0}
-.tm-pn{grid-area:1/1/5/8;color:#fff;padding:clamp(20px,2.8vw,48px) clamp(20px,2.8vw,48px) clamp(20px,2.8vw,48px) 0;display:flex;flex-direction:column;justify-content:space-between}
-.tm-pn h3{margin:0;font-weight:400;line-height:.92;letter-spacing:-.05em;font-size:clamp(44px,6vw,110px)}
-.tm-pn p{margin:0;font-size:clamp(15px,1.4vw,24px);line-height:1.4;max-width:30ch;text-wrap:pretty}
-.tm-w{background:#1a1a1a;overflow:hidden;position:relative}
-.tm-w img,.tm-w video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;z-index:0}.tm-w>:first-child{z-index:1}
-.tm-w video{filter:grayscale(1) contrast(1.05) brightness(1.05)}
-.tm-ft{grid-area:5/3/7/5}
-.tm-w1{grid-area:3/10/5/12}.tm-w2{grid-area:5/8/7/10}.tm-w3{grid-area:6/10/8/12}
-.tm-disc{grid-area:3/8/5/10;background:#1a1a1a;box-shadow:inset 0 0 0 1px var(--line);display:grid;place-items:center;overflow:hidden;padding:3%}
-.tm-disc .asc{height:100%;width:auto;aspect-ratio:1;max-width:none;position:relative;overflow:hidden}
-.tm-it{display:flex;flex-direction:column;gap:6px;font-size:clamp(12px,1.05vw,16px);line-height:1.4;padding:6px clamp(8px,1vw,16px);color:#fff}
-.tm-it i{font-style:normal;font-size:1.6em;line-height:1;font-weight:300;color:var(--or)}
-.tm-it b{font-weight:500;font-size:1.1em}
-.tm-it span{opacity:.75;max-width:24ch}
-.tm-it.ia{grid-area:1/8/3/11}.tm-it.ib{grid-area:6/5/8/8}
-.tm-go{grid-area:1/11/3/13;background:#efefef;color:var(--ink);display:grid;place-items:center;transition:background .3s,color .3s}
-.tm-go svg{width:36%;height:36%}.tm-go em{display:none;font-style:normal}.tm-go:hover{background:var(--or)}
+/* Team / R&D / Sustainability tabs */
+#trio{background:var(--ink);padding:clamp(60px,10vh,130px) var(--m);position:relative;z-index:41}
+.tr{display:grid;grid-template-columns:minmax(0,1fr) min(38vw,76vh) minmax(0,.85fr);gap:clamp(20px,3vw,56px);align-items:start;max-width:1700px;margin-inline:auto}
+.tr-t{display:flex;flex-direction:column;gap:clamp(4px,.8vh,10px)}
+.tr-t button{all:unset;box-sizing:border-box;display:block;cursor:pointer;color:rgba(255,255,255,.32);font-size:clamp(34px,3.7vw,66px);line-height:1;letter-spacing:-.05em;transition:color .3s}
+.tr-t button:hover{color:rgba(255,255,255,.7)}.tr-t button[aria-selected=true]{color:#fff}
+.tr-t button:focus-visible{outline:2px solid var(--or);outline-offset:6px}
+.tr-v{position:relative;aspect-ratio:1;background:#161616;overflow:hidden}
+.tr-v canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .5s}.tr-v canvas.on{opacity:1}
+.tr-pn p{margin:0 0 clamp(24px,4vh,48px);font-size:clamp(15px,1.25vw,21px);line-height:1.45;max-width:36ch;text-wrap:pretty;color:#fff}
+.tr-pn:not([hidden]){animation:trIn .5s both}@keyframes trIn{from{opacity:0;transform:translateY(10px)}}
+.tr-go{display:inline-flex;align-items:center;gap:12px;min-height:56px;padding:0 28px;background:#efefef;color:var(--ink);font-size:16px;transition:background .3s}
+.tr-go svg{width:14px;height:14px}.tr-go:hover{background:var(--or)}
 @media(max-width:900px){
-  .tm{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:none;gap:10px;height:auto}
-  .tm-pn{grid-area:auto;grid-column:1/-1;min-height:220px;gap:24px;padding:0}
-  .tm-w,.tm-ft{grid-area:auto;aspect-ratio:1}
-  .tm-disc{grid-area:auto;grid-column:1/-1;aspect-ratio:2/1;padding:4%}
-  .tm-it,.tm-it.ia,.tm-it.ib{grid-area:auto;grid-column:1/-1;padding:0 4px}.tm-it span{max-width:none}
-  .tm-go{grid-area:auto;grid-column:1/-1;min-height:56px;display:flex;align-items:center;justify-content:center;gap:10px;font-size:15px}.tm-go em{display:inline;order:-1}.tm-go svg{width:14px;height:14px}
+  .tr{grid-template-columns:1fr;gap:24px}
+  .tr-t{flex-direction:row;flex-wrap:wrap;gap:6px 22px}.tr-t button{font-size:clamp(28px,8vw,44px)}
+  .tr-go{display:flex;justify-content:center}
 }
 </style></head>
 <body>
@@ -286,43 +256,20 @@ html{overflow-x:clip}
 <!-- 05 marquee -->
 <section id="marq" aria-hidden="true"><div class="mrow" id="mrow"></div></section>
 
-<!-- 05b team -->
-<section id="team">
-  <div class="tm">
-    <div class="tm-pn"><h3>Team</h3><p>Strategy, creative, media, technology and production under one roof.</p></div>
-    <div class="tm-w tm-ft"><img src="/a/face-p03-bw.jpg" alt="" loading="lazy"><img src="/a/face-p11-bw.jpg" alt="" loading="lazy"><img src="/a/face-p15-bw.jpg" alt="" loading="lazy"></div>
-    <div class="tm-w tm-w1"><img src="/a/face-p06-bw.jpg" alt="" loading="lazy"><img src="/a/face-p02-bw.jpg" alt="" loading="lazy"><img src="/a/face-p13-bw.jpg" alt="" loading="lazy"></div>
-    <div class="tm-w tm-w2"><video src="/a/our-crowd-film.mp4" poster="/a/our-crowd-film.jpg" muted loop playsinline autoplay preload="metadata"></video><img src="/a/face-p08-bw.jpg" alt="" loading="lazy"><img src="/a/face-p17-bw.jpg" alt="" loading="lazy"></div>
-    <div class="tm-w tm-w3"><img src="/a/face-p09-bw.jpg" alt="" loading="lazy"><img src="/a/face-p05-bw.jpg" alt="" loading="lazy"><img src="/a/face-p19-bw.jpg" alt="" loading="lazy"></div>
-    <div class="tm-disc"><div class="asc" data-asc="team"></div></div>
-    <div class="tm-it ia"><i>+</i><b>People</b><span>25+ nationalities and 17 languages in one room.</span></div>
-    <div class="tm-it ib"><i>+</i><b>Reach</b><span>Eight offices across four continents, working on local time.</span></div>
-    <a class="tm-go" href="#" aria-label="Meet the team"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 12L12 4M5.5 4H12V10.5"/></svg><em>Meet the team</em></a>
-  </div>
-</section>
-
-<!-- 06 r&d / sustainability -->
-<section id="deck">
-  <div class="pad" style="padding-inline:0">
-    <div class="shead"><h2>Inside the crowd</h2></div>
-  </div>
-  <div class="deckwrap" id="deckwrap">
-        <article class="dk kInk" data-rot="1.8">
-      <div class="col">
-        <h3>R&amp;D</h3>
-        <ul><li>We build our own products before we recommend anything.</li><li>Every tool ships for us first, so the risk is already paid for.</li><li>Prototypes in weeks, not quarters.</li></ul>
-        <span class="go"><i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 12L12 4M5.5 4H12V10.5"/></svg></i>Enter the Labs</span>
-      </div>
-      <div class="asc" data-asc="rnd"></div>
-    </article>
-    <article class="dk kGr" data-rot="-1.6">
-      <div class="col">
-        <h3>Sustainability</h3>
-        <ul><li>ISO 42001 and ISO 27001 certified.</li><li>Commitments published with their numbers.</li><li>Our campaigns meet the standard we sell.</li><li>Leaner production: fewer shoots, more reuse.</li><li>Lighter code on every site we ship.</li><li>An impact brief before work begins.</li></ul>
-        <span class="go"><i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 12L12 4M5.5 4H12V10.5"/></svg></i>Our commitments</span>
-      </div>
-      <div class="asc" data-asc="leaf"></div>
-    </article>
+<!-- 05b team / r&d / sustainability -->
+<section id="trio" aria-label="Team, R&amp;D and Sustainability">
+  <div class="tr">
+    <div class="tr-t" role="tablist" aria-label="Inside the crowd">
+      <button role="tab" id="tr-b0" aria-selected="true" aria-controls="tr-p0">Team</button>
+      <button role="tab" id="tr-b1" aria-selected="false" tabindex="-1" aria-controls="tr-p1">R&amp;D</button>
+      <button role="tab" id="tr-b2" aria-selected="false" tabindex="-1" aria-controls="tr-p2">Sustainability</button>
+    </div>
+    <div class="tr-v" aria-hidden="true"><canvas class="on"></canvas><canvas></canvas><canvas></canvas></div>
+    <div class="tr-c">
+      <div class="tr-pn" id="tr-p0" role="tabpanel" aria-labelledby="tr-b0"><p>Strategy, creative, media, technology and production under one roof. 25+ nationalities and 17 languages, working on local time.</p><a class="tr-go" href="#">Meet the team <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 12L12 4M5.5 4H12V10.5"/></svg></a></div>
+      <div class="tr-pn" id="tr-p1" role="tabpanel" aria-labelledby="tr-b1" hidden><p>We build our own products before we recommend anything. Every tool ships for us first, so the risk is already paid for. Prototypes in weeks, not quarters.</p><a class="tr-go" href="#">Enter the Labs <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 12L12 4M5.5 4H12V10.5"/></svg></a></div>
+      <div class="tr-pn" id="tr-p2" role="tabpanel" aria-labelledby="tr-b2" hidden><p>ISO 42001 and ISO 27001 certified. Commitments published with their numbers. An impact brief before work begins, and lighter code on every site we ship.</p><a class="tr-go" href="#">Our commitments <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 12L12 4M5.5 4H12V10.5"/></svg></a></div>
+    </div>
   </div>
 </section>
 
@@ -363,16 +310,9 @@ html{overflow-x:clip}
 
 <script type="module">
 import { logoAscii3D } from './logo-ascii-3d.js';
-import { asciiIcon } from './ascii-icons.js';
 
 /* ---- hero ASCII disc ---- */
 logoAscii3D(document.getElementById('ascdisc'), { color:'255,95,15', cell:12, speed:.32, align:.76, fill:.78, lattice:.045 });
-
-/* ---- one animating ASCII icon per card, each on its own loop ---- */
-document.querySelectorAll('.asc').forEach(el=>{
-  const ink = !!el.closest('.dk')?.classList.contains('kInk');
-  asciiIcon(el, { shape: el.dataset.asc, cell:9, speed: .9, color: (ink||el.closest('.tm-disc')) ? '255,95,15' : (el.closest('.dk')?.classList.contains('kGr') ? '255,255,255' : '16,16,16') });
-});
 
 /* ---- marquee ---- */
 const AST='<i class=\"ast\"><svg viewBox=\"0 0 100 100\" fill=\"currentColor\"><g transform=\"translate(50 52)\"><rect x=\"-9\" y=\"-48\" width=\"18\" height=\"50\" rx=\"4\"/><rect x=\"-9\" y=\"-48\" width=\"18\" height=\"50\" rx=\"4\" transform=\"rotate(72)\"/><rect x=\"-9\" y=\"-48\" width=\"18\" height=\"50\" rx=\"4\" transform=\"rotate(144)\"/><rect x=\"-9\" y=\"-48\" width=\"18\" height=\"50\" rx=\"4\" transform=\"rotate(216)\"/><rect x=\"-9\" y=\"-48\" width=\"18\" height=\"50\" rx=\"4\" transform=\"rotate(288)\"/></g></svg></i>';
@@ -472,29 +412,6 @@ strip.innerHTML=SHOTS.map(g=>`<figure><span class="ph"><img src="${g[0]}" alt=""
  const drift=t=>{const dt=Math.min(64,t-tl);tl=t;if(auto&&vis&&!hov&&!down&&!raf){const mx=strip.scrollWidth-strip.clientWidth;if(Math.abs(strip.scrollLeft-pos)>2)pos=strip.scrollLeft;pos+=dt*.045;if(pos>=mx)pos=0;strip.scrollLeft=pos}else pos=strip.scrollLeft;requestAnimationFrame(drift)};
  strip.style.scrollSnapType='none';requestAnimationFrame(drift);}
 
-/* team tiles: diagonal wipe between images */
-(function(){
-  const tiles=[...document.querySelectorAll('#team .tm-w')];
-  if(!tiles.length||matchMedia('(prefers-reduced-motion:reduce)').matches) return;
-  let vis=false;
-  new IntersectionObserver(e=>{vis=e[0].isIntersecting},{threshold:.15}).observe(document.getElementById('team'));
-  const A='polygon(0 0,0 0,0 0)',B='polygon(0 0,210% 0,0 210%)';
-  tiles.forEach((t,i)=>{
-    const s=[...t.children].filter(n=>n.matches('img,video'));
-    if(s.length<2) return;
-    let cur=0,busy=false;
-    const step=()=>{
-      if(!vis||busy||document.hidden) return;
-      busy=true;
-      const a=s[cur],nx=(cur+1)%s.length,b=s[nx];
-      b.style.clipPath=A;b.style.zIndex=2;
-      if(b.tagName==='VIDEO') b.play&&b.play().catch(()=>{});
-      const an=b.animate([{clipPath:A},{clipPath:B}],{duration:900,easing:'cubic-bezier(.7,0,.2,1)',fill:'forwards'});
-      an.onfinish=()=>{a.style.zIndex=0;b.style.zIndex=1;b.style.clipPath='';an.cancel();cur=nx;busy=false};
-    };
-    setTimeout(()=>setInterval(step,3600),i*900);
-  });
-})();
 /* ---- drag cursor on the locations carousel ---- */
 {const fanEl=document.getElementById('fan');if(fanEl&&matchMedia('(hover:hover) and (pointer:fine)').matches){
  const c=document.createElement('div');c.className='dcur';c.setAttribute('aria-hidden','true');const s='<span>Drag to navigate</span>'.repeat(4);c.innerHTML='<div class="mq">'+s+s+'</div>';document.body.appendChild(c);
@@ -525,18 +442,6 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 document.querySelectorAll('.rl,.rr').forEach(el=>io.observe(el));
 document.querySelectorAll('.ddisc video').forEach(v=>{v.play().catch(()=>{})});
 
-/* ---- deck: cards keep their tilt, straightening as they land ---- */
-const DK=[...document.querySelectorAll('.dk')];
-const easeOut=t=>1-Math.pow(1-t,3);
-/* reference motion: each card rises from below already tilted,
-   then rotates flat into its resting tilt as it lands. */
-const deck=()=>{DK.forEach(el=>{
-  const r=el.getBoundingClientRect(),rest=parseFloat(el.dataset.rot||0);
-  const t=Math.max(0,Math.min(1,(innerHeight-r.top)/(innerHeight*.86)));
-  const e=easeOut(t);
-  const y=(1-e)*46;                       /* vh it travels up */
-  const rot=rest+(1-e)*(rest*2.6+3.2);    /* over-tilted on entry, settles to rest */
-  el.style.transform=`translate3d(0,${y}vh,0) rotate(${rot}deg)`});};
-addEventListener('scroll',deck,{passive:true});addEventListener('resize',deck);deck();
 </script>
+<script src="./trio.js" defer></script>
 </body></html>
