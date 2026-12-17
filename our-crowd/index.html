@@ -193,8 +193,8 @@ html{overflow-x:clip}
 .offices{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .fan{position:relative;isolation:isolate;height:clamp(520px,88svh,840px);margin-inline:calc(var(--m)*-1);overflow:hidden;cursor:grab;user-select:none;-webkit-user-select:none;touch-action:pan-y}
 .fan.dn{cursor:grabbing}
-.fan::before{display:none;content:"";position:absolute;z-index:0;top:0;bottom:0;left:clamp(40px,6.3vw,90px);width:10px;border:1px solid #fff;border-top:0;border-bottom:0;opacity:.12;pointer-events:none}
-.fan .cap{position:absolute;z-index:6;left:clamp(18px,2.6vw,48px);bottom:clamp(20px,4vh,56px);font-family:var(--display,inherit);font-weight:400;font-size:clamp(40px,6.4vw,112px);line-height:.98;letter-spacing:-.035em;color:#fff;pointer-events:none}.fan .cap em{font-style:normal;color:var(--or)}@media(max-width:700px){.fan .cap{font-size:clamp(34px,11vw,52px);bottom:18px}}
+.fan::after{content:"";position:absolute;z-index:9;inset:0;pointer-events:none;background:linear-gradient(to bottom,var(--ink) 0,transparent 12%,transparent 60%,var(--ink) 97%)}.fan::before{display:none;content:"";position:absolute;z-index:0;top:0;bottom:0;left:clamp(40px,6.3vw,90px);width:10px;border:1px solid #fff;border-top:0;border-bottom:0;opacity:.12;pointer-events:none}
+.fan .cap{position:absolute;z-index:10;left:clamp(18px,2.6vw,48px);bottom:clamp(20px,4vh,56px);font-family:var(--display,inherit);font-weight:400;font-size:clamp(40px,6.4vw,112px);line-height:.98;letter-spacing:-.035em;color:#fff;pointer-events:none}.fan .cap em{font-style:normal;color:var(--or)}@media(max-width:700px){.fan .cap{font-size:clamp(34px,11vw,52px);bottom:18px}}
 .fan .hint{position:absolute;z-index:3;right:var(--m);bottom:20px;pointer-events:none}
 .fi{--w:clamp(150px,30vw,300px);--h:clamp(200px,40vw,400px);--x:calc(var(--active)*800%);--y:calc(var(--active)*200%);--rot:calc(var(--active)*120deg);--op:calc(var(--z)/var(--n)*3 - 2);
  position:absolute;z-index:var(--z);top:50%;left:50%;width:var(--w);height:var(--h);margin:calc(var(--h)*-.5) 0 0 calc(var(--w)*-.5);border-radius:10px;overflow:hidden;background:#101010;
@@ -320,7 +320,7 @@ html{overflow-x:clip}
   <div class="faq-wrap">
     <div class="faq-l">
       <div class="sh"><h2>Ask the<br><span class="or">crowd.</span></h2></div>
-      <p class="faq-p">Tap a question. We answer the way we would across the table: plainly, with the detail you need to decide.</p><p class="faq-p">Crowd is a global agency of strategists, creators and technologists. We find the audience that already wants what you make, then build the work that moves them, in the language and the market where they live.</p><p class="faq-p">Whether you are entering a new country, reaching a new generation or rethinking how you are found, start here. If the answer you need is not below, a real person will reply within a day.</p>
+      <p class="faq-p">Tap a question. We answer the way we would across the table: plainly, with the detail you need to decide.</p><p class="faq-p">Crowd is a global agency of strategists, creators and technologists. We find the audience that already wants what you make, then build the work that moves them, in the language and the market where they live.</p>
       <p class="faq-p lab mut">Something else?</p><div class="faq-btns"><a href="/#cta" class="pill cta">Start a project</a><a href="/our-crowd/#next" class="pill">Join us</a></div>
     </div>
     <div class="fq" id="fq" role="list"></div>
