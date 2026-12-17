@@ -191,6 +191,18 @@ html{overflow-x:clip}
 .fan .cur.c2{--s:6px;background:var(--or);border:0;transition-duration:.7s}
 @media(pointer:fine){.fan .cur{display:block}.fan:hover .cur{opacity:1}}
 @media(prefers-reduced-motion:reduce){.fi,.fi .bx,.fan .cur{transition:none}}
+
+/* drag cursor over the locations carousel: orange pill with a scrolling label */
+.fan.hascur,.fan.hascur *{cursor:none!important}
+.dcur{position:fixed;left:0;top:0;z-index:80;pointer-events:none;height:clamp(40px,3.1vw,52px);width:clamp(150px,12vw,200px);border-radius:999px;background:var(--or);color:var(--ink);overflow:hidden;display:flex;align-items:center;opacity:0;transform:translate3d(-100px,-100px,0) scale(.6);transition:opacity .25s,width .3s cubic-bezier(.7,0,.15,1),height .3s cubic-bezier(.7,0,.15,1),background .25s;will-change:transform}
+.dcur.on{opacity:1}
+.dcur.down{width:clamp(40px,3.1vw,52px);background:#fff}
+.dcur .mq{display:flex;flex:none;white-space:nowrap;animation:dcm 5s linear infinite;font-size:clamp(11px,.9vw,14px);font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.dcur .mq span{padding:0 1.1em;display:inline-flex;align-items:center;gap:1.1em}
+.dcur .mq span::after{content:'';width:.5em;height:.5em;border-radius:50%;background:currentColor}
+.dcur.down .mq{animation-play-state:paused;opacity:0;transition:opacity .15s}
+@keyframes dcm{to{transform:translateX(-50%)}}
+@media(hover:none),(prefers-reduced-motion:reduce){.dcur{display:none}.fan.hascur,.fan.hascur *{cursor:grab!important}}
 </style></head>
 <body>
 <div class="grain" aria-hidden="true"></div>
@@ -421,6 +433,17 @@ strip.innerHTML=SHOTS.map(g=>`<figure><span class="ph"><img src="${g[0]}" alt=""
  strip.addEventListener('touchstart',()=>{auto=false;setTimeout(()=>{auto=!RMo},4000)},{passive:true});
  const drift=t=>{const dt=Math.min(64,t-tl);tl=t;if(auto&&vis&&!hov&&!down&&!raf){const mx=strip.scrollWidth-strip.clientWidth;if(Math.abs(strip.scrollLeft-pos)>2)pos=strip.scrollLeft;pos+=dt*.045;if(pos>=mx)pos=0;strip.scrollLeft=pos}else pos=strip.scrollLeft;requestAnimationFrame(drift)};
  strip.style.scrollSnapType='none';requestAnimationFrame(drift);}
+
+/* ---- drag cursor on the locations carousel ---- */
+{const fanEl=document.getElementById('fan');if(fanEl&&matchMedia('(hover:hover) and (pointer:fine)').matches){
+ const c=document.createElement('div');c.className='dcur';c.setAttribute('aria-hidden','true');const s='<span>Drag to navigate</span>'.repeat(4);c.innerHTML='<div class="mq">'+s+s+'</div>';document.body.appendChild(c);
+ let x=0,y=0,cx=0,cy=0,run=false;
+ const tick=()=>{cx+=(x-cx)*.22;cy+=(y-cy)*.22;const w=c.offsetWidth,h=c.offsetHeight;c.style.transform=`translate3d(${cx-w/2}px,${cy-h/2}px,0) scale(1)`;if(run)requestAnimationFrame(tick)};
+ fanEl.addEventListener('pointerenter',e=>{x=cx=e.clientX;y=cy=e.clientY;fanEl.classList.add('hascur');c.classList.add('on');if(!run){run=true;tick()}});
+ fanEl.addEventListener('pointerleave',()=>{c.classList.remove('on','down');fanEl.classList.remove('hascur');run=false});
+ fanEl.addEventListener('pointermove',e=>{x=e.clientX;y=e.clientY});
+ addEventListener('pointerdown',e=>{if(fanEl.contains(e.target))c.classList.add('down')});
+ addEventListener('pointerup',()=>c.classList.remove('down'));}}
 
 /* ---- faq: question pills, answer opens under the tapped one ---- */
 {const QA=[
