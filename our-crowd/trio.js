@@ -6,28 +6,26 @@ const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const L=640,ctxs=cvs.map(c=>c.getContext('2d')),BG='#161616';
 const fit=()=>cvs.forEach(c=>{const w=Math.max(2,Math.round(c.clientWidth*Math.min(devicePixelRatio||1,2)));if(c.width!==w){c.width=w;c.height=w}});
 
-/* ---------- 0 · TEAM: blobs of pixel blocks cut from team photos ---------- */
-const FACES=['p03','p06','p09','p11'].map(n=>{const im=new Image();im.src=`/a/face-${n}-bw.jpg`;return{im,big:null,mid:null,sm:null}});
-const prep=f=>{const im=f.im,s=Math.min(im.naturalWidth,im.naturalHeight),sx=(im.naturalWidth-s)/2,sy=(im.naturalHeight-s)*.25;
-  const mk=n=>{const c=document.createElement('canvas');c.width=c.height=n;const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(im,sx,sy,s,s,0,0,n,n);return c};
-  f.big=mk(480);f.mid=mk(36);f.sm=mk(12)};
-const G=16,CELL=L/G;
-const BL=[{r:.19,a:.55,b:.43,p:0,q:1.3},{r:.17,a:.37,b:.61,p:2,q:.4},{r:.2,a:.48,b:.52,p:4,q:2.6},{r:.16,a:.66,b:.34,p:1,q:3.5}];
+/* ---------- 0 · TEAM: an abstract shape built from blocks, one photo per block ---------- */
+const FACES=Array.from({length:18},(_,i)=>{const im=new Image();im.src=`/a/face-p${String(i+1).padStart(2,'0')}-bw.jpg`;return{im,c:null}});
+const prep=f=>{const im=f.im,s=Math.min(im.naturalWidth,im.naturalHeight),sx=(im.naturalWidth-s)/2,sy=(im.naturalHeight-s)*.2,c=document.createElement('canvas');
+  c.width=c.height=160;c.getContext('2d').drawImage(im,sx,sy,s,s,0,0,160,160);f.c=c};
+const G=10,CELL=L/G;
+const BL=[{r:.18,a:.55,b:.43,p:0,q:1.3},{r:.16,a:.37,b:.61,p:2,q:.4},{r:.19,a:.48,b:.52,p:4,q:2.6},{r:.15,a:.66,b:.34,p:1,q:3.5}];
 function drawTeam(ctx,t){
-  FACES.forEach(f=>{if(!f.big&&f.im.complete&&f.im.naturalWidth)prep(f)});
-  ctx.fillStyle=BG;ctx.fillRect(0,0,L,L);
-  if(!FACES.every(f=>f.big))return;
-  const cs=BL.map(b=>({x:.5+.27*Math.cos(t*b.a+b.p),y:.5+.27*Math.sin(t*b.b+b.q),r:b.r}));
+  FACES.forEach(f=>{if(!f.c&&f.im.complete&&f.im.naturalWidth)prep(f)});
+  ctx.clearRect(0,0,L,L);
+  const rd=FACES.filter(f=>f.c);if(rd.length<6)return;
+  const cs=BL.map(b=>({x:.5+.26*Math.cos(t*b.a+b.p),y:.5+.26*Math.sin(t*b.b+b.q),r:b.r}));
+  ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
   for(let j=0;j<G;j++)for(let i=0;i<G;i++){
-    const x=(i+.5)/G,y=(j+.5)/G;let f=0,best=0,bv=0;
-    for(let k=0;k<cs.length;k++){const c=cs[k],v=c.r*c.r/((x-c.x)**2+(y-c.y)**2+1e-4);f+=v;if(v>bv){bv=v;best=k}}
+    const x=(i+.5)/G,y=(j+.5)/G;let f=0;
+    for(const c of cs)f+=c.r*c.r/((x-c.x)**2+(y-c.y)**2+1e-4);
     if(f<1)continue;
-    const d=f-1,c=cs[best],F=FACES[best],dx=i*CELL,dy=j*CELL,span=c.r*2.7;
-    if(d<.14&&Math.sin(t*5+i*12.9+j*7.7)>.2){ctx.fillStyle='rgb(255,95,15)';ctx.fillRect(dx,dy,CELL-1,CELL-1);continue}
-    const u=Math.min(.999,Math.max(0,(x-c.x)/span+.5)),v=Math.min(.999,Math.max(0,(y-c.y)/span+.5));
-    if(d<1.1){const sm=d<.45,src=sm?F.sm:F.mid,n=sm?12:36;ctx.imageSmoothingEnabled=false;ctx.drawImage(src,Math.floor(u*n),Math.floor(v*n),1,1,dx,dy,CELL-1,CELL-1)}
-    else{ctx.imageSmoothingEnabled=true;const w=CELL/(span*L)*480;ctx.drawImage(F.big,u*480,v*480,Math.max(1,Math.min(w,480-u*480)),Math.max(1,Math.min(w,480-v*480)),dx,dy,CELL-1,CELL-1)}
-  }
+    const sc=Math.min(1,(f-1)*3),sz=(CELL-6)*sc,cx=i*CELL+CELL/2,cy=j*CELL+CELL/2;
+    if(f<1.35&&Math.sin(t*3+i*12.9+j*7.7)>.55){ctx.fillStyle='rgb(255,95,15)';ctx.fillRect(cx-sz/2,cy-sz/2,sz,sz);continue}
+    const h=(i*7+j*13+i*j)%rd.length,k=(h+Math.floor(t*.3+(i*3+j*5)%7))%rd.length;
+    ctx.drawImage(rd[k].c,0,0,160,160,cx-sz/2,cy-sz/2,sz,sz)}
 }
 
 /* ---------- 1 · R&D: blocks stacking, slowly turning ---------- */
@@ -40,7 +38,7 @@ CUBES.forEach((c,i)=>{c.col=PAL[[2,0,1,0,0,1,0,1,0,0,2,0,1,2][i]%3]});
 const FACE=[[[0,1,0],[[-.5,.5,-.5],[.5,.5,-.5],[.5,.5,.5],[-.5,.5,.5]]],[[0,0,1],[[-.5,-.5,.5],[.5,-.5,.5],[.5,.5,.5],[-.5,.5,.5]]],[[0,0,-1],[[-.5,-.5,-.5],[.5,-.5,-.5],[.5,.5,-.5],[-.5,.5,-.5]]],[[1,0,0],[[.5,-.5,-.5],[.5,-.5,.5],[.5,.5,.5],[.5,.5,-.5]]],[[-1,0,0],[[-.5,-.5,-.5],[-.5,-.5,.5],[-.5,.5,.5],[-.5,.5,-.5]]]];
 const eo=x=>1-Math.pow(1-Math.min(1,Math.max(0,x)),3);
 function drawBlocks(ctx,t){
-  ctx.fillStyle=BG;ctx.fillRect(0,0,L,L);
+  ctx.clearRect(0,0,L,L);
   const T=t%9,th=t*.5+.6,ph=.6,cT=Math.cos(th),sT=Math.sin(th),cP=Math.cos(ph),sP=Math.sin(ph),S=L*.155,cx=L/2,cy=L*.56;
   const rot=(x,y,z)=>{const X=x*cT+z*sT,Z=-x*sT+z*cT;return[X,y*cP-Z*sP,y*sP+Z*cP]};
   const P=(x,y,z)=>{const r=rot(x,y-1,z);return[cx+r[0]*S,cy-r[1]*S,r[2]]};
@@ -84,7 +82,7 @@ const LEAF=(()=>{
 const CW=10,CH=18,COLS=64,ROWS=36,RAMP=' .:-=+*#%@';
 const ZB=new Float32Array(COLS*ROWS),LB=new Float32Array(COLS*ROWS);
 function drawLeaves(ctx,t){
-  ctx.fillStyle=BG;ctx.fillRect(0,0,L,L);
+  ctx.clearRect(0,0,L,L);
   ZB.fill(-1e9);LB.fill(-1);
   const th=t*.6,cT=Math.cos(th),sT=Math.sin(th),tl=.5+.1*Math.sin(t*.7),cP=Math.cos(tl),sP=Math.sin(tl),S=L*.34;
   for(let i=0;i<LEAF.length;i+=7){
