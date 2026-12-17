@@ -30,6 +30,8 @@ function build(el){
         f.appendChild(w)});
       n.replaceWith(f)}
     else if(n.nodeType===1&&n.tagName!=='BR'&&n.tagName!=='SVG'&&n.tagName!=='svg')walk(n)})};
+  // flex/grid parents (e.g. a label + arrow row) would spread each word apart: keep the text as one item
+  if(/flex|grid/.test(getComputedStyle(el).display))[...el.childNodes].forEach(n=>{if(n.nodeType===3&&n.textContent.trim()){const w=document.createElement('span');n.replaceWith(w);w.appendChild(n)}});
   walk(el);
   const t=document.createElement('span');t.className='ts-t';t.setAttribute('aria-hidden','true');
   const g=document.createElement('span');g.className='ts-g';const k=document.createElement('span');k.className='ts-k';
