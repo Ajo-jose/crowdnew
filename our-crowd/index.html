@@ -405,7 +405,7 @@ tick();setInterval(tick,15000);
  fan.insertAdjacentHTML('afterbegin',frag);
  const items=[...fan.querySelectorAll('.fi')];
  const clk=()=>fan.querySelectorAll('.ck').forEach(el=>{try{el.textContent=new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',hour12:false,timeZone:el.dataset.tz}).format(new Date())}catch(e){}});clk();setInterval(clk,15000);
- let progress=0,active=0,down=false,sx=0;
+ let progress=(2/N)*100+10,active=0,down=false,sx=0;
  const z=(i,a)=>i===a?N:N-Math.abs(i-a);
  const render=()=>{progress=Math.max(0,Math.min(progress,100));active=Math.floor(progress/100*(N-1));
   items.forEach((it,i)=>{it.style.setProperty('--z',z(i,active));it.style.setProperty('--active',(i-active)/N)})};
