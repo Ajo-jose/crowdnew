@@ -1,0 +1,64 @@
+/* Sustainability page. Prefix: su (hero suh, commitments suc, certifications sue, approach sua, contact sux). Green is the accent on this page only. */
+:root{--gr:#4FD08A}
+.su-m{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}.su-w{display:block}.su-g{color:var(--gr)}
+.pill svg{width:14px;height:14px;flex:none}.pill{white-space:nowrap}
+
+/* HERO: ASCII screen driven by a video; the curve flattens and the screen grows to full-bleed on scroll */
+.suh{position:relative;height:240vh}
+.suh-stick{position:sticky;top:0;height:100vh;overflow:hidden;background:#000}
+.suh-s{position:absolute;inset:0}
+.suh-cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+.suh-v{position:absolute;left:0;top:0;width:2px;height:2px;opacity:0;pointer-events:none}
+.suh-h{position:absolute;z-index:3;left:var(--m);right:var(--m);bottom:clamp(20px,4vh,44px);margin:0;font-size:clamp(41px,calc(10.4vw - 8px),118px);line-height:.9;letter-spacing:-.05em;pointer-events:none;will-change:transform,opacity}
+
+/* COMMITMENTS: pinned; scroll steps through the list */
+.suc{position:relative;height:360vh;border-top:1px solid var(--line)}
+.suc-stick{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;gap:clamp(18px,4vh,44px);padding:calc(76px + 1vh) var(--m) 56px;box-sizing:border-box}
+.suc-h{margin:0;font-size:clamp(40px,min(6.4vw,11vh),96px);line-height:.88;letter-spacing:-.05em}
+.suc-l{list-style:none;margin:0;padding:0}
+.su-r{display:grid;grid-template-columns:clamp(40px,5vw,84px) minmax(0,1.15fr) minmax(0,1fr);gap:clamp(12px,3vw,56px);align-items:center;padding:clamp(12px,2.4vh,26px) 0;border-top:1px solid var(--line);color:rgba(255,255,255,.28);transition:color .4s}
+.su-r:last-child{border-bottom:1px solid var(--line)}
+.su-r.on{color:#fff}.su-r.on .su-rn{color:var(--gr)}
+.su-rn{font-size:clamp(14px,1.1vw,18px);transition:color .4s}
+.su-rt{margin:0;font-size:clamp(30px,min(4.6vw,8vh),76px);line-height:.92;letter-spacing:-.05em}
+.su-rp{margin:0;max-width:34ch;font-size:clamp(15px,min(1.25vw,2.4vh),20px);line-height:1.45;color:inherit;opacity:0;transform:translateY(8px);transition:opacity .45s,transform .45s}
+.su-r.on .su-rp{opacity:1;transform:none;color:#d8d8d8}
+.suc-bar{height:1px;background:var(--line);position:relative}
+.suc-bar i{position:absolute;left:0;top:-1px;height:3px;width:100%;background:var(--gr);transform-origin:0 50%;transform:scaleX(0)}
+
+/* CERTIFICATIONS */
+.sue{padding:clamp(72px,14vh,160px) var(--m);border-top:1px solid var(--line)}
+.sue-h{margin:0 0 clamp(28px,6vh,64px);font-size:clamp(40px,min(6.4vw,11vh),96px);line-height:.88;letter-spacing:-.05em;max-width:12ch}
+.sue-g{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2vw,32px)}
+.su-c{border:1px solid var(--line);border-radius:18px;padding:clamp(20px,2.4vw,40px);display:flex;flex-direction:column;transition:border-color .3s}
+.su-c:hover{border-color:var(--gr)}
+.su-cv{position:relative;aspect-ratio:2/1;margin-bottom:clamp(16px,3vh,32px)}
+.su-cv canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.su-ct{margin:0 0 8px;font-size:clamp(44px,5.4vw,88px);line-height:.9;letter-spacing:-.05em}
+.su-cl{margin:0 0 clamp(10px,1.6vh,16px);font-size:clamp(16px,1.4vw,22px);color:var(--gr)}
+.su-cp{margin:0;max-width:40ch;font-size:clamp(15px,1.2vw,18px);line-height:1.5;color:#c9c9c9}
+
+/* APPROACH */
+.sua{padding:clamp(72px,14vh,160px) var(--m);border-top:1px solid var(--line);display:grid;grid-template-columns:1.3fr 1fr;gap:clamp(24px,5vw,96px);align-items:end}
+.sua-h{margin:0;font-size:clamp(40px,min(6.4vw,11vh),96px);line-height:.88;letter-spacing:-.05em}
+.sua-p{margin:0;max-width:34ch;font-size:clamp(17px,1.5vw,24px);line-height:1.4;color:#d8d8d8;padding-bottom:.4em}
+.sua-l{grid-column:1/-1;list-style:none;margin:clamp(28px,6vh,72px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2vw,32px)}
+.su-s{border-top:1px solid var(--line);padding-top:clamp(14px,2.4vh,26px)}
+.su-sn{font-size:14px;color:var(--gr)}
+.su-st{margin:clamp(10px,2vh,20px) 0;font-size:clamp(40px,4.6vw,76px);line-height:.9;letter-spacing:-.05em}
+.su-sp{margin:0;max-width:30ch;font-size:clamp(15px,1.2vw,18px);line-height:1.5;color:#c9c9c9}
+
+/* CONTACT */
+.sux{padding:clamp(72px,14vh,160px) var(--m);border-top:1px solid var(--line)}
+.sux h2{margin:0 0 clamp(20px,3.6vh,36px);font-size:clamp(40px,min(6.4vw,11vh),96px);line-height:.9;letter-spacing:-.05em;max-width:12ch}
+.sux-b{display:flex;flex-wrap:wrap;gap:10px}
+.sux .pill:not(.cta):hover{background:#fff;color:var(--ink);border-color:#fff}
+
+@media(max-width:991px){.suh-h{font-size:clamp(48px,17vw,72px)}}
+@media(max-width:900px){
+  .suh{height:auto}.suh-stick{position:relative;height:100svh}
+  .suc{height:auto}.suc-stick{position:static;height:auto;padding:clamp(56px,10vh,96px) var(--m)}
+  .su-r{grid-template-columns:1fr;gap:8px;color:#fff}.su-r .su-rn{color:var(--gr)}.su-rp{opacity:1;transform:none;color:#d8d8d8}.suc-bar{display:none}
+  .sue-g,.sua,.sua-l{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){.su-r,.su-rp,.su-c{transition:none}}
