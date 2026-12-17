@@ -23,7 +23,7 @@ crowd-nav,crowd-footer,crowd-logo-wall{display:contents}
 /* <crowd-next> "Keep going": title is smaller than normal section titles; everything centred */
 crowd-next{display:block}
 .cn{background:var(--ink);padding:clamp(60px,10vh,130px) var(--m) clamp(80px,13vh,170px);position:relative}
-.cn-h{margin:0 0 clamp(26px,5vh,56px);text-align:center;font-weight:400;font-size:clamp(30px,min(3.6vw,6vh),60px);line-height:1.08;letter-spacing:-.04em}
+.cn-h{margin:0 0 clamp(26px,5vh,56px);text-align:center;font-weight:400;font-size:clamp(20px,min(1.9vw,3.4vh),32px);line-height:1.1;letter-spacing:-.03em}
 .cn-h .or{color:var(--or)}
 .cn-rows{border-top:1px solid var(--line)}
 .cn-rows a{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:clamp(14px,3vw,52px);border-bottom:1px solid var(--line);padding:clamp(20px,3.2vh,40px) 0;position:relative;overflow:hidden;text-align:center}
