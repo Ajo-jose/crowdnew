@@ -203,6 +203,32 @@ html{overflow-x:clip}
 .dcur.down .mq{animation-play-state:paused;opacity:0;transition:opacity .15s}
 @keyframes dcm{to{transform:translateX(-50%)}}
 @media(hover:none),(prefers-reduced-motion:reduce){.dcur{display:none}.fan.hascur,.fan.hascur *{cursor:grab!important}}
+
+/* Team card: stepped-tiles layout (orange base, paper panel, ink tile for the disc) */
+.kTeam{display:block;padding:clamp(16px,1.6vw,26px)}
+.tm{display:grid;grid-template-columns:repeat(12,1fr);grid-template-rows:repeat(7,1fr);height:clamp(380px,36vw,520px)}
+.tm>*{min-width:0;min-height:0}
+.tm-pn{grid-area:1/1/5/8;background:#efefef;color:var(--ink);border-radius:22px;padding:clamp(18px,2.4vw,40px);display:flex;flex-direction:column;justify-content:space-between}
+.tm-pn h3{font-size:clamp(40px,5.2vw,92px)}
+.tm-pn p{margin:0;font-size:clamp(15px,1.3vw,21px);line-height:1.4;max-width:30ch;text-wrap:pretty}
+.tm-w{background:#efefef;border-radius:18px}
+.tm-ft{grid-area:5/3/7/5;border-radius:0 0 18px 18px}
+.tm-w1{grid-area:3/10/5/12}.tm-w2{grid-area:5/8/7/10}.tm-w3{grid-area:6/10/8/12}
+.tm-disc{grid-area:3/8/5/10;background:var(--ink);border-radius:18px;display:grid;place-items:center;overflow:hidden;padding:3%}
+.tm-disc .asc{height:100%;width:auto;aspect-ratio:1;max-width:none;align-self:auto;overflow:hidden}
+.tm-it{display:flex;flex-direction:column;gap:6px;font-size:clamp(12px,1vw,15px);line-height:1.4;padding:6px clamp(8px,1vw,16px)}
+.tm-it i{font-style:normal;font-size:1.6em;line-height:1;font-weight:300}
+.tm-it b{font-weight:500;font-size:1.1em}
+.tm-it span{opacity:.85;max-width:24ch}
+.tm-it.ia{grid-area:1/8/3/11}.tm-it.ib{grid-area:6/5/8/8}
+.tm-go{grid-area:1/11/3/13;background:#efefef;color:var(--ink);border-radius:18px;display:grid;place-items:center;transition:background .3s,color .3s}
+.tm-go svg{width:36%;height:36%}.tm-go em{display:none;font-style:normal}.tm-go:hover{background:var(--ink);color:#fff}
+@media(max-width:900px){
+  .tm{display:flex;flex-direction:column;gap:12px;height:auto}
+  .tm-w{display:none}.tm-pn{min-height:200px;gap:22px}
+  .tm-disc{aspect-ratio:2/1;width:100%;padding:4%}.tm-it{padding:0}.tm-it span{max-width:none}
+  .tm-go{min-height:56px;border-radius:999px;display:flex;align-items:center;justify-content:center;gap:10px;font-size:15px}.tm-go em{display:inline}.tm-go svg{width:14px;height:14px}
+}
 </style></head>
 <body>
 <div class="grain" aria-hidden="true"></div>
@@ -261,13 +287,15 @@ html{overflow-x:clip}
     <div class="shead"><h2>Inside the crowd</h2></div>
   </div>
   <div class="deckwrap" id="deckwrap">
-    <article class="dk kOr" data-rot="-2.4">
-      <div class="col">
-        <h3>Team</h3>
-        <ul><li>25+ nationalities and 17 languages in one room.</li><li>Strategy, creative, media, technology and production under one roof.</li><li>Eight offices across four continents, working on local time.</li></ul>
-        <span class="go"><i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 12L12 4M5.5 4H12V10.5"/></svg></i>Meet the team</span>
+    <article class="dk kOr kTeam" data-rot="-2.4">
+      <div class="tm">
+        <div class="tm-pn"><h3>Team</h3><p>Strategy, creative, media, technology and production under one roof.</p></div>
+        <div class="tm-w tm-ft"></div><div class="tm-w tm-w1"></div><div class="tm-w tm-w2"></div><div class="tm-w tm-w3"></div>
+        <div class="tm-disc"><div class="asc" data-asc="team"></div></div>
+        <div class="tm-it ia"><i>+</i><b>People</b><span>25+ nationalities and 17 languages in one room.</span></div>
+        <div class="tm-it ib"><i>+</i><b>Reach</b><span>Eight offices across four continents, working on local time.</span></div>
+        <a class="tm-go" href="#" aria-label="Meet the team"><em>Meet the team</em><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 12L12 4M5.5 4H12V10.5"/></svg></a>
       </div>
-      <div class="asc" data-asc="team"></div>
     </article>
     <article class="dk kInk" data-rot="1.8">
       <div class="col">
@@ -333,7 +361,7 @@ logoAscii3D(document.getElementById('ascdisc'), { color:'255,95,15', cell:12, sp
 /* ---- one animating ASCII icon per card, each on its own loop ---- */
 document.querySelectorAll('.asc').forEach(el=>{
   const ink = el.closest('.dk').classList.contains('kInk');
-  asciiIcon(el, { shape: el.dataset.asc, cell:9, speed: .9, color: ink ? '255,95,15' : (el.closest('.dk').classList.contains('kGr') ? '255,255,255' : '16,16,16') });
+  asciiIcon(el, { shape: el.dataset.asc, cell:9, speed: .9, color: (ink||el.closest('.tm-disc')) ? '255,95,15' : (el.closest('.dk').classList.contains('kGr') ? '255,255,255' : '16,16,16') });
 });
 
 /* ---- marquee ---- */
