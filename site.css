@@ -841,3 +841,11 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 /* footer glow: gaussian falloff + light grain (removes banding) */
 .ft{background:radial-gradient(ellipse 85% 80% at 50% 115%,rgba(255,95,15,1) 0%,rgba(255,95,15,.95) 7%,rgba(255,95,15,.84) 14%,rgba(255,95,15,.68) 21%,rgba(255,95,15,.51) 28%,rgba(255,95,15,.35) 35%,rgba(255,95,15,.22) 42%,rgba(255,95,15,.13) 49%,rgba(255,95,15,.07) 56%,rgba(255,95,15,.03) 64%,rgba(255,95,15,.01) 72%,rgba(255,95,15,0) 80%),#0b0b0b!important}
 .ft::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:url(a/grain.png);background-size:180px;opacity:.09;mix-blend-mode:overlay}
+
+/* WHO step header: number top-right, title + copy stacked left (layout only, fonts unchanged) */
+@media (min-width:992px){
+  #who .stepn{display:block;position:relative;padding-right:clamp(90px,9vw,150px)}
+  #who .stepn>.d{position:absolute;right:0;top:0;line-height:.8;margin:0;color:var(--or);font-size:clamp(56px,min(6vw,10vh),96px)}
+  #who .stepn>div{max-width:min(32ch,62%)}
+  #who .stepn p{max-width:30ch}
+}
