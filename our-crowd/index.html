@@ -58,8 +58,8 @@
 .mrow b{font-weight:400;background:var(--or);color:var(--ink);border-radius:999px;height:var(--h);display:inline-flex;align-items:center;padding:0 clamp(20px,2.2vw,34px);font-size:clamp(15px,1.5vw,24px);letter-spacing:-.02em;white-space:nowrap}
 .mrow i{display:block;flex:none;font-style:normal}
 .mrow .ast{width:calc(var(--h)*.95);height:calc(var(--h)*.95);color:var(--or)}.mrow .ast svg{display:block;width:100%;height:100%;max-width:none}
-.mrow .ci{width:calc(var(--h)*.85);height:calc(var(--h)*.85);border-radius:50%;background:#4a4a4a}
-.mrow .rc{width:calc(var(--h)*2.6);height:var(--h);border-radius:calc(var(--h)*.14);background:var(--or)}
+.mrow .ci{width:var(--h);height:var(--h);border-radius:50%;background:#4a4a4a;color:#fff;display:grid;place-items:center;font-size:clamp(15px,1.5vw,24px);letter-spacing:-.02em}
+.mrow .rc{min-width:calc(var(--h)*1.6);padding:0 clamp(16px,1.6vw,26px);height:var(--h);border-radius:calc(var(--h)*.14);background:var(--or);color:var(--ink);display:grid;place-items:center;font-size:clamp(15px,1.5vw,24px);letter-spacing:-.02em;white-space:nowrap}
 @keyframes mv{to{transform:translateX(-50%)}}
 
 /* ---------- 06 STACKED, ROTATED CARDS ---------- */
@@ -350,9 +350,9 @@ document.querySelectorAll('.asc').forEach(el=>{
 });
 
 /* ---- marquee ---- */
-const WORDS=['Every market has a crowd','We find yours','25+ nationalities','17 languages','Four continents','Eight offices'];
-const SEP=['<i class=\"ast\"><svg viewBox=\"0 0 100 100\" fill=\"currentColor\"><g transform=\"translate(50 52)\"><rect x=\"-9\" y=\"-48\" width=\"18\" height=\"50\" rx=\"4\"/><rect x=\"-9\" y=\"-48\" width=\"18\" height=\"50\" rx=\"4\" transform=\"rotate(72)\"/><rect x=\"-9\" y=\"-48\" width=\"18\" height=\"50\" rx=\"4\" transform=\"rotate(144)\"/><rect x=\"-9\" y=\"-48\" width=\"18\" height=\"50\" rx=\"4\" transform=\"rotate(216)\"/><rect x=\"-9\" y=\"-48\" width=\"18\" height=\"50\" rx=\"4\" transform=\"rotate(288)\"/></g></svg></i>','<i class="ci"></i>','<i class="rc"></i>','<i class=\"ast\"><svg viewBox=\"0 0 100 100\" fill=\"currentColor\"><g transform=\"translate(50 52)\"><rect x=\"-9\" y=\"-48\" width=\"18\" height=\"50\" rx=\"4\"/><rect x=\"-9\" y=\"-48\" width=\"18\" height=\"50\" rx=\"4\" transform=\"rotate(72)\"/><rect x=\"-9\" y=\"-48\" width=\"18\" height=\"50\" rx=\"4\" transform=\"rotate(144)\"/><rect x=\"-9\" y=\"-48\" width=\"18\" height=\"50\" rx=\"4\" transform=\"rotate(216)\"/><rect x=\"-9\" y=\"-48\" width=\"18\" height=\"50\" rx=\"4\" transform=\"rotate(288)\"/></g></svg></i>'];
-const line=WORDS.map((w,i)=>`<b>${w}</b>${SEP[i%4]}`).join('');
+const AST='<i class=\"ast\"><svg viewBox=\"0 0 100 100\" fill=\"currentColor\"><g transform=\"translate(50 52)\"><rect x=\"-9\" y=\"-48\" width=\"18\" height=\"50\" rx=\"4\"/><rect x=\"-9\" y=\"-48\" width=\"18\" height=\"50\" rx=\"4\" transform=\"rotate(72)\"/><rect x=\"-9\" y=\"-48\" width=\"18\" height=\"50\" rx=\"4\" transform=\"rotate(144)\"/><rect x=\"-9\" y=\"-48\" width=\"18\" height=\"50\" rx=\"4\" transform=\"rotate(216)\"/><rect x=\"-9\" y=\"-48\" width=\"18\" height=\"50\" rx=\"4\" transform=\"rotate(288)\"/></g></svg></i>';
+const SEQ=[['a'],['p','Every market has a crowd'],['c','8'],['p','Offices'],['r','25+'],['p','Nationalities'],['a'],['p','We find yours'],['c','17'],['p','Languages'],['r','4'],['p','Continents']];
+const line=SEQ.map(([k,v])=>k==='a'?AST:k==='p'?`<b>${v}</b>`:k==='c'?`<i class="ci">${v}</i>`:`<i class="rc">${v}</i>`).join('');
 document.getElementById('mrow').innerHTML=`<span>${line}</span><span>${line}</span>`;
 
 /* ---- hero video: the inline chip grows into the film ---- */
