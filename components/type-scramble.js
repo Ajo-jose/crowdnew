@@ -16,13 +16,21 @@ css.textContent='[data-scramble].ts-on{position:relative}[data-scramble].ts-on .
 document.head.appendChild(css);
 
 function build(el){
-  const txt=el.textContent.trim();el.setAttribute('aria-label',txt);
-  el.textContent='';const chars=[];
-  txt.split(/(\s+)/).forEach(tok=>{
-    if(/^\s+$/.test(tok)){el.appendChild(document.createTextNode(' '));return}
-    const w=document.createElement('span');w.className='ts-w';w.setAttribute('aria-hidden','true');
-    [...tok].forEach(ch=>{const c=document.createElement('span');c.className='ts-c';c.textContent=ch;w.appendChild(c);chars.push(c)});
-    el.appendChild(w)});
+  const txt=el.textContent.replace(/\s+/g,' ').trim();el.setAttribute('aria-label',txt);
+  const chars=[];
+  // keeps inline markup (<br>, <span class>, arrows): only text nodes are split
+  const walk=node=>{[...node.childNodes].forEach(n=>{
+    if(n.nodeType===3){
+      const f=document.createDocumentFragment();
+      n.textContent.split(/(\s+)/).forEach(tok=>{
+        if(!tok)return;
+        if(/^\s+$/.test(tok)){f.appendChild(document.createTextNode(' '));return}
+        const w=document.createElement('span');w.className='ts-w';w.setAttribute('aria-hidden','true');
+        [...tok].forEach(ch=>{const c=document.createElement('span');c.className='ts-c';c.textContent=ch;w.appendChild(c);chars.push(c)});
+        f.appendChild(w)});
+      n.replaceWith(f)}
+    else if(n.nodeType===1&&n.tagName!=='BR'&&n.tagName!=='SVG'&&n.tagName!=='svg')walk(n)})};
+  walk(el);
   const t=document.createElement('span');t.className='ts-t';t.setAttribute('aria-hidden','true');
   const g=document.createElement('span');g.className='ts-g';const k=document.createElement('span');k.className='ts-k';
   t.append(g,k);el.appendChild(t);el.classList.add('ts-on');
@@ -60,18 +68,26 @@ function play(o,delay){
     o.raf=requestAnimationFrame(tick)};
   o.k.style.opacity=1;o.raf=requestAnimationFrame(tick)}
 
-function init(){
-  const els=[...document.querySelectorAll('[data-scramble]')];if(!els.length||RM)return;
-  const items=els.map(build);
-  let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>items.forEach(o=>{if(o.playing)return}),200)});
-  items.forEach(o=>{
-    const d=parseFloat(o.el.dataset.scrambleDelay||0),panel=o.el.closest('.wp');o.playing=false;
+const shown=el=>{let o=1;for(let e=el;e&&e!==document.documentElement;e=e.parentElement){const c=getComputedStyle(e);if(c.visibility==='hidden'||c.display==='none')return false;o*=parseFloat(c.opacity);if(o<.5)return false}return true};
+const done=new WeakSet();
+function scan(root){
+  if(RM)return;
+  const els=[...(root||document).querySelectorAll('[data-scramble]')].filter(e=>!done.has(e));
+  els.forEach(el=>{
+    done.add(el);const o=build(el);
+    const d=parseFloat(el.dataset.scrambleDelay||0),panel=el.closest('.wp');
     if(panel){
       let was=panel.classList.contains('on');if(was)play(o,d);
       new MutationObserver(()=>{const on=panel.classList.contains('on');if(on&&!was)play(o,d);if(!on&&was)reset(o);was=on}).observe(panel,{attributes:true,attributeFilter:['class']});
     }else{
-      new IntersectionObserver((es,io)=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(o.el);play(o,d)}}),{threshold:.6}).observe(o.el);
-    }});
+      // plays once, when the text is on screen and actually visible (not in a hidden scene)
+      let timer=0,started=false;
+      const check=()=>{if(started)return;const r=el.getBoundingClientRect();
+        if(r.top<innerHeight*.92&&r.bottom>0&&shown(el)){started=true;io.disconnect();clearInterval(timer);play(o,d)}};
+      const io=new IntersectionObserver(es=>{es.forEach(e=>{clearInterval(timer);if(e.isIntersecting&&!started){check();if(!started)timer=setInterval(check,120)}})},{threshold:.3});
+      io.observe(el)}});
 }
-if(document.fonts&&document.fonts.ready)document.fonts.ready.then(init);else addEventListener('load',init);
+window.TypeScramble={scan};
+const go=()=>scan();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(go);else addEventListener('load',go);
 })();
