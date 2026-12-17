@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Our Crowd</title>
 <meta name="claude:search" content="Our Crowd page for the Crowd agency: a headline with an inline video chip that enlarges on scroll, an ASCII art disc, vision and beliefs folds that reveal from the sides, a marquee, and three rotated stacked cards for Team, R&D and Sustainability.">
-<link rel="stylesheet" href="/site.css"><link rel="stylesheet" href="/components/components.css"><script src="/components/site-data.js"></script><script src="/components/crowd-nav.js"></script><script src="/components/crowd-footer.js"></script><script src="/components/crowd-logo-wall.js"></script><link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="nav.css">
+<link rel="stylesheet" href="/site.css"><link rel="stylesheet" href="/components/components.css"><script src="/components/site-data.js"></script><script src="/components/crowd-nav.js"></script><script src="/components/crowd-footer.js"></script><script src="/components/crowd-logo-wall.js"></script><script src="/components/crowd-next.js"></script><link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="nav.css">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
 <style>
 .pad{padding-inline:var(--m)}
@@ -118,26 +118,7 @@
 .strip figure:hover img{transform:scale(1.045);filter:grayscale(0) contrast(1.02) brightness(1)}
 .strip figcaption{margin-top:12px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
 
-/* ---------- 10 NEXT ---------- */
-#next{background:var(--ink);padding:clamp(60px,10vh,130px) var(--m) clamp(80px,13vh,170px);position:relative}
-.rows{border-top:1px solid var(--line)}
-.rows a{display:grid;grid-template-columns:3ch 1fr auto;gap:clamp(14px,3vw,52px);align-items:center;
-  border-bottom:1px solid var(--line);padding:clamp(20px,3.2vh,40px) 0;position:relative;overflow:hidden;
-  transition:padding-left .45s var(--ease-card,cubic-bezier(.7,0,.15,1))}
-.rows a::before{content:'';position:absolute;inset:0;background:var(--or);transform:translateY(101%);transition:transform .55s var(--ease-card,cubic-bezier(.7,0,.15,1));z-index:0}
-.rows a:hover::before{transform:none}
-.rows a>*{position:relative;z-index:1}
-.rows a:hover{padding-left:clamp(12px,2vw,34px);color:var(--ink)}
-.rows .num{font-size:11px;letter-spacing:.08em;color:var(--mut)}
-.rows a:hover .num{color:rgba(16,16,16,.6)}
-.rows .ttl{font-size:clamp(26px,3.6vw,64px);line-height:1;letter-spacing:-.045em}
-.rows .arw{width:30px;height:30px;display:grid;place-items:center;border:1px solid currentColor;border-radius:50%}
-.rows .arw svg{width:12px;height:12px}
-#peek{position:fixed;z-index:60;width:clamp(170px,16vw,250px);aspect-ratio:3/4;pointer-events:none;overflow:hidden;
-  opacity:0;transform:translate(-50%,-50%) scale(.9);transition:opacity .3s,transform .5s var(--ease-card,cubic-bezier(.7,0,.15,1))}
-#peek.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
-#peek img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05)}
-@media(hover:none){#peek{display:none}}
+
 
 /* ---------- 11 FOOTER ---------- */
 
@@ -146,7 +127,6 @@
   #heroWrap{height:210svh}
   .offices button{grid-template-columns:2.4ch 1fr;gap:12px}
   .offices .tz,.offices .clock{display:none}
-  .rows a{grid-template-columns:2.4ch 1fr auto;gap:12px}
   .ascdisc{opacity:.45}
   .duo,.duo.flip{grid-template-columns:1fr;gap:26px}
   .duo.flip .dcard,.duo.flip .ddisc{order:initial}
@@ -328,11 +308,7 @@ html{overflow-x:clip}
 </section>
 
 <!-- 10 next -->
-<section id="next">
-  <div class="sh"><h2>Keep <span class="or">going.</span></h2></div>
-  <div class="rows" id="rows"></div>
-</section>
-<div id="peek" aria-hidden="true"><img alt=""></div>
+<crowd-next></crowd-next>
 
 <crowd-footer></crowd-footer>
 
@@ -446,18 +422,6 @@ strip.innerHTML=SHOTS.map(g=>`<figure><span class="ph"><img src="${g[0]}" alt=""
  strip.addEventListener('touchstart',()=>{auto=false;setTimeout(()=>{auto=!RMo},4000)},{passive:true});
  const drift=t=>{const dt=Math.min(64,t-tl);tl=t;if(auto&&vis&&!hov&&!down&&!raf){const mx=strip.scrollWidth-strip.clientWidth;if(Math.abs(strip.scrollLeft-pos)>2)pos=strip.scrollLeft;pos+=dt*.045;if(pos>=mx)pos=0;strip.scrollLeft=pos}else pos=strip.scrollLeft;requestAnimationFrame(drift)};
  strip.style.scrollSnapType='none';requestAnimationFrame(drift);}
-
-/* ---- 10 next: rows with a preview that follows the cursor ---- */
-const NEXT=[['Results','/#cases','a/t-head-bw.jpg'],['Solutions','/#wwd','a/t-sumsub-bw.jpg'],['Join Us','#foot','a/face-p04-bw.jpg']];
-document.getElementById('rows').innerHTML=NEXT.map((n,i)=>`<a href="${n[1]}" data-img="${n[2]}">
-  <span class="num">0${i+1}</span><span class="ttl d">${n[0]}</span>
-  <span class="arw"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 12L12 4M5.5 4H12V10.5"/></svg></span></a>`).join('');
-{const peek=document.getElementById('peek'),pimg=peek.querySelector('img');let tx=0,ty=0,cx=0,cy=0,on=false;
- document.querySelectorAll('#rows a').forEach(a=>{
-   a.addEventListener('pointerenter',e=>{pimg.src=a.dataset.img;on=true;peek.classList.add('on');cx=tx=e.clientX;cy=ty=e.clientY});
-   a.addEventListener('pointerleave',()=>{on=false;peek.classList.remove('on')});
-   a.addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY})});
- (function loop(){cx+=(tx-cx)*.14;cy+=(ty-cy)*.14;if(on)peek.style.left=cx+'px',peek.style.top=cy+'px';requestAnimationFrame(loop)})();}
 
 /* ---- faq: question pills, answer opens under the tapped one ---- */
 {const QA=[

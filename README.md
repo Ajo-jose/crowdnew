@@ -17,7 +17,8 @@ Home v3 of thisiscrowd.com. Vanilla HTML, CSS and JS. No build step.
 | Element | Use |
 |---|---|
 | `<crowd-nav home="#hero">` | Navbar: letter-roll links, frosted strip on scroll, mobile pill and sheet |
-| `<crowd-footer>` | Footer. Add `globe` on pages that run the office globe (Home) |
+| `<crowd-footer>` | The one global footer (office globe included). Loads `components/footer-world.js`; the page needs the three.js importmap |
+| `<crowd-next>` | "Keep going" closing section: small centred title, centred rows. Optional `heading` and `items` attributes |
 | `<crowd-logo-wall heading="Brands … <b>impact</b>" columns="5">` | Marquee headline and client logo tiles with pointer glow |
 
 Links, tagline, legal text, socials and logos live in `components/site-data.js`. See `components/index.html` for a demo.
@@ -26,4 +27,4 @@ Home keeps its own tile-mosaic logo wall (driven by the page's WebGL mosaic). `<
 
 ## Pages
 - `/` Home v3
-- `/our-crowd/` Our Crowd (first draft). Uses the shared `<crowd-nav>`; keeps its own footer for now.
+- `/our-crowd/` Our Crowd (first draft). Uses the shared `<crowd-nav>`; uses the shared footer and `<crowd-next>`.

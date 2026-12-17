@@ -2,8 +2,6 @@
 crowd-nav,crowd-footer,crowd-logo-wall{display:contents}
 
 /* Footer without the office globe (inner pages): compact, content-height. */
-crowd-footer:not([globe]) .ft{height:auto;min-height:0;padding-bottom:0}
-crowd-footer:not([globe]) .ft>.legal{margin-top:clamp(40px,8vh,96px);padding-block:20px}
 
 /* Logo wall */
 .lw{position:relative;padding-block:clamp(48px,9vh,120px);background:var(--ink);color:#fff;overflow:hidden}
@@ -21,3 +19,24 @@ crowd-footer:not([globe]) .ft>.legal{margin-top:clamp(40px,8vh,96px);padding-blo
 .lw-tile[hidden]{display:none}
 @media(max-width:700px){.lw-rows{--th:clamp(84px,13vh,120px)}.lw-tile{background-size:56% 40%}}
 @media(prefers-reduced-motion:reduce){.lw-big .mqh{animation:none}}
+
+/* <crowd-next> "Keep going": title is smaller than normal section titles; everything centred */
+crowd-next{display:block}
+.cn{background:var(--ink);padding:clamp(60px,10vh,130px) var(--m) clamp(80px,13vh,170px);position:relative}
+.cn-h{margin:0 0 clamp(26px,5vh,56px);text-align:center;font-weight:400;font-size:clamp(30px,min(3.6vw,6vh),60px);line-height:1.08;letter-spacing:-.04em}
+.cn-h .or{color:var(--or)}
+.cn-rows{border-top:1px solid var(--line)}
+.cn-rows a{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:clamp(14px,3vw,52px);border-bottom:1px solid var(--line);padding:clamp(20px,3.2vh,40px) 0;position:relative;overflow:hidden;text-align:center}
+.cn-rows a::before{content:'';position:absolute;inset:0;background:var(--or);transform:translateY(101%);transition:transform .55s cubic-bezier(.7,0,.15,1);z-index:0}
+.cn-rows a:hover::before{transform:none}
+.cn-rows a>*{position:relative;z-index:1}
+.cn-rows a:hover{color:var(--ink)}
+.cn-num{justify-self:start;font-size:11px;letter-spacing:.08em;color:var(--mut)}
+.cn-rows a:hover .cn-num{color:rgba(16,16,16,.6)}
+.cn-t{font-size:clamp(26px,3.4vw,60px);line-height:1;letter-spacing:-.045em}
+.cn-arw{justify-self:end;width:30px;height:30px;display:grid;place-items:center;border:1px solid currentColor;border-radius:50%}
+.cn-arw svg{width:12px;height:12px}
+.cn-peek{position:fixed;z-index:60;width:clamp(170px,16vw,250px);aspect-ratio:3/4;pointer-events:none;overflow:hidden;opacity:0;transform:translate(-50%,-50%) scale(.9);transition:opacity .3s,transform .3s}
+.cn-peek.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.cn-peek img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05)}
+@media(hover:none){.cn-peek{display:none}}
