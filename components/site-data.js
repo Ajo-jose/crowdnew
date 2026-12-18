@@ -1,9 +1,9 @@
 /* Crowd shared site data. Edit links here; every page picks them up. */
 window.CROWD={
   logo:'/a/crowd-logo.svg',
-  nav:[{"href": "/#cases", "label": "Results"}, {"href": "/#wwd", "label": "Solutions"}, {"href": "/our-crowd/", "label": "Our Crowd"}, {"href": "/#foot", "label": "Global"}, {"href": "#", "label": "Join Us"}, {"href": "/#insights", "label": "Newsroom"}],
+  nav:[{"href": "/#cases", "label": "Results"}, {"href": "/#wwd", "label": "Solutions"}, {"href": "/our-crowd/", "label": "Our Crowd"}, {"href": "/worldwide/", "label": "Worldwide"}, {"href": "#", "label": "Join Us"}, {"href": "/#insights", "label": "Newsroom"}],
   cta:{href:'/#cta',label:'Start a project'},
-  footerLinks:[{"href": "/#cases", "label": "Results"}, {"href": "/#wwd", "label": "Solutions"}, {"href": "/our-crowd/", "label": "Our Crowd"}, {"href": "#", "label": "Join Us"}, {"href": "/#insights", "label": "Newsroom"}, {"href": "#", "label": "Resources"}, {"href": "#", "label": "Sustainability"}, {"href": "#", "label": "Contact"}],
+  footerLinks:[{"href": "/#cases", "label": "Results"}, {"href": "/#wwd", "label": "Solutions"}, {"href": "/our-crowd/", "label": "Our Crowd"}, {"href": "/worldwide/", "label": "Worldwide"}, {"href": "#", "label": "Join Us"}, {"href": "/#insights", "label": "Newsroom"}, {"href": "#", "label": "Resources"}, {"href": "/sustainability/", "label": "Sustainability"}, {"href": "#", "label": "Contact"}],
   legal:[{"href": "#", "label": "The Crowd Group"}, {"href": "#", "label": "Privacy Policy"}, {"href": "#", "label": "Terms and Conditions"}, {"href": "#", "label": "Modern Slavery Statement"}],
   copyright:'© 2026 The Crowd Group Limited. All rights reserved.',
   companyNo:'Company No: 11084700',
