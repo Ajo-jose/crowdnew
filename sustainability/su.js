@@ -1,5 +1,5 @@
-/* Sustainability: (1) hero video rendered as ASCII on a curved screen that flattens and goes full-bleed on scroll,
-   (2) pinned commitments that step with scroll, (3) rotating ASCII rings on the certification cards. */
+/* Sustainability: (1) hero video shown as supplied,
+   (2) three silver 3D ASCII objects for the pillars, (3) rotating ASCII rings on the certification cards and an ASCII globe on the guide. */
 (()=>{
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches,FINE=matchMedia('(hover:hover) and (pointer:fine)').matches;
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -7,63 +7,75 @@ const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),sm=t=>t*t*(3-2*t),lerp=(a,b,t
 const MONO='ui-monospace,Menlo,Consolas,monospace',RAMP=' .,:;-=+*#%@',GRN=[79,208,138];
 const stacked=matchMedia('(max-width:900px)');
 
-/* ---------- 1 · HERO ---------- */
-(()=>{
-  const sec=$('#suh'),cv=$('.suh-cv'),vid=$('.suh-v'),h1=$('.suh-h');if(!sec||!cv)return;
-  const ctx=cv.getContext('2d'),sc=document.createElement('canvas'),sx=sc.getContext('2d',{willReadFrequently:true}),COLS=132;
-  const poster=new Image();poster.src=vid.getAttribute('poster');
-  let W=0,H=0,dpr=1,vis=false,raf=0,mx=-1e4,my=-1e4,smx=-1e4,smy=-1e4,ready=false;
-  const size=()=>{dpr=Math.min(devicePixelRatio||1,2);const r=cv.getBoundingClientRect();W=r.width;H=r.height;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)};
-  const src=()=>vid.readyState>=2&&vid.videoWidth?vid:(poster.complete&&poster.naturalWidth?poster:null);
-  const draw=now=>{
-    const s=src();ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);if(!s)return;
-    const span=sec.offsetHeight-innerHeight,p=stacked.matches?0:clamp(-sec.getBoundingClientRect().top/span),pe=sm(clamp(p/.85));
-    const th=h1.offsetHeight,stk=stacked.matches;
-    const rw=stk?W:lerp(W*.66,W,pe),rx=(W-rw)/2,ry=stk?0:lerp(84,0,pe),rb=stk?H:lerp(H-th-30,H,pe),rh=rb-ry;
-    const cw=rw/COLS,fs=cw/.6,ch=fs*1.02,ROWS=Math.max(8,Math.round(rh/ch));
-    if(sc.width!==COLS||sc.height!==ROWS){sc.width=COLS;sc.height=ROWS}
-    const vw=s.videoWidth||s.naturalWidth,vh=s.videoHeight||s.naturalHeight,ar=rw/rh,va=vw/vh;let cx0=0,cy0=0,cw0=vw,ch0=vh;
-    if(va>ar){cw0=vh*ar;cx0=(vw-cw0)/2}else{ch0=vw/ar;cy0=(vh-ch0)/2}
-    sx.drawImage(s,cx0,cy0,cw0,ch0,0,0,COLS,ROWS);const d=sx.getImageData(0,0,COLS,ROWS).data;
-    const k=.1*(1-pe),R=Math.min(rw,rh)*.16;ctx.font=`500 ${fs.toFixed(1)}px ${MONO}`;ctx.textBaseline='middle';ctx.textAlign='center';
-    for(let j=0;j<ROWS;j++){const v=(j+.5)/ROWS*2-1;
-      for(let i=0;i<COLS;i++){const o=(j*COLS+i)*4;let r=d[o],g=d[o+1],b=d[o+2],l=(.299*r+.587*g+.114*b)/255;
-        const u=(i+.5)/COLS*2-1,X=rx+rw/2+u*(1-k*v*v)*rw/2,Y=ry+rh/2+v*(1-k*u*u)*rh/2;
-        const dx=X-smx,dy=Y-smy,dd=dx*dx+dy*dy;if(dd<R*R){const f=1-Math.sqrt(dd)/R;l+=.55*f*f}
-        l=Math.min(1,Math.pow(l,.78)*1.55);if(l<.07){ctx.fillStyle='rgba(79,208,138,.13)';ctx.fillText('.',X,Y);continue}
-        const m=.4,cr=lerp(r,GRN[0],m)*1.2,cg=lerp(g,GRN[1],m)*1.2,cb=lerp(b,GRN[2],m)*1.2;
-        ctx.fillStyle=`rgba(${Math.min(255,cr)|0},${Math.min(255,cg)|0},${Math.min(255,cb)|0},${(.3+.7*l).toFixed(2)})`;
-        ctx.fillText(RAMP[Math.min(RAMP.length-1,Math.floor(l*RAMP.length))],X,Y)}}
-    h1.style.opacity=stk?1:(1-clamp((pe-.45)/.4)).toFixed(3);h1.style.transform=`translate3d(0,${(pe*70).toFixed(1)}px,0)`;
-  };
-  const loop=now=>{raf=0;if(!vis||document.hidden)return;smx+=(mx-smx)*.2;smy+=(my-smy)*.2;draw(now);raf=requestAnimationFrame(loop)};
-  const kick=()=>{if(!raf&&vis)raf=requestAnimationFrame(loop)};
-  size();new ResizeObserver(()=>{size();draw()}).observe(cv);poster.onload=()=>draw();
-  new IntersectionObserver(e=>{vis=e[0].isIntersecting;if(vis&&!RM)vid.play().catch(()=>{});else vid.pause();kick()},{rootMargin:'10% 0px'}).observe(sec);
-  if(RM){vid.removeAttribute('autoplay');vid.pause()}
-  if(FINE)sec.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top;if(smx<-1e3){smx=mx;smy=my}});
-  sec.addEventListener('pointerleave',()=>{mx=my=-1e4});
-  if(RM)addEventListener('scroll',()=>draw(),{passive:true});
-})();
+/* ---------- 1 · HERO: the supplied video, shown as is ---------- */
+(()=>{const v=$('.suh-v');if(v&&RM){v.removeAttribute('autoplay');v.pause()}})();
 
-/* ---------- 2 · COMMITMENTS ---------- */
+/* ---------- 2 · PILLARS: silver 3D ASCII objects (light bulb, queen, wind turbine) ---------- */
 (()=>{
-  const sec=$('#commitments');if(!sec)return;const rows=$$('.su-r'),bar=$('.suc-bar i'),N=rows.length;let cur=-1,vis=false;
-  const upd=()=>{if(stacked.matches)return;const span=sec.offsetHeight-innerHeight,p=clamp(-sec.getBoundingClientRect().top/span),i=Math.min(N-1,Math.floor(p*N));
-    if(i!==cur){cur=i;rows.forEach((r,k)=>r.classList.toggle('on',k===i))}bar.style.transform=`scaleX(${p.toFixed(3)})`};
-  addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
+  const els=$$('.suo-v');if(!els.length)return;
+  const COLS=70,ROWS=56,SR=' .:-=+*#%@';
+  const revolve=(rf,ys,nt,crown)=>{const P=[];for(let a=0;a<ys;a++){const y=-.92+1.87*a/(ys-1),e=.004,r0=rf(y),dr=(rf(y+e)-rf(y-e))/(2*e);
+    for(let b=0;b<nt;b++){const t=6.2832*b/nt;let r=r0;if(crown&&y>.5)r*=1+crown*Math.max(0,Math.cos(8*t));
+      const n=Math.hypot(1,dr),nx=Math.cos(t)/n,ny=-dr/n,nz=Math.sin(t)/n;P.push([r*Math.cos(t),y,r*Math.sin(t),nx,ny,nz])}}return P};
+  const interp=(T)=>y=>{if(y<=T[0][0])return T[0][1];for(let i=1;i<T.length;i++)if(y<=T[i][0]){const k=(y-T[i-1][0])/(T[i][0]-T[i-1][0]);return T[i-1][1]+(T[i][1]-T[i-1][1])*k*k*(3-2*k)}return T[T.length-1][1]};
+  const bulb=revolve(y=>y<-.2?(y<-.9?0:.25+(y<-.5?.025*Math.sin(y*62):0)):Math.sqrt(Math.max(0,.36-(y-.35)**2)),220,120);
+  const queen=revolve(interp([[-.92,.02],[-.9,.55],[-.8,.6],[-.7,.46],[-.5,.3],[-.1,.18],[.1,.2],[.2,.36],[.34,.3],[.5,.36],[.72,.56],[.86,.5],[.94,.1]]),240,120,.18);
+  const tower=revolve(y=>y<-.92||y>.33?0:.075-.04*(y+.92)/1.25,120,48).concat(revolve(y=>Math.sqrt(Math.max(0,.0121-(y-.34)**2)),30,40).filter(p=>p[1]>.2));
+  const turbine=t=>{const P=tower.slice(),hx=0,hy=.34,hz=.12;
+    for(let bl=0;bl<3;bl++){const ang=t*1.1+bl*2.0944,ux=Math.cos(ang),uy=Math.sin(ang),vx=-uy,vy=ux;
+      for(let q=0;q<46;q++){const s=q/45,w=.085*(1-.72*s)+.012,L=.06+.66*s;
+        for(let k=0;k<14;k++){const f=6.2832*k/14,cf=Math.cos(f),sf=Math.sin(f);
+          const nx=vx*cf/w,ny=vy*cf/w,nz=sf/.014,nn=Math.hypot(nx,ny,nz);
+          P.push([hx+ux*L+vx*w*cf,hy+uy*L+vy*w*cf,hz+.014*sf,nx/nn,ny/nn,nz/nn])}}}
+    for(let a=0;a<14;a++)for(let b=0;b<24;b++){const p=3.1416*a/13,t2=6.2832*b/24;P.push([hx+.07*Math.sin(p)*Math.cos(t2),hy+.07*Math.cos(p),hz+.07*Math.sin(p)*Math.sin(t2),Math.sin(p)*Math.cos(t2),Math.cos(p),Math.sin(p)*Math.sin(t2)])}
+    return P};
+  const objs=els.map(el=>({el,cv:$('canvas',el),ctx:$('canvas',el).getContext('2d'),m:el.dataset.m,vis:false,t:0,last:0}));
+  const zb=new Float32Array(COLS*ROWS),lb=new Float32Array(COLS*ROWS),sb=new Float32Array(COLS*ROWS);
+  const L0=(()=>{const l=[-.45,.55,.7],n=Math.hypot(...l);return l.map(v=>v/n)})();
+  const draw=(o,now)=>{
+    const dt=o.last?Math.min(.05,(now-o.last)/1000):0;o.last=now;o.t+=dt*(RM?0:1);
+    const dp=Math.min(devicePixelRatio||1,2),W=Math.max(2,Math.round(o.el.clientWidth*dp)),H=Math.max(2,Math.round(o.el.clientHeight*dp));
+    if(o.cv.width!==W||o.cv.height!==H){o.cv.width=W;o.cv.height=H}
+    const turb=o.m==='turbine',pts=turb?turbine(o.t):o.m==='bulb'?bulb:queen,ry=turb?Math.sin(o.t*.5)*.45+.25:o.t*.6,cy=Math.cos(ry),sy=Math.sin(ry);
+    const K=ROWS*.46,kx=(H/ROWS)/(W/COLS);zb.fill(-9);lb.fill(-1);sb.fill(0);
+    for(let i=0;i<pts.length;i++){const p=pts[i],x=p[0]*cy+p[2]*sy,z=-p[0]*sy+p[2]*cy,y=p[1],nx=p[3]*cy+p[5]*sy,nz=-p[3]*sy+p[5]*cy,ny=p[4];
+      const xp=Math.round(COLS/2+x*K*kx),yp=Math.round(ROWS/2-y*K+1);if(xp<0||xp>=COLS||yp<0||yp>=ROWS)continue;
+      const id=yp*COLS+xp;if(z>zb[id]){zb[id]=z;const d=nx*L0[0]+ny*L0[1]+nz*L0[2];lb[id]=Math.max(0,d);const h=Math.max(0,2*d*nz-L0[2]);sb[id]=Math.pow(h,24)}}
+    const c=o.ctx,cw=W/COLS,ch=H/ROWS;c.clearRect(0,0,W,H);c.font=`600 ${Math.round(ch*1.05)}px ${MONO}`;c.textBaseline='middle';c.textAlign='center';
+    for(let j=0;j<ROWS;j++)for(let i=0;i<COLS;i++){const id=j*COLS+i;if(lb[id]<0)continue;const l=Math.min(1,lb[id]*.9+.12+sb[id]*.6);
+      const g=150+105*l|0;c.fillStyle=`rgba(${g-8},${g},${Math.min(255,g+8)},${(.35+.65*l).toFixed(2)})`;
+      c.fillText(SR[Math.min(SR.length-1,Math.floor(l*SR.length))],(i+.5)*cw,(j+.5)*ch)}
+  };
+  let raf=0;const loop=n=>{raf=0;let any=false;objs.forEach(o=>{if(o.vis){any=true;draw(o,n)}});if(any&&!RM)raf=requestAnimationFrame(loop)};
+  const io=new IntersectionObserver(es=>{es.forEach(e=>{const o=objs.find(r=>r.el===e.target);o.vis=e.isIntersecting;if(o.vis){o.last=0;draw(o,performance.now())}});if(!raf)raf=requestAnimationFrame(loop)},{rootMargin:'10% 0px'});
+  objs.forEach(o=>io.observe(o.el));new ResizeObserver(()=>objs.forEach(o=>o.vis&&draw(o,performance.now()))).observe(document.body);
 })();
 
 /* ---------- 3 · ASCII RINGS ---------- */
 (()=>{
   const cvs=$$('.su-cv');if(!cvs.length)return;
-  const COLS=108,ROWS=45,P=[{R1:1,R2:2,a:.9,b:.6,sa:.7,sb:.35},{R1:.72,R2:2.1,a:1.2,b:2.1,sa:-.55,sb:.3}];
+  const GC=90,GR=45,COLS=108,ROWS=45,P=[{R1:1,R2:2,a:.9,b:.6,sa:.7,sb:.35},{R1:.72,R2:2.1,a:1.2,b:2.1,sa:-.55,sb:.3},{globe:1}];
   const rings=cvs.map(el=>{const cv=$('canvas',el),ctx=cv.getContext('2d'),k=P[+el.dataset.k]||P[0];
     const o={el,cv,ctx,k,boost:1,vis:false,t:0,last:0};
-    if(FINE){const c=el.closest('.su-c');c.addEventListener('pointerenter',()=>o.boost=3);c.addEventListener('pointerleave',()=>o.boost=1)}
+    const c=el.closest('.su-c');if(FINE&&c){c.addEventListener('pointerenter',()=>o.boost=3);c.addEventListener('pointerleave',()=>o.boost=1)}
     return o});
   const zb=new Float32Array(COLS*ROWS),lb=new Float32Array(COLS*ROWS);
+  const globe=(o,now)=>{
+    const dt=o.last?Math.min(.05,(now-o.last)/1000):0;o.last=now;o.t+=dt*(RM?0:o.boost)*.35;
+    const W=Math.max(2,Math.round(o.el.clientWidth*Math.min(devicePixelRatio||1,2))),hh=Math.round(o.el.clientHeight*Math.min(devicePixelRatio||1,2));
+    if(o.cv.width!==W||o.cv.height!==hh){o.cv.width=W;o.cv.height=hh}
+    const c=o.ctx,cw=W/GC,ch=hh/GR;c.clearRect(0,0,W,hh);c.font=`600 ${Math.round(ch*1.05)}px ${MONO}`;c.textBaseline='middle';c.textAlign='center';
+    for(let j=0;j<GR;j++)for(let i=0;i<GC;i++){
+      const x=((i+.5)/GC-.5)*2*1.02,y=-((j+.5)/GR-.5)*2*1.02,r2=x*x+y*y;if(r2>1)continue;const z=Math.sqrt(1-r2),lat=Math.asin(y),lon=Math.atan2(x,z)+o.t;
+      const land=Math.sin(2.6*lon+.5)*Math.cos(1.5*lat)+.7*Math.sin(4.7*lon-2.4*lat+1)+.5*Math.sin(7.9*lon+3.1*lat)+.3*Math.sin(11*lon-5*lat)>.85;
+      const grid=(Math.abs((lon*57.3+360)%30)<1.1||Math.abs((lat*57.3+90)%30)<1.1);
+      const L=clamp(z*.85+x*.25+.1);let ch2,a;
+      if(land){ch2=RAMP[Math.min(RAMP.length-1,Math.floor(L*RAMP.length)+1)];a=.35+.65*L;c.fillStyle=`rgba(${GRN[0]},${GRN[1]},${GRN[2]},${a.toFixed(2)})`}
+      else{ch2=grid?':':'.';a=(grid?.22:.14)+.2*L;c.fillStyle=`rgba(235,255,244,${a.toFixed(2)})`}
+      c.fillText(ch2,(i+.5)*cw,(j+.5)*ch)}
+  };
   const draw=(o,now)=>{
+    if(o.k.globe)return globe(o,now);
     const dt=o.last?Math.min(.05,(now-o.last)/1000):0;o.last=now;o.t+=dt*(RM?0:o.boost);
     const W=Math.max(2,Math.round(o.el.clientWidth*Math.min(devicePixelRatio||1,2)));
     const hh=Math.round(o.el.clientHeight*Math.min(devicePixelRatio||1,2));
@@ -92,7 +104,7 @@ if(g&&window.ScrollTrigger&&!RM){
   g.registerPlugin(ScrollTrigger);
   g.from('.su-w',{yPercent:112,duration:1.25,ease:'power4.out',stagger:.08,delay:.2});
   const up=(sel,trig)=>$$(sel).forEach(el=>g.from(el,{y:34,opacity:0,duration:.9,ease:'power3.out',scrollTrigger:{trigger:trig||el,start:'top 85%',once:true}}));
-  up('.sue-h');up('.su-c');up('.sua-h');up('.sua-p');up('.su-s');up('.sux h2');up('.sux-b');
+  up('.suc-t');up('.suo');up('.sue-h');up('.su-c');up('.sua-h');up('.sua-p');up('.sua-b');up('.sua-g');up('.sux h2');up('.sux-b');
   if(FINE&&window.Lenis){const lenis=new Lenis({lerp:.09});lenis.on('scroll',ScrollTrigger.update);g.ticker.add(t=>lenis.raf(t*1000));g.ticker.lagSmoothing(0)}
   addEventListener('load',()=>ScrollTrigger.refresh());
 }
