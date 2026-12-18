@@ -12,7 +12,7 @@
   --t-h2:clamp(40px,min(6.4vw,11vh),96px);              /* section title */
   --t-h3:clamp(40px,4.6vw,76px);                        /* step / card title */
   --t-h3-sm:clamp(30px,min(4.6vw,8vh),76px);            /* list row title */
-  --t-h4:clamp(30px,3.4vw,58px);                        /* inline stat / small title */
+  --t-h4:clamp(24px,2.4vw,40px);                        /* inline stat / small title */
   /* text scale (sentence case) */
   --t-lead:clamp(20px,1.9vw,30px);
   --t-body-l:clamp(17px,1.5vw,24px);

@@ -47,7 +47,7 @@ Source of truth: `components/type.css` (tokens and `.t-*` classes). One family, 
 | H2 section | `clamp(40px, min(6.4vw, 11vh), 96px)` | .9 | `.d`, max-width 8em | every section title |
 | H3 | `clamp(40px, 4.6vw, 76px)` | .9 | `.d` | steps, cards |
 | H3 row | `clamp(30px, min(4.6vw, 8vh), 76px)` | .9 | `.d` | list rows |
-| H4 | `clamp(30px, 3.4vw, 58px)` | .95 | `.d` | stats, small titles |
+| H4 | `clamp(24px, 2.4vw, 40px)` | 1 | `.d` | stats, small titles |
 | Lead | `clamp(20px, 1.9vw, 30px)` | 1.22 | sentence case, -.01em, white | under a title |
 | Body large | `clamp(17px, 1.5vw, 24px)` | 1.4 | sentence case, `#c9c9c9` | intros |
 | Body | `clamp(15px, 1.2vw, 18px)` | 1.5 | sentence case, `#c9c9c9`, max 44ch | paragraphs |
