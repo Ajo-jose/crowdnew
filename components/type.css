@@ -1,38 +1,24 @@
-/* Crowd type system. One font (Aeonik), one display style (.d, uppercase), tokens below.
-   Not linked into pages yet: link it after components.css to adopt the classes, or copy the tokens. */
+/* Crowd type system. Tokens live in site.css (:root, --t-*); this file adds the helper classes.
+   One font (Aeonik), one display style (.d, uppercase). See type-audit.md in the Crowd new system. */
 :root{
-  /* family: Aeonik only. AeonikReg = true Regular (Aeonik 400 maps to Medium in site.css) */
   --f:Aeonik,Helvetica,Arial,sans-serif;--f-reg:AeonikReg,Aeonik,Helvetica,Arial,sans-serif;
-  /* weights: 300 body, 400 display, 900 reserved (logo/marks) */
   --w-body:300;--w-disp:400;
-  /* display scale (all UPPERCASE, tracking -.05em) */
-  --t-hero:clamp(41px,calc(10.4vw - 8px),118px);        /* H1 banner */
-  --t-hero-m:clamp(48px,17vw,72px);                     /* H1 banner at <=991px */
-  --t-hero-long:clamp(41px,calc(8.6vw - 4px),118px);    /* H1 when the sentence is long (Team) */
-  --t-h2:clamp(40px,min(6.4vw,11vh),96px);              /* section title */
-  --t-h3:clamp(40px,4.6vw,76px);                        /* step / card title */
-  --t-h3-sm:clamp(30px,min(4.6vw,8vh),76px);            /* list row title */
-  --t-h4:clamp(28px,min(3.4vw,5.4vh),54px);                        /* inline stat / small title */
-  /* text scale (sentence case) */
-  --t-lead:clamp(20px,min(1.9vw,3.4vh),32px);
-  --t-body-l:clamp(17px,1.5vw,24px);
-  --t-body:clamp(15px,1.2vw,18px);
-  --t-ui:15px;--t-small:14px;
-  /* line height + tracking */
-  --lh-hero:.9;--lh-h2:.9;--lh-h3:.9;--lh-lead:1.22;--lh-body:1.5;
-  --tr-disp:-.05em;--tr-lead:-.01em;--tr-ui:0;
-  /* colours for type */
+  --lh-hero:.9;--lh-lead:1.22;--lh-body:1.5;
+  --tr-disp:-.05em;--tr-lead:-.01em;
   --c-main:#fff;--c-body:#c9c9c9;--c-mut:var(--mut);--c-accent:var(--or);--c-accent-sust:#4FD08A;
 }
 .d{font-family:var(--f);font-weight:var(--w-disp);text-transform:uppercase;letter-spacing:var(--tr-disp);line-height:.9}
+.t-mega{font-size:var(--t-mega)}.t-xl{font-size:var(--t-xl)}
 .t-h1{font-size:var(--t-hero);line-height:var(--lh-hero)}
-.t-h2{font-size:var(--t-h2);line-height:var(--lh-h2);max-width:8em}
-.t-h3{font-size:var(--t-h3);line-height:var(--lh-h3)}
+.t-h2{font-size:var(--t-h2);line-height:.9;max-width:8em}
+.t-h3{font-size:var(--t-h3);line-height:.9}
 .t-h4{font-size:var(--t-h4);line-height:1.02;letter-spacing:-.03em}
+.t-h5{font-size:var(--t-h5);line-height:1.05;letter-spacing:-.03em}
+.t-num-xl{font-size:var(--t-num-xl);line-height:.85}.t-num{font-size:var(--t-num);line-height:.85}
 .t-lead{font-size:var(--t-lead);line-height:var(--lh-lead);letter-spacing:var(--tr-lead);color:var(--c-main);text-wrap:balance;max-width:24ch}
 .t-body-l{font-size:var(--t-body-l);line-height:1.4;color:var(--c-body);max-width:34ch}
 .t-body{font-size:var(--t-body);line-height:var(--lh-body);color:var(--c-body);max-width:44ch}
 .t-ui{font-size:var(--t-ui)}.t-small{font-size:var(--t-small);color:var(--c-mut)}
-.t-num{font-size:var(--t-small);color:var(--c-mut);font-variant-numeric:tabular-nums}
+.t-cap{font-size:var(--t-cap);color:var(--c-mut)}.t-label{font-size:var(--t-label);letter-spacing:.08em;color:var(--c-mut)}
 .t-accent{color:var(--c-accent)}
 @media(max-width:991px){.t-h1{font-size:var(--t-hero-m)}}

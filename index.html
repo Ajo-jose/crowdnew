@@ -30,7 +30,7 @@
 <section class="sc" id="noise" data-s="noise" aria-label="The noise"><div class="stick"><div class="scr nz">
   <div class="nz-top">
     <div class="nz-swap" id="nzswap"><h2 class="d nz-a" style="color:var(--or)">Everyone<br>is talking.</h2><h2 class="d nz-b">Reach isn&#39;t the problem.<br><em id="relev">Relevance is.</em></h2></div>
-    <p class="lab nz-sub" style="font-size:clamp(15px,1.3vw,19px);color:#fff;letter-spacing:.06em;text-shadow:0 1px 2px rgba(0,0,0,.9),0 0 18px rgba(0,0,0,.85)">Few brands are chosen.</p></div>
+    <p class="lab nz-sub" style="font-size:var(--t-body);color:#fff;letter-spacing:.06em;text-shadow:0 1px 2px rgba(0,0,0,.9),0 0 18px rgba(0,0,0,.85)">Few brands are chosen.</p></div>
   <div class="nz-mid"><h3>Brands are spending more <span class="mbl">and being chosen less.</span></h3>
     <div class="stats">
       <div class="stat"><span class="d">81%</span><p>of consumers try to tune out ads</p><span class="lab mut">Gartner, 2026</span></div>
@@ -318,9 +318,9 @@ addEventListener('pointermove',e=>{ptr=e;const id=secs[chap.k]?.id;let hit=-1;
   if(false&&preDone&&chap.prev==null&&(id==='hero'||id==='talent'||id==='clients')){for(let i=0;i<N;i++){const c=T[i].cur;if(c[5]>.5&&e.clientX>=c[0]&&e.clientX<=c[0]+c[2]&&e.clientY>=c[1]&&e.clientY<=c[1]+c[3]){hit=i;break}}}
   T.forEach((t,i)=>t.el.classList.toggle('hov',i===hit));
   hovI=hit;
-  let html='';if(hit>=0&&id==='hero'){T[hit].L[6].style.opacity=0;T[hit].last[12]=0;const d=HERO_DATA[hit];if(d)html=`<span class="lab">${d[0]}</span><b>${d[1]}</b><span style="font-size:13px">${d[2]}</span>`}
-  if(hit>=0&&id==='clients'&&T[hit].cur[9]>.5){html=`<span class="lab">[Client name]</span><span style="font-size:13px;display:block">[Sector]</span>`}
-  if(hit>=0&&id==='talent')html=`<b style="font-size:18px;color:#101010">[Name]</b><span class="lab" style="color:#5a5a5a">[Culture] · [Languages]</span>`;
+  let html='';if(hit>=0&&id==='hero'){T[hit].L[6].style.opacity=0;T[hit].last[12]=0;const d=HERO_DATA[hit];if(d)html=`<span class="lab">${d[0]}</span><b>${d[1]}</b><span style="font-size:var(--t-cap)">${d[2]}</span>`}
+  if(hit>=0&&id==='clients'&&T[hit].cur[9]>.5){html=`<span class="lab">[Client name]</span><span style="font-size:var(--t-cap);display:block">[Sector]</span>`}
+  if(hit>=0&&id==='talent')html=`<b style="font-size:var(--t-body);color:#101010">[Name]</b><span class="lab" style="color:#5a5a5a">[Culture] · [Languages]</span>`;
   tip.innerHTML=html;tip.classList.toggle('on',!!html);tip.style.left=Math.min(e.clientX+16,W-220)+'px';tip.style.top=e.clientY+16+'px'},{passive:true});
 
 /* ---------- CASES ---------- */
