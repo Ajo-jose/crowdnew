@@ -1,4 +1,4 @@
-/* Sustainability: (1) hero video rendered as ASCII on a curved screen that flattens and goes full-bleed on scroll,
+/* Sustainability: (1) hero video shown as supplied,
    (2) pinned pillars (Venn) that step with scroll, (3) rotating ASCII rings on the certification cards and an ASCII globe on the guide. */
 (()=>{
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches,FINE=matchMedia('(hover:hover) and (pointer:fine)').matches;
@@ -7,44 +7,8 @@ const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),sm=t=>t*t*(3-2*t),lerp=(a,b,t
 const MONO='ui-monospace,Menlo,Consolas,monospace',RAMP=' .,:;-=+*#%@',GRN=[79,208,138];
 const stacked=matchMedia('(max-width:900px)');
 
-/* ---------- 1 · HERO ---------- */
-(()=>{
-  const sec=$('#suh'),cv=$('.suh-cv'),vid=$('.suh-v'),h1=$('.suh-t');if(!sec||!cv)return;
-  const ctx=cv.getContext('2d'),sc=document.createElement('canvas'),sx=sc.getContext('2d',{willReadFrequently:true}),COLS=132;
-  const poster=new Image();poster.src=vid.getAttribute('poster');
-  let W=0,H=0,dpr=1,vis=false,raf=0,mx=-1e4,my=-1e4,smx=-1e4,smy=-1e4,ready=false;
-  const size=()=>{dpr=Math.min(devicePixelRatio||1,2);const r=cv.getBoundingClientRect();W=r.width;H=r.height;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)};
-  const src=()=>vid.readyState>=2&&vid.videoWidth?vid:(poster.complete&&poster.naturalWidth?poster:null);
-  const draw=now=>{
-    const s=src();ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);if(!s)return;
-    const span=sec.offsetHeight-innerHeight,p=stacked.matches?0:clamp(-sec.getBoundingClientRect().top/span),pe=sm(clamp(p/.85));
-    const th=h1.offsetHeight,stk=stacked.matches;
-    const rw=stk?W:lerp(W*.66,W,pe),rx=(W-rw)/2,ry=stk?0:lerp(84,0,pe),rb=stk?H:lerp(H-th-30,H,pe),rh=rb-ry;
-    const cw=rw/COLS,fs=cw/.6,ch=fs*1.02,ROWS=Math.max(8,Math.round(rh/ch));
-    if(sc.width!==COLS||sc.height!==ROWS){sc.width=COLS;sc.height=ROWS}
-    const vw=s.videoWidth||s.naturalWidth,vh=s.videoHeight||s.naturalHeight,ar=rw/rh,va=vw/vh;let cx0=0,cy0=0,cw0=vw,ch0=vh;
-    if(va>ar){cw0=vh*ar;cx0=(vw-cw0)/2}else{ch0=vw/ar;cy0=(vh-ch0)/2}
-    sx.drawImage(s,cx0,cy0,cw0,ch0,0,0,COLS,ROWS);const d=sx.getImageData(0,0,COLS,ROWS).data;
-    const k=.1*(1-pe),R=Math.min(rw,rh)*.16;ctx.font=`500 ${fs.toFixed(1)}px ${MONO}`;ctx.textBaseline='middle';ctx.textAlign='center';
-    for(let j=0;j<ROWS;j++){const v=(j+.5)/ROWS*2-1;
-      for(let i=0;i<COLS;i++){const o=(j*COLS+i)*4;let r=d[o],g=d[o+1],b=d[o+2],l=(.299*r+.587*g+.114*b)/255;
-        const u=(i+.5)/COLS*2-1,X=rx+rw/2+u*(1-k*v*v)*rw/2,Y=ry+rh/2+v*(1-k*u*u)*rh/2;
-        const dx=X-smx,dy=Y-smy,dd=dx*dx+dy*dy;if(dd<R*R){const f=1-Math.sqrt(dd)/R;l+=.55*f*f}
-        l=Math.min(1,Math.pow(l,.78)*1.55);if(l<.07){ctx.fillStyle='rgba(79,208,138,.13)';ctx.fillText('.',X,Y);continue}
-        const m=.4,cr=lerp(r,GRN[0],m)*1.2,cg=lerp(g,GRN[1],m)*1.2,cb=lerp(b,GRN[2],m)*1.2;
-        ctx.fillStyle=`rgba(${Math.min(255,cr)|0},${Math.min(255,cg)|0},${Math.min(255,cb)|0},${(.3+.7*l).toFixed(2)})`;
-        ctx.fillText(RAMP[Math.min(RAMP.length-1,Math.floor(l*RAMP.length))],X,Y)}}
-    h1.style.opacity=stk?1:(1-clamp((pe-.45)/.4)).toFixed(3);h1.style.transform=`translate3d(0,${(pe*70).toFixed(1)}px,0)`;
-  };
-  const loop=now=>{raf=0;if(!vis||document.hidden)return;smx+=(mx-smx)*.2;smy+=(my-smy)*.2;draw(now);raf=requestAnimationFrame(loop)};
-  const kick=()=>{if(!raf&&vis)raf=requestAnimationFrame(loop)};
-  size();new ResizeObserver(()=>{size();draw()}).observe(cv);poster.onload=()=>draw();
-  new IntersectionObserver(e=>{vis=e[0].isIntersecting;if(vis&&!RM)vid.play().catch(()=>{});else vid.pause();kick()},{rootMargin:'10% 0px'}).observe(sec);
-  if(RM){vid.removeAttribute('autoplay');vid.pause()}
-  if(FINE)sec.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top;if(smx<-1e3){smx=mx;smy=my}});
-  sec.addEventListener('pointerleave',()=>{mx=my=-1e4});
-  if(RM)addEventListener('scroll',()=>draw(),{passive:true});
-})();
+/* ---------- 1 · HERO: the supplied video, shown as is ---------- */
+(()=>{const v=$('.suh-v');if(v&&RM){v.removeAttribute('autoplay');v.pause()}})();
 
 /* ---------- 2 · PILLARS ---------- */
 (()=>{
