@@ -48,10 +48,10 @@
 
 /* NUMBERS */
 .wwn{padding:clamp(40px,8vh,88px) var(--m);border-top:1px solid var(--line);background:var(--or);color:var(--ink)}
-.wwn-g{margin:0;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(16px,2vw,32px)}
-.wwn-c{display:flex;flex-direction:column-reverse;gap:8px;border-top:1px solid rgba(17,17,17,.4);padding-top:14px}
-.wwn-c dt{font-size:var(--t-small)}
-.wwn-v{margin:0;font-size:var(--t-num);line-height:.9;letter-spacing:-.05em;font-weight:900}
+.wwn-g{margin:0;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(28px,5vh,48px) clamp(16px,2vw,32px)}
+.wwn-c{display:flex;flex-direction:column-reverse;gap:clamp(8px,1.4vh,14px)}
+.wwn-c dt{font-size:var(--t-body-l)}
+.wwn-v{margin:0;font-size:var(--t-num-xl);line-height:.9;letter-spacing:-.05em;font-weight:400}
 
 /* MARKETS */
 .wwm{padding:clamp(72px,14vh,160px) var(--m);border-top:1px solid var(--line)}
