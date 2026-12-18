@@ -29,15 +29,15 @@
   --radius:0;                          /* square corners everywhere */
   /* TYPE — Aeonik only */
   --font:Aeonik,Helvetica,Arial,sans-serif;
-  --fs-mega:clamp(64px,min(12vw,19vh),180px);   /* CTA / closing word */
-  --fs-hero:clamp(41px,calc(10.4vw - 8px),118px);
-  --fs-h1:clamp(40px,min(6.4vw,11vh),96px);     /* scene headline */
-  --fs-h2:clamp(34px,min(5.4vw,8.4vh),84px);    /* panel headline */
-  --fs-h3:clamp(24px,min(3.4vw,5.6vh),52px);    /* card title */
-  --fs-lead:clamp(16px,2.3vh,22px);
+  --fs-mega:var(--t-mega);   /* CTA / closing word */
+  --fs-hero:var(--t-hero);
+  --fs-h1:var(--t-h2);     /* scene headline */
+  --fs-h2:var(--t-h2);    /* panel headline */
+  --fs-h3:var(--t-h4);    /* card title */
+  --fs-lead:var(--t-body-l);
   --fs-body:17px;
-  --fs-small:14px;
-  --fs-lab:12px;                                /* uppercase labels */
+  --fs-small:var(--t-small);
+  --fs-lab:var(--t-label);                                /* uppercase labels */
   --ls-display:-.05em; --lh-display:.84;        /* caps headlines */
   --ls-lab:.04em;
   /* MOTION */

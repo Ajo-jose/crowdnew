@@ -1,0 +1,50 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Team | Crowd</title>
+<meta name="description" content="The people behind Crowd: strategy, creative, media, technology and production under one roof. Filter by department or search by name or role.">
+<link rel="stylesheet" href="/site.css"><link rel="stylesheet" href="/components/components.css"><script src="/components/site-data.js"></script><script src="/components/crowd-nav.js"></script><script src="/components/crowd-footer.js"></script><script src="/components/crowd-next.js"></script><script src="/components/crowd-newsletter.js"></script>
+<link rel="stylesheet" href="/team/team.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
+</head><body>
+<div class="grain" aria-hidden="true"></div>
+<crowd-nav home="/"></crowd-nav>
+<main>
+<section class="th" aria-labelledby="th-h">
+  <div class="th-v" aria-hidden="true"><canvas></canvas></div>
+  <div class="th-c">
+    <h1 id="th-h" class="d"><span class="th-m"><span class="th-w">Good ideas</span></span> <span class="th-m"><span class="th-w th-or">have faces.</span></span></h1>
+    <p>Strategy, creative, media, technology and production under one roof. 25+ nationalities and 17 languages, working on local time.</p>
+  </div>
+</section>
+
+<div class="tw">
+<section class="tf" aria-label="Filter the team">
+  <div class="tf-d" role="group" aria-label="Department"></div>
+  <div class="tf-r">
+    <p class="tf-n" id="tfn" aria-live="polite">14 people</p>
+    <label class="tf-s"><span class="vh">Search by name or role</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="7" cy="7" r="5"/><path d="M11 11l4 4"/></svg><input type="search" placeholder="Search by name or role" autocomplete="off"></label>
+  </div>
+</section>
+
+<section class="tl" id="people" aria-label="Team members">
+  <div id="tg-root"></div>
+  <p class="tl-empty" hidden>No one matches that. Try another name or role.</p>
+</section>
+</div>
+
+<section class="tcta" aria-labelledby="tcta-h">
+  <h2 id="tcta-h" class="d"><span><em>Work with</em></span><span><em>this crowd.</em></span></h2>
+  <div class="tcta-a">
+    <a class="pill tcta-b" href="#">Start a project <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 12L12 4M5.5 4H12V10.5"/></svg></a>
+    <a class="pill tcta-b o" href="#">Join us</a>
+  </div>
+</section>
+</main>
+<crowd-newsletter></crowd-newsletter>
+<crowd-next></crowd-next>
+<crowd-footer></crowd-footer>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+<script src="/team/team-data.js" defer></script>
+<script src="/team/team.js" defer></script>
+</body></html>

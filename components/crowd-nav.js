@@ -12,6 +12,7 @@ class CrowdNav extends HTMLElement{
   <div class="r"><span class="lab lang mut">EN / 中文</span><a class="pill cta" href="${D.cta.href}" data-brief>${D.cta.label} <svg class="i" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12L12 4M5.5 4H12V10.5"/></svg></a></div>
 </header>`;
     this.rollLetters();this.frost();
+    if(!document.querySelector('script[data-px]')){const s=document.createElement('script');s.src='/components/pixel-ink.js';s.dataset.px='';document.head.appendChild(s)}/* global pixel-ink hover on all black & white media */
     if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>this.mobile());else this.mobile();
   }
   /* links split into letters for the masked roll */
