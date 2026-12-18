@@ -34,8 +34,63 @@ grid.innerHTML=OF.map((o,i)=>{const tel=o.p?o.p.replace(/[^+\d]/g,''):'',map=o.a
 <div class="wwo-ft" aria-hidden="true"><span>View office</span><span class="wwo-ar">${ARW}</span></div></li>`}).join('');
 setInterval(()=>$$('.wwo-tm').forEach(e=>e.textContent=tm(e.dataset.tz)),30000);
 const cards=$$('.wwo-c');
-let hot=-1;const setHot=i=>{if(i===hot)return;hot=i;cards.forEach((c,k)=>c.classList.toggle('on',k===i));draw()};
+let hot=-1;const setHot=i=>{if(i===hot)return;hot=i;cards.forEach((c,k)=>c.classList.toggle('on',k===i));draw();window.__wwLM&&window.__wwLM(i)};
 cards.forEach((c,i)=>{c.addEventListener('mouseenter',()=>setHot(i));c.addEventListener('mouseleave',()=>setHot(-1));c.addEventListener('focusin',()=>setHot(i));c.addEventListener('focusout',()=>setHot(-1))});
+
+
+/* ---- landmarks: silver 3D ASCII, one per office, rotates on hover (same renderer as the Sustainability pillars) ---- */
+(()=>{
+  const COLS=40,ROWS=54,SR=' .:-=+*#%@',TAU=6.2832,TOUCH=!FINE;
+  const sq=t=>1/Math.max(Math.abs(Math.cos(t)),Math.abs(Math.sin(t)));
+  /* surface of revolution with a plan modifier m(θ,y); normals from partial derivatives */
+  const lathe=(rf,m,nu,nv,y0=-1,y1=1)=>{const P=[],e=1e-3,f=(t,y)=>{const r=rf(y)*m(t,y);return[r*Math.cos(t),y,r*Math.sin(t)]};
+    for(let a=0;a<nv;a++){const y=y0+(y1-y0)*a/(nv-1);if(rf(y)<=0)continue;for(let b=0;b<nu;b++){const t=TAU*b/nu,p=f(t,y),pu=f(t+e,y),pv=f(t,y+e);
+      const du=[pu[0]-p[0],pu[1]-p[1],pu[2]-p[2]],dv=[pv[0]-p[0],pv[1]-p[1],pv[2]-p[2]];let n=[dv[1]*du[2]-dv[2]*du[1],dv[2]*du[0]-dv[0]*du[2],dv[0]*du[1]-dv[1]*du[0]];
+      const L=Math.hypot(...n)||1;n=n.map(v=>v/L);if(n[0]*p[0]+n[2]*p[2]<0)n=n.map(v=>-v);P.push([p[0],p[1],p[2],n[0],n[1],n[2]])}}return P};
+  const box=(cx,cy,cz,sx,sy,sz,d=90)=>{const P=[],F=[[0,1],[0,-1],[1,1],[1,-1],[2,1],[2,-1]],S=[sx,sy,sz],C=[cx,cy,cz];
+    F.forEach(([ax,sg])=>{const u=(ax+1)%3,v=(ax+2)%3,nu=Math.max(3,Math.round(S[u]*d)),nv=Math.max(3,Math.round(S[v]*d));
+      for(let i=0;i<=nu;i++)for(let k=0;k<=nv;k++){const p=[0,0,0],n=[0,0,0];p[ax]=C[ax]+sg*S[ax]/2;p[u]=C[u]-S[u]/2+S[u]*i/nu;p[v]=C[v]-S[v]/2+S[v]*k/nv;n[ax]=sg;P.push([...p,...n])}});return P};
+  const one=()=>1,sqm=t=>sq(t);
+  const M={
+   Dubai:()=>lathe(y=>{if(y>.98)return 0;const t=(y+1)/1.72;if(t>1)return .012;return .36*(1-Math.floor(t*8)/8.6)+.012},(t,y)=>.8+.75*Math.pow(Math.max(0,Math.cos(3*t)),2.2)*(1-Math.min(1,(y+1)/1.72)),150,260),
+   London:()=>lathe(y=>y<.16?.15:y<.44?.2:y<.56?.15:y<.94?.15-.14*(y-.56)/.38:y<.99?.006:0,sqm,140,240),
+   Berlin:()=>lathe(y=>y<.18?.1-.05*(y+1)/1.18:y<.58?Math.max(.05,Math.sqrt(Math.max(0,.04-(y-.38)**2))):y<.68?.035:y<.99?.014:0,one,130,260),
+   Amsterdam:()=>{const P=[],H=[[-.34,.1,.3],[0,.3,.3],[.34,.02,.3]];H.forEach(([x,top,w])=>{P.push(...box(x,(top-1)/2,0,w,top+1,.42));
+     let ww=w,yy=top;for(let s=0;s<3;s++){ww*=.66;const hh=.12;P.push(...box(x,yy+hh/2,0,ww,hh,.42));yy+=hh}});return P},
+   Shenzhen:()=>lathe(y=>y<.62?.21-.05*(y+1)/1.62:y<.86?.16-.14*(y-.62)/.24:y<.99?.01:0,t=>Math.min(1.22,sq(t)),150,260),
+   Chengdu:()=>lathe(y=>y<.3?.09-.03*(y+1)/1.3:y<.52?Math.max(.06,.27*Math.sqrt(Math.max(0,1-((y-.41)/.11)**2))):y<.6?.05:y<.68?Math.max(.04,.13*Math.sqrt(Math.max(0,1-((y-.64)/.04)**2))):y<.99?.013:0,one,150,260),
+   'San Francisco':()=>{const P=lathe(y=>y<.74?.27-.25*(y+1)/1.74:y<.99?.012:0,sqm,140,240);
+     [[1,0],[-1,0]].forEach(([s])=>P.push(...box(s*.12,.3,0,.07,.42,.12)));return P}};
+  const L0=(()=>{const l=[-.45,.55,.7],n=Math.hypot(...l);return l.map(v=>v/n)})();
+  const zb=new Float32Array(COLS*ROWS),lb=new Float32Array(COLS*ROWS),sb=new Float32Array(COLS*ROWS);
+  const items=cards.map((c,i)=>{const px=document.createElement('canvas');px.className='wwo-px';px.setAttribute('aria-hidden','true');
+    const w=document.createElement('div');w.className='wwo-3d';w.setAttribute('aria-hidden','true');const cv=document.createElement('canvas');w.appendChild(cv);c.prepend(w);c.prepend(px);
+    return{c,w,cv,ctx:cv.getContext('2d'),px,pctx:px.getContext('2d'),n:OF[i].n,pts:null,t:.9,last:0,p:0,tp:0,th:null,pw:0,ph:0}});
+  const draw=(o,now,spin)=>{if(!o.pts)o.pts=M[o.n]();const dt=o.last?Math.min(.05,(now-o.last)/1000):0;o.last=now;if(spin&&!RM)o.t+=dt*.9;
+    const dp=Math.min(devicePixelRatio||1,2),W=Math.max(2,Math.round(o.w.clientWidth*dp)),H=Math.max(2,Math.round(o.w.clientHeight*dp));if(o.cv.width!==W||o.cv.height!==H){o.cv.width=W;o.cv.height=H}
+    const cy=Math.cos(o.t),sy=Math.sin(o.t),tl=-.18,ct=Math.cos(tl),st=Math.sin(tl),K=ROWS*.47,kx=(H/ROWS)/(W/COLS);zb.fill(-9);lb.fill(-1);sb.fill(0);
+    for(const p of o.pts){let x=p[0]*cy+p[2]*sy,z=-p[0]*sy+p[2]*cy,y=p[1];let nx=p[3]*cy+p[5]*sy,nz=-p[3]*sy+p[5]*cy,ny=p[4];
+      const y2=y*ct-z*st,z2=y*st+z*ct,ny2=ny*ct-nz*st,nz2=ny*st+nz*ct;
+      const xp=Math.round(COLS/2+x*K*kx),yp=Math.round(ROWS/2-y2*K);if(xp<0||xp>=COLS||yp<0||yp>=ROWS)continue;
+      const id=yp*COLS+xp;if(z2>zb[id]){zb[id]=z2;const d=nx*L0[0]+ny2*L0[1]+nz2*L0[2];lb[id]=Math.max(0,d);const h=Math.max(0,2*d*nz2-L0[2]);sb[id]=Math.pow(h,24)}}
+    const c=o.ctx,cw=W/COLS,ch=H/ROWS;c.clearRect(0,0,W,H);c.font=`600 ${Math.round(ch*1.05)}px ${MONO}`;c.textBaseline='middle';c.textAlign='center';
+    /* on the orange fill the object is drawn in ink: light = denser glyph and stronger ink */
+    for(let j=0;j<ROWS;j++)for(let i=0;i<COLS;i++){const id=j*COLS+i;if(lb[id]<0)continue;const l=Math.min(1,lb[id]*.9+.12+sb[id]*.6);
+      c.fillStyle=`rgba(17,17,17,${(.4+.6*l).toFixed(2)})`;c.fillText(SR[Math.min(SR.length-1,Math.floor(l*SR.length))],(i+.5)*cw,(j+.5)*ch)}};
+  /* pixel fill: square cells switch to orange in a noisy sweep from the bottom */
+  const fill=o=>{const dp=Math.min(devicePixelRatio||1,2),W=Math.round(o.c.clientWidth*dp),H=Math.round(o.c.clientHeight*dp),S=Math.round(14*dp);
+    if(o.px.width!==W||o.px.height!==H||!o.th){o.px.width=W;o.px.height=H;o.pw=Math.ceil(W/S);o.ph=Math.ceil(H/S);o.th=new Float32Array(o.pw*o.ph);
+      for(let y=0;y<o.ph;y++)for(let x=0;x<o.pw;x++)o.th[y*o.pw+x]=(1-y/o.ph)*.55+Math.random()*.45}
+    const g=o.pctx;g.clearRect(0,0,W,H);if(o.p<=0)return;g.fillStyle='#FF5F0F';const q=o.p*1.02;
+    for(let y=0;y<o.ph;y++)for(let x=0;x<o.pw;x++)if(o.th[y*o.pw+x]<q)g.fillRect(x*S,y*S,S+1,S+1)};
+  let cur=-1,raf=0;
+  const loop=n=>{raf=0;let busy=false;
+    items.forEach(o=>{if(o.p!==o.tp){const dt=o.lp?Math.min(.05,(n-o.lp)/1000):.016;o.lp=n;const sp=dt/.42;o.p=o.tp>o.p?Math.min(o.tp,o.p+sp):Math.max(o.tp,o.p-sp*1.4);fill(o);busy=true}else o.lp=0});
+    if(cur>=0){draw(items[cur],n,true);busy=true}
+    if(busy)raf=requestAnimationFrame(loop)};
+  window.__wwLM=i=>{cur=i;items.forEach((o,k)=>{o.tp=k===i?1:0;if(RM){o.p=o.tp;fill(o)}});if(i>=0){items[i].last=0;draw(items[i],performance.now(),false)}if(!raf)raf=requestAnimationFrame(loop)};
+  new ResizeObserver(()=>items.forEach(o=>{o.th=null;if(o.p>0)fill(o)})).observe(grid);
+})();
 
 /* ---- markets accordion ---- */
 const ml=$('#wwmk');
