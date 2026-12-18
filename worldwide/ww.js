@@ -24,10 +24,14 @@ const tm=z=>new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',tim
 
 /* ---- offices ---- */
 const grid=$('#wwgrid');
-grid.innerHTML=OF.map((o,i)=>{const tel=o.p?o.p.replace(/[^+\d]/g,''):'',map=o.a?'https://maps.google.com/?q='+encodeURIComponent(o.a):'';
- return `<li class="wwo-c" data-i="${i}"><div class="wwo-top"><span>${o.g} · <span class="wwo-tm" data-tz="${o.tz}">${tm(o.tz)}</span></span><span class="wwo-tag">${o.hq?'HQ office':'Sales office'}</span></div>
-<h3 class="wwo-n d">${o.n}</h3>${o.who?`<p class="wwo-who">${o.who}<span>${o.t}</span></p>`:''}
-<div class="wwo-r">${o.p?`<a href="tel:${tel}">${ico.ph}<span>${o.p}</span></a>`:''}${o.a?`<a href="${map}" target="_blank" rel="noopener">${ico.pin}<span>${o.a}</span></a>`:''}${!o.p&&!o.a?`<a href="#contact">${ico.pin}<span>Get in touch</span></a>`:''}</div></li>`}).join('');
+const slug=n=>n.toLowerCase().replace(/\s+/g,'-'),ARW='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 12L12 4M5.5 4H12V10.5"/></svg>';
+grid.innerHTML=OF.map((o,i)=>{const tel=o.p?o.p.replace(/[^+\d]/g,''):'',map=o.a?'https://maps.google.com/?q='+encodeURIComponent(o.a):'',url=`/worldwide/${slug(o.n)}/`;
+ return `<li class="wwo-c${o.hq?' hq':''}" data-i="${i}">
+<div class="wwo-top"><span>${o.g} · <span class="wwo-tm" data-tz="${o.tz}">${tm(o.tz)}</span></span><span class="wwo-tag">${o.hq?'HQ office':'Sales office'}</span></div>
+<h3 class="wwo-n d"><a class="wwo-lk" href="${url}">${o.n}</a></h3>
+<p class="wwo-who">${o.who?`${o.who}<span>${o.t}</span>`:'&nbsp;<span>&nbsp;</span>'}</p>
+<div class="wwo-r">${o.p?`<a href="tel:${tel}">${ico.ph}<span>${o.p}</span></a>`:''}${o.a?`<a href="${map}" target="_blank" rel="noopener">${ico.pin}<span>${o.a}</span></a>`:''}</div>
+<div class="wwo-ft" aria-hidden="true"><span>View office</span><span class="wwo-ar">${ARW}</span></div></li>`}).join('');
 setInterval(()=>$$('.wwo-tm').forEach(e=>e.textContent=tm(e.dataset.tz)),30000);
 const cards=$$('.wwo-c');
 let hot=-1;const setHot=i=>{if(i===hot)return;hot=i;cards.forEach((c,k)=>c.classList.toggle('on',k===i));draw()};
