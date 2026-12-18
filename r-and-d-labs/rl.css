@@ -35,7 +35,7 @@
 .rlx-bar i{position:absolute;left:0;top:-1px;height:3px;width:100%;background:var(--or);transform-origin:0 50%;transform:scaleX(0)}
 
 /* END */
-.rle{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,120px);padding:clamp(72px,14vh,160px) var(--m);border-top:1px solid var(--line)}
+.rle{padding:clamp(72px,14vh,160px) var(--m);border-top:1px solid var(--line)}
 .rle h2{margin:0 0 clamp(20px,3.6vh,36px);font-size:clamp(40px,min(6.4vw,11vh),96px);line-height:.9;letter-spacing:-.05em;max-width:12ch}
 .rle-b:hover{background:#fff;color:var(--ink);border-color:#fff}
 

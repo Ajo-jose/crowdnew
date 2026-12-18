@@ -35,3 +35,22 @@ Home keeps its own tile-mosaic logo wall (driven by the page's WebGL mosaic). `<
 - Never restyle `<crowd-nav>`, `<crowd-footer>`, `<crowd-next>` or `<crowd-logo-wall>` from a page. Change them in `components/` only.
 - Page CSS uses a unique class prefix (e.g. `.tr-`, `.th-`). Never reuse a name from `site.css` or `components/` (a page `.oc` once broke the footer popup).
 - No eyebrows. Aeonik only.
+
+
+## Type system
+Source of truth: `components/type.css` (tokens and `.t-*` classes). One family, Aeonik only.
+
+| Style | Size | Line | Case / tracking | Use |
+|---|---|---|---|---|
+| H1 hero | `clamp(41px, calc(10.4vw - 8px), 118px)`; `clamp(48px,17vw,72px)` at <=991px | .9 | `.d`: UPPERCASE, -.05em | one per page; 2-3 short lines, one accent line |
+| H1 long | `clamp(41px, calc(8.6vw - 4px), 118px)` | .9 | `.d` | only when the sentence is long (Team) |
+| H2 section | `clamp(40px, min(6.4vw, 11vh), 96px)` | .9 | `.d`, max-width 8em | every section title |
+| H3 | `clamp(40px, 4.6vw, 76px)` | .9 | `.d` | steps, cards |
+| H3 row | `clamp(30px, min(4.6vw, 8vh), 76px)` | .9 | `.d` | list rows |
+| H4 | `clamp(30px, 3.4vw, 58px)` | .95 | `.d` | stats, small titles |
+| Lead | `clamp(20px, 1.9vw, 30px)` | 1.22 | sentence case, -.01em, white | under a title |
+| Body large | `clamp(17px, 1.5vw, 24px)` | 1.4 | sentence case, `#c9c9c9` | intros |
+| Body | `clamp(15px, 1.2vw, 18px)` | 1.5 | sentence case, `#c9c9c9`, max 44ch | paragraphs |
+| UI / small | 15px / 14px | 1.2 | sentence case | pills, tabs, labels, numbers |
+
+Rules: weight 300 for text, 400 for display (`AeonikReg` for a true regular); no eyebrows; one accent per title (orange; green on Sustainability only); no second display family.
