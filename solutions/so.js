@@ -105,7 +105,7 @@ const lh=$('.sol-h');if(lh&&FINE&&!RM)lh.addEventListener('mouseenter',()=>$$('.
 $$('.soc-a').forEach(a=>{const cv=document.createElement('canvas');cv.className='soc-px';cv.setAttribute('aria-hidden','true');a.prepend(cv);const g=cv.getContext('2d');
   let p=0,tp=0,th=null,cw=0,chn=0,raf=0,lp=0;
   const fill=()=>{const dp=Math.min(devicePixelRatio||1,2),W=Math.round(a.clientWidth*dp),H=Math.round(a.clientHeight*dp),S=Math.round(14*dp);
-    if(cv.width!==W||cv.height!==H||!th){cv.width=W;cv.height=H;cw=Math.ceil(W/S);chn=Math.ceil(H/S);th=new Float32Array(cw*chn);for(let y=0;y<chn;y++)for(let x=0;x<cw;x++)th[y*cw+x]=(x/cw)*.55+Math.random()*.45}
+    if(cv.width!==W||cv.height!==H||!th){cv.width=W;cv.height=H;cw=Math.ceil(W/S);chn=Math.ceil(H/S);th=new Float32Array(cw*chn);for(let y=0;y<chn;y++)for(let x=0;x<cw;x++)th[y*cw+x]=(1-y/chn)*.55+Math.random()*.45}
     g.clearRect(0,0,W,H);if(p<=0)return;g.fillStyle='#FF5F0F';const q=p*1.02;for(let y=0;y<chn;y++)for(let x=0;x<cw;x++)if(th[y*cw+x]<q)g.fillRect(x*S,y*S,S+1,S+1)};
   const loop=n=>{raf=0;const dt=lp?Math.min(.05,(n-lp)/1000):.016;lp=n;const sp=dt/.4;p=tp>p?Math.min(tp,p+sp):Math.max(tp,p-sp*1.4);fill();if(p!==tp)raf=requestAnimationFrame(loop);else lp=0};
   const go=v=>{tp=v;a.classList.toggle('on',!!v);if(RM){p=v;fill();return}if(!raf)raf=requestAnimationFrame(loop)};
@@ -141,7 +141,7 @@ const boot=()=>{const g=window.gsap,ST=window.ScrollTrigger,L=window.Lenis;if(!g
     return()=>{window.__sosST=null}});
   if(!RM){
     g.from('.soh-p,.soh-l li',{y:24,opacity:0,duration:.9,stagger:.08,delay:.2,ease:'power3.out'});
-    [['.sor-c',.1],['.soc-l li',.07],['.sol-r',0],['.sox-b',0]].forEach(([s,st])=>ST.batch(s,{start:'top 88%',once:true,onEnter:b=>g.from(b,{y:32,opacity:0,duration:.8,stagger:st,ease:'power3.out',overwrite:true})}));
+    [['.sor-c',.1],['.soc-l li',.09],['.sol-r',0],['.sox-b',0]].forEach(([s,st])=>ST.batch(s,{start:'top 88%',once:true,onEnter:b=>g.from(b,{y:32,opacity:0,duration:.8,stagger:st,ease:'power3.out',overwrite:true})}));
     $$('.sor-n').forEach(e=>{const n=+e.dataset.n,o={v:0};e.textContent='0%';ST.create({trigger:e,start:'top 90%',once:true,onEnter:()=>g.to(o,{v:n,duration:1.4,ease:'power2.out',onUpdate:()=>e.textContent=Math.round(o.v)+'%'})})});
   }
   addEventListener('load',()=>ST.refresh());document.fonts?.ready.then(()=>ST.refresh());
