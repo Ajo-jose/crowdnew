@@ -127,9 +127,8 @@ class Mark{
 const g=window.gsap;
 if(g&&window.ScrollTrigger&&!RM){
   g.registerPlugin(ScrollTrigger);
-  g.timeline({defaults:{ease:'power4.out'}}).from('.rl-w',{yPercent:112,duration:1.25,stagger:.08}).from('.rlh p',{y:26,opacity:0,duration:.9},'-=.8');
+  g.timeline({defaults:{ease:'power4.out'}});
   g.to('.rlh h1',{yPercent:-14,ease:'none',scrollTrigger:{trigger:'.rlh',start:'top top',end:'bottom top',scrub:true}});
-  g.from('.rli h2',{y:40,opacity:0,duration:1,ease:'power3.out',scrollTrigger:{trigger:'.rli',start:'top 75%',once:true}});
   $$('.rle-a').forEach(a=>g.from(a.children,{y:30,opacity:0,duration:.9,stagger:.08,ease:'power3.out',scrollTrigger:{trigger:a,start:'top 85%',once:true}}));
   if(FINE&&window.Lenis){const lenis=new Lenis({lerp:.09});lenis.on('scroll',ScrollTrigger.update);g.ticker.add(t=>lenis.raf(t*1000));g.ticker.lagSmoothing(0)}
   addEventListener('load',()=>ScrollTrigger.refresh());

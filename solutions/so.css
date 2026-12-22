@@ -116,7 +116,7 @@
 /* mobile + tablet portrait: no pin, panels stack */
 @media(max-width:900px){
   .soh{grid-template-columns:1fr;min-height:0}
-  .soh-h{font-size:var(--t-hero-m)}
+  .soh-h{font-size:var(--t-hero-page-m)}
   .soh-v{max-width:420px;order:-1;margin-top:8px}
   .sor-g{grid-template-columns:1fr}
   .sos-track{width:auto;flex-direction:column}

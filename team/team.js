@@ -78,13 +78,11 @@ const g=window.gsap;
 if(g&&window.ScrollTrigger&&!RM){
   g.registerPlugin(ScrollTrigger);
   const tl=g.timeline({defaults:{ease:'power4.out'}});
-  tl.from('.th-w',{yPercent:112,duration:1.25,stagger:.08}).from('.th p',{y:26,opacity:0,duration:.9},'-=.8').from('.th-v',{opacity:0,scale:.9,duration:1.5},'-=1.2');
+  tl.from('.th-v',{opacity:0,scale:.9,duration:1.5},'-=1.2');
   g.to('.th-v',{yPercent:-10,ease:'none',scrollTrigger:{trigger:'.th',start:'top top',end:'bottom top',scrub:true}});
   g.to('.th h1',{yPercent:-14,ease:'none',scrollTrigger:{trigger:'.th',start:'top top',end:'bottom top',scrub:true}});
   g.set(cards,{opacity:0,y:34});
   ScrollTrigger.batch(cards,{id:'rev',start:'top 94%',once:true,onEnter:b=>g.to(b,{opacity:1,y:0,duration:.9,stagger:.06,ease:'power3.out',overwrite:true,clearProps:'opacity,transform'})});
-  $$('.tg-h').forEach(h=>g.from(h,{y:30,opacity:0,duration:.9,ease:'power3.out',scrollTrigger:{trigger:h,start:'top 92%',once:true}}));
-  $$('.tcta h2 span').forEach((s,i)=>g.from(s.firstElementChild,{yPercent:110,duration:1.1,ease:'power4.out',delay:i*.08,scrollTrigger:{trigger:'.tcta',start:'top 70%',once:true}}));
   g.from('.tcta-a',{y:20,opacity:0,duration:.8,delay:.3,scrollTrigger:{trigger:'.tcta',start:'top 60%',once:true}});
   if(FINE&&window.Lenis){const lenis=new Lenis({lerp:.09});lenis.on('scroll',ScrollTrigger.update);g.ticker.add(t=>lenis.raf(t*1000));g.ticker.lagSmoothing(0)}
   addEventListener('load',()=>ScrollTrigger.refresh());

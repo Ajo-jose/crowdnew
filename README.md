@@ -54,3 +54,9 @@ Source of truth: `components/type.css` (tokens and `.t-*` classes). One family, 
 | UI / small | 15px / 14px | 1.2 | sentence case | pills, tabs, labels, numbers |
 
 Rules: weight 300 for text, 400 for display (`AeonikReg` for a true regular); no eyebrows; one accent per title (orange; green on Sustainability only); no second display family.
+
+## Text reveal (house rule)
+- Titles (`h1.d`, `h2.d`): masked character rise, the same as Home. Never the scramble.
+- Body and sub text (`<p>`): the Cursor Scramble loading effect (`components/type-scramble.js`). Never on titles.
+- Inner pages get both from `components/reveal.js` (one script tag). Opt out per element with `data-reveal="off"` (title) or `data-scramble="off"` (body).
+- Hero titles: `--t-hero` on desktop, `--t-hero-page-m` on phones (fits the longest hero word).

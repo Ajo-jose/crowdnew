@@ -39,7 +39,7 @@
 .rle h2{margin:0 0 clamp(20px,3.6vh,36px);font-size:var(--t-h2);line-height:.9;letter-spacing:-.05em;max-width:12ch}
 .rle-b:hover{background:#fff;color:var(--ink);border-color:#fff}
 
-@media(max-width:991px){.rlh h1{font-size:var(--t-hero-m)}.rlh-c{padding-left:0}.rlh h1 .rl-m:nth-child(2){padding-left:.5em}}
+@media(max-width:991px){.rlh h1{font-size:var(--t-hero-page-m)}.rlh-c{padding-left:0}.rlh h1 .rl-m:nth-child(2){padding-left:.5em}}
 @media(max-width:900px){
   .rli,.rle{grid-template-columns:1fr}
   .rlx{height:auto}.rlx-stick{position:static;height:auto;overflow:visible}.rlx-track{display:block;width:auto;transform:none!important}

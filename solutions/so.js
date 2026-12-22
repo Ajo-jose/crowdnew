@@ -1,8 +1,8 @@
 /* Solutions hub. Three motion ideas only:
    (1) silver 3D ASCII objects (same renderer as Sustainability and Worldwide), using the Home icons: megaphone, play, cursor
    (2) one pinned horizontal scroll for the three solutions (desktop only)
-   (3) scramble-in display type
-   Everything else is static or a plain fade-up. Reduced motion: still objects, no scramble, no pin. */
+   (3) the global title reveal (components/reveal.js)
+   Everything else is static or a plain fade-up. Reduced motion: still objects, no pin. */
 (()=>{
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches,FINE=matchMedia('(hover:hover) and (pointer:fine)').matches;
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -84,20 +84,7 @@ $$('.sos-v').forEach(b=>Obj(b,+b.dataset.m,{cell:9}));
  const act=i=>{if(i===cur)return;cur=i;ob.to(i);steps.forEach((s,k)=>s.classList.toggle('on',k===i));if(num)num.textContent='0'+(i+1)};act(0);
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)act(steps.indexOf(e.target))}),{rootMargin:'-45% 0px -45% 0px'});steps.forEach(s=>io.observe(s))}
 
-/* ================= (3) scramble-in type ================= */
-const GL='#%@*+=-:ABCDEFGHIJKLMNOPQRSTUVWXYZ';
-const scramble=el=>{if(el.__sc)return;el.__sc=1;
-  /* scramble each text node inside, keep markup (e.g. the orange <em>) */
-  const nodes=[];const walk=n=>{n.childNodes.forEach(c=>{if(c.nodeType===3){if(c.__o===undefined)c.__o=c.textContent;c.__o.trim()&&nodes.push([c,c.__o])}else walk(c)})};walk(el);
-  if(RM)return;const t0=performance.now(),dur=650;
-  const tick=now=>{const p=Math.min(1,(now-t0)/dur);let done=true;
-    nodes.forEach(([n,s])=>{const k=Math.floor(p*s.length*1.15);n.textContent=s.split('').map((ch,i)=>ch===' '||i<k?ch:GL[(Math.random()*GL.length)|0]).join('');if(k<s.length)done=false});
-    if(!done&&p<1)requestAnimationFrame(tick);else nodes.forEach(([n,s])=>n.textContent=s)};
-  requestAnimationFrame(tick)};
-const scEls=$$('.so-sc');
-scEls.forEach(e=>{const t=e.textContent;e.closest('h1,h2')?.setAttribute('aria-label',e.closest('h1,h2').textContent.replace(/\s+/g,' ').trim())});
-const sio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){scramble(e.target);sio.unobserve(e.target)}}),{threshold:.6});
-scEls.forEach(e=>sio.observe(e));
+/* (3) titles: the global reveal in /components/reveal.js (same masked character rise as Home) */
 
 /* ================= sectors: orange pixel fill (same as the Worldwide office cards) ================= */
 $$('.sosc-a').forEach(a=>{const cv=document.createElement('canvas');cv.className='sosc-px';cv.setAttribute('aria-hidden','true');a.prepend(cv);const g=cv.getContext('2d');
@@ -138,7 +125,7 @@ const boot=()=>{const g=window.gsap,ST=window.ScrollTrigger,L=window.Lenis;if(!g
     window.__sosST=tw.scrollTrigger;
     return()=>{window.__sosST=null}});
   if(!RM){
-    g.from('.soh-p,.soh-l li',{y:24,opacity:0,duration:.9,stagger:.08,delay:.2,ease:'power3.out'});
+    g.from('.soh-l li',{y:24,opacity:0,duration:.9,stagger:.08,delay:.2,ease:'power3.out'});
     [['.sor-c',.1],['.sosc-l li',.09],['.sol-r',0],['.sox-b',0]].forEach(([s,st])=>ST.batch(s,{start:'top 88%',once:true,onEnter:b=>g.from(b,{y:32,opacity:0,duration:.8,stagger:st,ease:'power3.out',overwrite:true})}));
     $$('.sor-n').forEach(e=>{const n=+e.dataset.n,o={v:0};e.textContent='0%';ST.create({trigger:e,start:'top 90%',once:true,onEnter:()=>g.to(o,{v:n,duration:1.4,ease:'power2.out',onUpdate:()=>e.textContent=Math.round(o.v)+'%'})})});
   }
