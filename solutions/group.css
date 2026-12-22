@@ -5,7 +5,7 @@
 .pill svg{width:14px;height:14px;flex:none}
 
 /* HERO */
-.sgh{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;padding-top:clamp(96px,14vh,140px);overflow:hidden}
+.sgh{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;padding:clamp(96px,14vh,140px) 0 clamp(40px,8vh,80px);overflow:hidden}
 .sgh-c{flex:1;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,4vw,64px);align-items:center;padding:0 var(--m)}
 .sgh-h{margin:0;font-size:var(--t-hero);line-height:.9;max-width:11ch}
 .sgh-p{margin:clamp(20px,3.6vh,36px) 0 0;max-width:44ch;font-size:var(--t-body-l);line-height:1.4;color:#d8d8d8}
@@ -16,14 +16,6 @@
 .sgh-l a:focus-visible{outline:2px solid var(--or);outline-offset:2px}
 .sgh-v{position:relative;aspect-ratio:1/1;width:100%;max-height:60vh;justify-self:center}
 .sgh-v canvas,.sgc-f canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-/* a slow strip of campaign frames along the bottom of the hero */
-.sgh-s{margin-top:clamp(24px,5vh,56px);overflow:hidden;border-top:1px solid var(--line);padding:clamp(12px,1.6vh,18px) 0}
-.sgh-s ul{list-style:none;margin:0;padding:0;display:flex;gap:12px;width:max-content;animation:sg-strip 60s linear infinite}
-.sgh-s:hover ul{animation-play-state:paused}
-.sgh-s li{flex:none;height:clamp(96px,15vh,170px);aspect-ratio:16/10;overflow:hidden;background:#1a1a1a}
-.sgh-s img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1) contrast(1.05);transition:filter .5s}
-.sgh-s li:hover img{filter:none}
-@keyframes sg-strip{to{transform:translateX(-50%)}}
 
 /* ROWS: each row sticks under the nav; the next row slides over it while its photo closes from the bottom */
 .sgr{border-top:1px solid var(--line)}
@@ -97,6 +89,5 @@
   .sgc-f{display:none}
 }
 @media(prefers-reduced-motion:reduce){
-  .sgh-s ul{animation:none}
   .sgr-m img,.sgc-a,.sgh-l a,.sgp-a{transition:none}
 }
