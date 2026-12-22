@@ -261,7 +261,8 @@ body.oncta .nav .cta{background:#101010;color:#fff;border-color:#101010}
 /* CTA */
 #cta{height:200vh;color:var(--ink)}
 .ctab{display:flex;flex-direction:column;padding-top:100px;padding-bottom:124px}
-.ctab h2{font-size:var(--t-mega);margin:auto 0;display:grid;gap:.04em;position:relative;z-index:2}
+/* Home CTA "Turn attention into sales" keeps its original size (outside the type scale, on request) */
+.ctab h2{font-size:clamp(60px,15.4vw,230px);margin:auto 0;display:grid;gap:.04em;position:relative;z-index:2}
 .ctab h2 span{display:flex;justify-content:space-between}
 .chrome{position:absolute;z-index:0;left:auto;right:2%;top:6%;width:clamp(240px,min(35.2vw,67vh),560px);aspect-ratio:1;perspective:1000px;pointer-events:none}
 .chrome canvas{position:absolute;inset:0;width:100%;height:100%;display:block}.chrome.on i{display:none}.chrome i{display:block;width:40%!important;height:60%!important;margin:10% 30%;width:100%;height:100%;border-radius:8%;background:linear-gradient(135deg,#fafafa,#8c8c8c 20%,#fff 36%,#2e2e2e 54%,#d6d6d6 68%,#5e5e5e 84%,#f2f2f2);box-shadow:16px 24px 0 #3a3a3a,0 60px 80px -30px rgba(0,0,0,.5),inset 0 0 0 2px rgba(255,255,255,.7);transform:rotateX(20deg) rotateY(-32deg) rotateZ(8deg);transition:transform .2s ease-out}
@@ -727,7 +728,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
   .cstats div{min-height:64px}
   .cstats .d{font-size:var(--t-h4)}
   .ctab{padding-top:68px;padding-bottom:64px}
-  .ctab h2{font-size:var(--t-h2)}
+  .ctab h2{font-size:clamp(40px,19vh,96px)}
   .chrome{width:clamp(120px,46vh,220px);top:14%}
 }
 
