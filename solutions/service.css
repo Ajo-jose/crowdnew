@@ -1,0 +1,108 @@
+/* Service page template (all 9 service pages: 3 per solution group). Prefix: sv (hero svh, capabilities svk, tools svt, contact svx, audience sva, how svw, faq svf).
+   Loads after /solutions/group.css, which supplies the related-product cards (sgp) and case rows (sgc). Orange only.
+   Motion ideas (3): the hero photo opens on scroll, sticky ASCII steps, cursor-follow case images (group.js).
+   Titles rise and body text scrambles through the global /components/reveal.js. */
+.sv-o{font-style:normal;color:var(--or)}
+.pill svg{width:14px;height:14px;flex:none}.pill{white-space:nowrap}
+
+/* HERO: title, promise, back link; the photo below opens from a framed crop to full width as you scroll */
+.svh{padding:clamp(110px,16vh,170px) 0 clamp(48px,9vh,96px)}
+.svh-t{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(24px,4vw,72px);align-items:end;padding:0 var(--m)}
+.svh-h{margin:0;font-size:var(--t-hero);line-height:.9}
+.svh-r{display:flex;flex-direction:column;gap:clamp(16px,3vh,28px);align-items:flex-start}
+.svh-p{margin:0;max-width:38ch;font-size:var(--t-body-l);line-height:1.4;color:#d8d8d8}
+.svh-b{display:inline-flex;align-items:center;gap:8px;color:#9aa0a5;text-decoration:none;font-size:var(--t-ui);transition:color .25s}
+.svh-b svg{width:14px;height:14px;transform:rotate(-135deg);transition:transform .3s}.svh-b:hover{color:var(--or)}.svh-b:hover svg{transform:rotate(-135deg) translate(2px,-2px)}
+.svh-b:focus-visible{outline:2px solid var(--or);outline-offset:4px}
+.svh-m{margin:clamp(40px,8vh,88px) 0 0;height:min(78vh,56vw);overflow:hidden;background:#1a1a1a;will-change:clip-path}
+.svh-m img{width:100%;height:100%;object-fit:cover;display:block;will-change:transform}
+
+/* WHAT WE DO: four big numbered rows; hover (or tap) opens the detail */
+.svk{padding:clamp(72px,14vh,160px) var(--m)} /* no divider: the hero photo already closes the hero */
+.svk-h{margin:0 0 clamp(28px,6vh,64px);font-size:var(--t-h2);line-height:.88;letter-spacing:-.05em}
+.svk-l{list-style:none;margin:0;padding:0;border-bottom:1px solid var(--line)}
+.svk-i{border-top:1px solid var(--line)}
+.svk-b{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:3rem minmax(0,1fr) auto;align-items:center;gap:16px;padding:clamp(16px,3vh,28px) 0;cursor:pointer}
+.svk-b:focus-visible{outline:2px solid var(--or);outline-offset:2px}
+.svk-n{font-size:var(--t-small);color:#9aa0a5}
+.svk-t{font-size:var(--t-h3-row);line-height:.95;letter-spacing:-.05em;text-transform:uppercase;transition:color .25s}
+.svk-pm{width:40px;height:40px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;transition:transform .35s,background-color .25s,border-color .25s,color .25s}
+.svk-pm svg{width:14px;height:14px}
+.svk-i:hover .svk-t,.svk-i.on .svk-t{color:var(--or)}
+.svk-i.on .svk-pm{transform:rotate(45deg);background:var(--or);border-color:var(--or);color:var(--ink)}
+.svk-p{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s cubic-bezier(.2,.7,.2,1)}
+.svk-i.on .svk-p{grid-template-rows:1fr}
+.svk-pi{overflow:hidden;min-height:0;display:grid;grid-template-columns:3rem minmax(0,1fr);gap:16px}
+.svk-pi p{grid-column:2;margin:0;padding-bottom:clamp(20px,3.6vh,32px);max-width:56ch;font-size:var(--t-body-l);line-height:1.4;color:#d8d8d8}
+
+/* TOOLS + PARTNERS */
+.svt{padding:clamp(72px,14vh,160px) var(--m)}
+.svt-h{margin:0 0 clamp(28px,6vh,64px);font-size:var(--t-h2);line-height:.88;letter-spacing:-.05em}
+.svt-s{margin:clamp(40px,8vh,80px) 0 clamp(16px,3vh,24px);font-size:var(--t-h5);line-height:1}
+.svt-pl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.svt-pl li{aspect-ratio:2/1;display:grid;place-items:center;border-right:1px solid var(--line);border-bottom:1px solid var(--line);color:#5c6166;font-size:var(--t-small)}
+
+/* WHO IT IS FOR + sector tags */
+.sva{padding:clamp(72px,14vh,160px) var(--m);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,96px);align-items:start}
+.sva-h{margin:0;font-size:var(--t-h2);line-height:.88;letter-spacing:-.05em}
+.sva-p{margin:0 0 clamp(20px,3.6vh,32px);max-width:40ch;font-size:var(--t-body-l);line-height:1.4;color:#d8d8d8}
+.sva-t{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.sva-t a{color:#fff;text-decoration:none;transition:color .25s,background-color .25s,border-color .25s}
+.sva-t a:hover,.sva-t a:focus-visible{background:var(--or);border-color:var(--or);color:var(--ink)}
+.sva-t a:focus-visible{outline:2px solid var(--or);outline-offset:3px}
+
+/* PROOF: reuses the case rows from group.css */
+.sgc{}
+
+/* HOW WE WORK: sticky left (title + morphing object), big steps on the right */
+.svw{padding:clamp(72px,14vh,160px) var(--m);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,96px);align-items:start}
+.svw-st{position:sticky;top:clamp(72px,11vh,110px)}
+.svw-h{margin:0 0 clamp(16px,3vh,32px);font-size:var(--t-h2);line-height:.88;letter-spacing:-.05em}
+.svw-v{position:relative;aspect-ratio:1/1;width:min(100%,62vh)}
+.svw-v canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.svw-k{position:absolute;left:0;bottom:0;font-size:var(--t-small);color:#9aa0a5}.svw-k b{font-weight:400;color:var(--or)}
+.svw-g{list-style:none;margin:0;padding:0}
+.svw-s{min-height:62vh;display:flex;flex-direction:column;justify-content:center;border-top:1px solid var(--line);opacity:.28;transition:opacity .5s}
+.svw-s.on{opacity:1}
+.svw-n{font-size:var(--t-small);color:var(--or)}
+.svw-t{margin:12px 0 18px;font-size:var(--t-h3);line-height:.9;letter-spacing:-.05em}
+.svw-s p{margin:0;font-size:var(--t-body-l);line-height:1.4;color:#d8d8d8;max-width:34ch}
+
+/* FAQ: same pattern as Our Crowd (question pills, answer bubble) */
+.svf{padding:clamp(72px,14vh,160px) var(--m)}
+.svf-w{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,90px);align-items:start}
+.svf-h{margin:0 0 clamp(16px,3vh,28px);font-size:var(--t-h2);line-height:.88;letter-spacing:-.05em}
+.svf-p{color:#cfcfcf;max-width:36ch;margin:0 0 18px;font-size:var(--t-body)}
+.svf-q{display:flex;flex-direction:column;align-items:flex-start;gap:10px;max-width:640px}
+.svf-q .q{font:inherit;font-size:var(--t-body);color:#fff;background:#262626;border:0;border-radius:18px;padding:12px 20px;cursor:pointer;text-align:left;transition:background .3s}
+.svf-q .q:hover{background:#333}.svf-q .q[aria-expanded=true]{background:#303030}
+.svf-q .q:focus-visible{outline:2px solid var(--or);outline-offset:2px}
+.svf-q .a{align-self:flex-end;display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .5s cubic-bezier(.23,1,.32,1),opacity .35s;width:calc(100% - 36px);max-width:520px}
+.svf-q .a.open{grid-template-rows:1fr;opacity:1}
+.svf-q .a>div{overflow:hidden;display:flex;align-items:flex-end;gap:10px;justify-content:flex-end}
+.svf-q .a p{margin:0;background:var(--or);color:var(--ink);border-radius:18px;padding:13px 20px;font-size:var(--t-body);line-height:1.45}
+.svf-q .a img{flex:none;width:26px;height:26px;border-radius:50%;margin-bottom:4px}
+
+/* CONTACT */
+.svx{position:relative;overflow:hidden;min-height:clamp(420px,70vh,720px);display:flex;flex-direction:column;justify-content:center;padding:clamp(72px,14vh,160px) var(--m);border-top:1px solid var(--line)}
+.svx>h2,.svx>.svx-b{position:relative;z-index:1}
+.svx-g{position:absolute;inset:0;overflow:hidden}
+.svx h2{margin:0 0 clamp(20px,3.6vh,36px);font-size:var(--t-h2);line-height:.9;letter-spacing:-.05em;max-width:12ch}
+.svx-b{display:flex;flex-wrap:wrap;gap:10px}
+
+
+@media(max-width:1100px){.svw-t{font-size:var(--t-h4)}.svt-pl{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:900px){
+  .svh-t{grid-template-columns:1fr}
+  .svh-h{font-size:var(--t-hero-page-m)}
+  .svh-m{height:auto;aspect-ratio:4/3}
+  .sva{grid-template-columns:1fr}
+  .svw{grid-template-columns:1fr}.svw-st{position:static}.svw-v{width:min(100%,360px)}
+  .svw-s{min-height:0;opacity:1;padding:clamp(24px,4vh,40px) 0}
+  .svf-w{grid-template-columns:1fr}.svf-q .a{width:100%}
+}
+@media(max-width:640px){
+  .svk-b{grid-template-columns:2rem minmax(0,1fr) auto}.svk-pi{grid-template-columns:2rem minmax(0,1fr)}
+  .svt-pl{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(prefers-reduced-motion:reduce){.svk-p,.svk-pm,.svf-q .a{transition:none}}

@@ -35,7 +35,7 @@ addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);
 const prep=el=>{if(el.dataset.rvt||el.dataset.reveal==='off'||el.closest(SKIP))return;el.dataset.rvt='1';if(RM)return;split(el);el.classList.add('rvt');/* let the hidden state paint first, or titles already on screen would skip the animation */setTimeout(()=>{pending.add(el);ask()},120)};
 const scan=root=>{if(root.matches&&root.matches(SEL))prep(root);root.querySelectorAll&&root.querySelectorAll(SEL).forEach(prep)};
 /* body copy: mark paragraphs for the scramble, then let type-scramble.js play them as they come into view */
-const BODY='p',BSKIP=SKIP+',[data-scramble="off"],[aria-live],.lab,form,.sof-q,.fq,[hidden],.ts-t';
+const BODY='p',BSKIP=SKIP+',[data-scramble="off"],[aria-live],.lab,form,.sof-q,.svf-q,.fq,[hidden],.ts-t';
 const markBody=root=>{let n=0;(root.querySelectorAll?root:document).querySelectorAll(BODY).forEach(p=>{if(p.hasAttribute('data-scramble')||p.closest(BSKIP)||!p.textContent.trim())return;p.setAttribute('data-scramble','');n++});
   if(root.matches&&root.matches(BODY)&&!root.hasAttribute('data-scramble')&&!root.closest(BSKIP)&&root.textContent.trim()){root.setAttribute('data-scramble','');n++}return n};
 const runBody=()=>(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{if(window.TypeScramble)window.TypeScramble.scan();else if(!document.querySelector('script[src*="type-scramble"]')){const s=document.createElement('script');s.src='/components/type-scramble.js';document.head.appendChild(s)}});
