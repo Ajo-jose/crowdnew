@@ -124,6 +124,7 @@
 
 <!-- 9 · CTA -->
 <section class="sox" id="so-contact" aria-label="Contact">
+  <div class="sox-g" id="soxg" aria-hidden="true"></div>
   <h2 class="d"><span class="so-sc">Need our help?</span> <span class="so-sc">Let's chat!</span></h2>
   <div class="sox-b"><a class="pill cta" href="#">Start a project <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 12L12 4M5.5 4H12V10.5"/></svg></a></div>
 </section>
@@ -135,4 +136,11 @@
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
 <script src="/solutions/so.js" defer></script>
+<script type="module">
+/* CTA: the Crowd mark in 3D, as an orange ASCII halftone (same component as the Our Crowd hero) */
+import { logoAscii3D } from '/our-crowd/logo-ascii-3d.js';
+const el=document.getElementById('soxg');
+if(el){let on=false;new IntersectionObserver((es,o)=>{if(es[0].isIntersecting&&!on){on=true;o.disconnect();
+  logoAscii3D(el,{color:'255,95,15',cell:innerWidth<700?9:12,speed:.32,align:innerWidth<900?.5:.8,fill:.82,lattice:.045})}},{rootMargin:'30%'}).observe(el)}
+</script>
 </body></html>
