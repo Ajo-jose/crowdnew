@@ -19,9 +19,21 @@ try{
       x.beginPath();x.moveTo(x0,y);x.lineTo(x0+l,y+(Math.random()-.5)*2);x.stroke();if(x0+l>N){x.beginPath();x.moveTo(x0-N,y);x.lineTo(x0+l-N,y);x.stroke()}}
     const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(2,2);t.anisotropy=8;return t})();
   const grain=brushed.clone();grain.colorSpace=THREE.SRGBColorSpace;
-  const mat=new THREE.MeshPhysicalMaterial({color:0xd8dadc,metalness:1,roughness:.42,roughnessMap:brushed,bumpMap:brushed,bumpScale:.6,map:grain,
+  const MODE=box.dataset.mat||'glass';
+  const glass=new THREE.MeshPhysicalMaterial({color:new THREE.Color('#ffffff'),metalness:0,roughness:.04,transmission:1,thickness:1.1,ior:1.5,dispersion:5,iridescence:.45,iridescenceIOR:1.3,iridescenceThicknessRange:[200,600],
+    clearcoat:1,clearcoatRoughness:.03,specularIntensity:1,attenuationColor:new THREE.Color('#ffb08a'),attenuationDistance:5,envMapIntensity:1.5});
+  const metal=new THREE.MeshPhysicalMaterial({color:0xd8dadc,metalness:1,roughness:.42,roughnessMap:brushed,bumpMap:brushed,bumpScale:.6,map:grain,
     anisotropy:.85,anisotropyRotation:0,clearcoat:.25,clearcoatRoughness:.35,envMapIntensity:2.2});
+  const mat=MODE==='brushed'?metal:glass;
   const M=g=>new THREE.Mesh(g,mat);
+  if(MODE!=='brushed'){
+    /* the glass needs something to bend: soft orange glow and thin light bars behind it (as on the Home glass logo) */
+    {const sc0=r.setClearColor.bind(r);r.setClearColor=(c,a)=>sc0(c,0);r.getClearAlpha=()=>1}
+    const INK=getComputedStyle(document.documentElement).getPropertyValue('--ink').trim()||'#111111';const gc=document.createElement('canvas');gc.width=gc.height=256;const gx=gc.getContext('2d'),gr=gx.createRadialGradient(128,128,0,128,128,128);gx.fillStyle=INK;gx.fillRect(0,0,256,256);gr.addColorStop(0,'#6a2406');gr.addColorStop(.4,'#26140c');gr.addColorStop(1,INK);gx.fillStyle=gr;gx.fillRect(0,0,256,256);
+    const gt=new THREE.CanvasTexture(gc);gt.colorSpace=THREE.SRGBColorSpace;
+    const glow=new THREE.Mesh(new THREE.PlaneGeometry(3.7,3.7),new THREE.MeshBasicMaterial({map:gt,toneMapped:false}));glow.position.z=-1.6;sc.add(glow);
+    const bars=new THREE.Group();[-.7,-.1,.5].forEach(y=>{const b=new THREE.Mesh(new THREE.PlaneGeometry(1.9,.03),new THREE.MeshBasicMaterial({color:0x8a8a8a,toneMapped:false}));b.position.set(0,y,-1.4);bars.add(b)});bars.rotation.z=-.45;sc.add(bars);
+    window.__sowBars=bars}
   const norm=g=>{const b=new THREE.Box3().setFromObject(g),s=b.getSize(new THREE.Vector3()),c=b.getCenter(new THREE.Vector3());const w=new THREE.Group();g.position.sub(c);w.add(g);w.scale.setScalar(1.9/Math.max(s.x,s.y,s.z));return w};
   /* listen: concentric rings and a dot */
   const listen=(()=>{const g=new THREE.Group();[.32,.58,.84].forEach(R=>g.add(M(new THREE.TorusGeometry(R,.07,24,96))));g.add(M(new THREE.SphereGeometry(.14,32,20)));return norm(g)})();
@@ -50,6 +62,7 @@ try{
     const ph=sw<.5?ease(1-sw*2):ease((sw-.5)*2),s=sw>=1?1:Math.max(.001,ph),spin=sw<1?(sw<.5?sw*2:-(1-sw)*2)*Math.PI:0;
     icons.forEach((m,i)=>{if(!m.visible)return;m.scale.setScalar(m.userData.s0||(m.userData.s0=m.scale.x));m.scale.multiplyScalar(s);
       m.rotation.y=(RM?-.35:Math.sin(t*.5)*.5-.2)+tx*.8+spin;m.rotation.x=.12+ty*.5+(RM?0:Math.sin(t*.7)*.06);m.position.y=RM?0:Math.sin(t*1.1)*.05});
+    if(window.__sowBars&&!RM)window.__sowBars.rotation.z=-.45+Math.sin(t*.3)*.25;
     r.render(sc,cam)}
   function loop(n){raf=0;if(!vis&&sw>=1)return;render(n);if(!RM||sw<1)raf=requestAnimationFrame(loop)}
   function go(){if(!raf)raf=requestAnimationFrame(loop)}
