@@ -13,7 +13,14 @@ try{
   const pm=new THREE.PMREMGenerator(r);sc.environment=pm.fromScene(new RoomEnvironment(),.04).texture;sc.environmentIntensity=1.25;
   const kl=new THREE.DirectionalLight(0xffffff,1.4);kl.position.set(3,4,5);sc.add(kl);
   const rl=new THREE.DirectionalLight(0xff5f0f,2.2);rl.position.set(-4,-2,-3);sc.add(rl);
-  const mat=new THREE.MeshPhysicalMaterial({color:0xffffff,metalness:1,roughness:.08,clearcoat:1,clearcoatRoughness:.04,envMapIntensity:2});
+  /* brushed metal: a streak texture drives roughness, bump and a faint colour grain; anisotropy stretches the highlights along the grain */
+  const brushed=(()=>{const N=1024,c=document.createElement('canvas');c.width=c.height=N;const x=c.getContext('2d');x.fillStyle='#8a8a8a';x.fillRect(0,0,N,N);
+    for(let i=0;i<9000;i++){const y=Math.random()*N,l=60+Math.random()*N*.9,x0=Math.random()*N,v=Math.random()<.5?255:0;x.strokeStyle=`rgba(${v},${v},${v},${(.04+Math.random()*.1).toFixed(3)})`;x.lineWidth=.5+Math.random()*1.4;
+      x.beginPath();x.moveTo(x0,y);x.lineTo(x0+l,y+(Math.random()-.5)*2);x.stroke();if(x0+l>N){x.beginPath();x.moveTo(x0-N,y);x.lineTo(x0+l-N,y);x.stroke()}}
+    const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(2,2);t.anisotropy=8;return t})();
+  const grain=brushed.clone();grain.colorSpace=THREE.SRGBColorSpace;
+  const mat=new THREE.MeshPhysicalMaterial({color:0xd8dadc,metalness:1,roughness:.42,roughnessMap:brushed,bumpMap:brushed,bumpScale:.6,map:grain,
+    anisotropy:.85,anisotropyRotation:0,clearcoat:.25,clearcoatRoughness:.35,envMapIntensity:2.2});
   const M=g=>new THREE.Mesh(g,mat);
   const norm=g=>{const b=new THREE.Box3().setFromObject(g),s=b.getSize(new THREE.Vector3()),c=b.getCenter(new THREE.Vector3());const w=new THREE.Group();g.position.sub(c);w.add(g);w.scale.setScalar(1.9/Math.max(s.x,s.y,s.z));return w};
   /* listen: concentric rings and a dot */
