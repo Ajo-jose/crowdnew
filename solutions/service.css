@@ -18,7 +18,7 @@
 .svh-m img{width:100%;height:100%;object-fit:cover;display:block;will-change:transform}
 
 /* WHAT WE DO: four big numbered rows; hover (or tap) opens the detail */
-.svk{padding:clamp(72px,14vh,160px) var(--m);border-top:1px solid var(--line)}
+.svk{padding:clamp(72px,14vh,160px) var(--m)} /* no divider: the hero photo already closes the hero */
 .svk-h{margin:0 0 clamp(28px,6vh,64px);font-size:var(--t-h2);line-height:.88;letter-spacing:-.05em}
 .svk-l{list-style:none;margin:0;padding:0;border-bottom:1px solid var(--line)}
 .svk-i{border-top:1px solid var(--line)}
