@@ -19,7 +19,7 @@ try{
       x.beginPath();x.moveTo(x0,y);x.lineTo(x0+l,y+(Math.random()-.5)*2);x.stroke();if(x0+l>N){x.beginPath();x.moveTo(x0-N,y);x.lineTo(x0+l-N,y);x.stroke()}}
     const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(2,2);t.anisotropy=8;return t})();
   const grain=brushed.clone();grain.colorSpace=THREE.SRGBColorSpace;
-  const MODE=box.dataset.mat||'glass';
+  const MODE=box.dataset.mat||'brushed';
   const glass=new THREE.MeshPhysicalMaterial({color:new THREE.Color('#ffffff'),metalness:0,roughness:.04,transmission:1,thickness:1.1,ior:1.5,dispersion:5,iridescence:.45,iridescenceIOR:1.3,iridescenceThicknessRange:[200,600],
     clearcoat:1,clearcoatRoughness:.03,specularIntensity:1,attenuationColor:new THREE.Color('#ffb08a'),attenuationDistance:5,envMapIntensity:1.5});
   const metal=new THREE.MeshPhysicalMaterial({color:0xd8dadc,metalness:1,roughness:.42,roughnessMap:brushed,bumpMap:brushed,bumpScale:.6,map:grain,
