@@ -44,7 +44,7 @@ Source of truth: `components/type.css` (tokens and `.t-*` classes). One family, 
 |---|---|---|---|---|
 | H1 hero | `clamp(41px, calc(10.4vw - 8px), 118px)`; `clamp(48px,17vw,72px)` at <=991px | .9 | `.d`: UPPERCASE, -.05em | one per page; 2-3 short lines, one accent line |
 | H1 long | `clamp(41px, calc(8.6vw - 4px), 118px)` | .9 | `.d` | only when the sentence is long (Team) |
-| H2 section | `clamp(40px, min(6.4vw, 11vh), 96px)` | .9 | `.d`, max-width 8em | every section title |
+| H2 section | `clamp(34px, min(4.8vw, 8.5vh), 72px)` | .9 | `.d`, max-width 8em | every section title |
 | H3 | `clamp(40px, 4.6vw, 76px)` | .9 | `.d` | steps, cards |
 | H3 row | `clamp(30px, min(4.6vw, 8vh), 76px)` | .9 | `.d` | list rows |
 | H4 | `clamp(28px, min(3.4vw, 5.4vh), 54px)` | 1.02 | `.d` | stats, small titles |
@@ -54,3 +54,9 @@ Source of truth: `components/type.css` (tokens and `.t-*` classes). One family, 
 | UI / small | 15px / 14px | 1.2 | sentence case | pills, tabs, labels, numbers |
 
 Rules: weight 300 for text, 400 for display (`AeonikReg` for a true regular); no eyebrows; one accent per title (orange; green on Sustainability only); no second display family.
+
+## Text reveal (house rule)
+- Titles (`h1.d`, `h2.d`): masked character rise, the same as Home. Never the scramble.
+- Body and sub text (`<p>`): the Cursor Scramble loading effect (`components/type-scramble.js`). Never on titles.
+- Inner pages get both from `components/reveal.js` (one script tag). Opt out per element with `data-reveal="off"` (title) or `data-scramble="off"` (body).
+- Hero titles: `--t-hero` on desktop, `--t-hero-page-m` on phones (fits the longest hero word).

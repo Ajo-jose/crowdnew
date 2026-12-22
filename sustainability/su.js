@@ -102,9 +102,8 @@ const stacked=matchMedia('(max-width:900px)');
 const g=window.gsap;
 if(g&&window.ScrollTrigger&&!RM){
   g.registerPlugin(ScrollTrigger);
-  g.from('.su-w',{yPercent:112,duration:1.25,ease:'power4.out',stagger:.08,delay:.2});
   const up=(sel,trig)=>$$(sel).forEach(el=>g.from(el,{y:34,opacity:0,duration:.9,ease:'power3.out',scrollTrigger:{trigger:trig||el,start:'top 85%',once:true}}));
-  up('.suc-t');up('.suo');up('.sue-h');up('.su-c');up('.sua-h');up('.sua-p');up('.sua-b');up('.sua-g');up('.sux h2');up('.sux-b');
+  up('.suo');up('.su-c');up('.sua-b');up('.sua-g');up('.sux-b');
   if(FINE&&window.Lenis){const lenis=new Lenis({lerp:.09});lenis.on('scroll',ScrollTrigger.update);g.ticker.add(t=>lenis.raf(t*1000));g.ticker.lagSmoothing(0)}
   addEventListener('load',()=>ScrollTrigger.refresh());
 }

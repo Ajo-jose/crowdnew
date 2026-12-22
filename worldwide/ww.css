@@ -92,7 +92,7 @@
 .wwx-b{display:flex;flex-wrap:wrap;gap:10px}
 
 @media(max-width:991px){
-  .wwh-h{font-size:clamp(38px,12.4vw,96px)}
+  .wwh-h{font-size:var(--t-hero-page-m)}
   .wwh-t{grid-template-columns:1fr}
   .wwo-g{grid-template-columns:1fr 1fr}.wwc-g{grid-template-columns:1fr 1fr}
   .wwn-g{grid-template-columns:1fr 1fr}

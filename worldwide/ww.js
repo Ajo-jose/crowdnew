@@ -159,7 +159,7 @@ if(RM)draw();
 const boot=()=>{const g=window.gsap,ST=window.ScrollTrigger,L=window.Lenis;if(!g||!ST)return false;g.registerPlugin(ST);
   if(L&&!RM){const l=new L({lerp:.1});l.on('scroll',ST.update);g.ticker.add(t=>l.raf(t*1000));g.ticker.lagSmoothing(0)}
   if(RM)return true;
-  g.from('.wwh-h .ww-w',{yPercent:110,duration:1.1,ease:'power4.out',stagger:.12});g.from('.wwh-p',{y:24,opacity:0,duration:.9,delay:.3,ease:'power3.out'});
+  
   [['.wwo-c',.07],['.wwc-g li',.1],['.wwm-i',.08]].forEach(([s,st])=>ST.batch(s,{start:'top 88%',once:true,onEnter:b=>g.from(b,{y:36,opacity:0,duration:.8,stagger:st,ease:'power3.out',overwrite:true})}));
   $$('.wwn-v:not([data-plain])').forEach(e=>{const n=+e.dataset.n,o={v:0};e.textContent=0;ST.create({trigger:e,start:'top 90%',once:true,onEnter:()=>g.to(o,{v:n,duration:1.4,ease:'power2.out',onUpdate:()=>e.textContent=Math.round(o.v)})})});
   return true};

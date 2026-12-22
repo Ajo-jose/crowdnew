@@ -51,7 +51,7 @@
 .sux-b{display:flex;flex-wrap:wrap;gap:10px}
 .sux .pill:not(.cta):hover{background:#fff;color:var(--ink);border-color:#fff}
 
-@media(max-width:991px){.suh-h{font-size:var(--t-hero-m)}}
+@media(max-width:991px){.suh-h{font-size:var(--t-hero-page-m)}}
 @media(max-width:900px){
   .suh{height:auto;min-height:100svh}.suh-stick{height:auto;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end}
   .suh-v{position:relative;width:100%;height:auto;aspect-ratio:16/9;margin-top:72px;object-fit:contain}

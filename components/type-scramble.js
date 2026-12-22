@@ -2,7 +2,7 @@
    Effect after "Cursor Scramble" from Codrops TextCharacterAnimations (MIT), after the SQNCR help panel by halfof8.
    Vanilla port, no GSAP/SplitText needed. Usage: add data-scramble to any text element.
    Plays once when scrolled into view; inside a .wp panel it replays each time the panel becomes .on.
-   Options: data-scramble-delay="0.2" (seconds). Reduced motion: text is shown as-is. */
+   Options: data-scramble-delay="0.2" (seconds); data-scramble="off" skips an element. Reduced motion: text is shown as-is. */
 (()=>{
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const G='abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/<>=+*';
@@ -74,7 +74,7 @@ const shown=el=>{let o=1;for(let e=el;e&&e!==document.documentElement;e=e.parent
 const done=new WeakSet();
 function scan(root){
   if(RM)return;
-  const els=[...(root||document).querySelectorAll('[data-scramble]')].filter(e=>!done.has(e));
+  const els=[...(root||document).querySelectorAll('[data-scramble]:not([data-scramble="off"])')].filter(e=>!done.has(e));
   els.forEach(el=>{
     done.add(el);const o=build(el);
     const d=parseFloat(el.dataset.scrambleDelay||0),panel=el.closest('.wp');
