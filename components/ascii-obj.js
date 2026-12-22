@@ -1,5 +1,6 @@
 /* Shared silver 3D ASCII objects (the Home solution icons: megaphone, play, cursor), as used on Solutions.
-   Usage: CrowdAscii.obj(boxElement, 'megaphone'|'play'|'cursor', {cell:9}) — box holds a <canvas>. Reduced motion: a still frame. */
+   Usage: CrowdAscii.obj(boxElement, 'megaphone'|'play'|'cursor', {cell:9}); CrowdAscii.steps(boxElement,{cell:9}).to(0..3) for the process shapes.
+   The box holds a <canvas>. Reduced motion: a still frame. */
 (()=>{
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches,FINE=matchMedia('(hover:hover) and (pointer:fine)').matches;
 const $=(s,r=document)=>r.querySelector(s);
@@ -69,5 +70,7 @@ function Obj(box,shape,{morph=false,cell=8,set=SHAPES}={}){
 
 
 const NAMES={megaphone:0,play:1,cursor:2};
-window.CrowdAscii={obj:(box,name,o={})=>Obj(box,NAMES[name]??0,o)};
+window.CrowdAscii={obj:(box,name,o={})=>Obj(box,NAMES[name]??0,o),
+  /* the four process shapes (rings, spark, rocket, bars); .to(i) morphs between them */
+  steps:(box,o={})=>Obj(box,0,{...o,morph:true,set:STEPS})};
 })();
