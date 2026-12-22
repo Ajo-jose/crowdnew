@@ -137,10 +137,11 @@
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
 <script src="/solutions/so.js" defer></script>
 <script type="module">
-/* CTA: the Crowd mark in 3D, as an orange ASCII halftone (same component as the Our Crowd hero) */
-import { logoAscii3D } from '/our-crowd/logo-ascii-3d.js';
+/* CTA: NeonGlyphs (React Bits) background in brand oranges, ported to vanilla in /components/neon-glyphs.js */
+import { neonGlyphs } from '/components/neon-glyphs.js';
 const el=document.getElementById('soxg');
 if(el){let on=false;new IntersectionObserver((es,o)=>{if(es[0].isIntersecting&&!on){on=true;o.disconnect();
-  logoAscii3D(el,{color:'255,95,15',cell:innerWidth<700?9:12,speed:.32,align:innerWidth<900?.5:.8,fill:.82,lattice:.045})}},{rootMargin:'30%'}).observe(el)}
+  neonGlyphs(el,{colors:['#FF5F0F','#FF7A33','#E04A00','#FFB088'],fontFamily:'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace',
+    cellSize:16,depth:12,tilt:25,turn:-18,perspective:60,sway:.5,density:.1,speed:.15,trails:.25,glow:.75,scramble:.5,fade:.75,aberration:.5,opacity:.9,mouseInteraction:true,burstOnClick:true})}},{rootMargin:'30%'}).observe(el)}
 </script>
 </body></html>

@@ -104,7 +104,7 @@
 /* CONTACT */
 .sox{position:relative;overflow:hidden;min-height:clamp(420px,70vh,720px);display:flex;flex-direction:column;justify-content:center;padding:clamp(72px,14vh,160px) var(--m);border-top:1px solid var(--line)}
 .sox>h2,.sox>.sox-b{position:relative;z-index:1}
-.sox-g{position:absolute;inset:0;pointer-events:none}
+.sox-g{position:absolute;inset:0;overflow:hidden}
 .sox h2{margin:0 0 clamp(20px,3.6vh,36px);font-size:var(--t-h2);line-height:.9;letter-spacing:-.05em;max-width:12ch}
 .sox-b{display:flex;flex-wrap:wrap;gap:10px}
 
@@ -129,7 +129,6 @@
   .sol,.sof-w{grid-template-columns:1fr}
   .soc-l{grid-template-columns:1fr 1fr}
   .sof-q .a{width:100%}
-  .sox{min-height:0;padding-top:clamp(300px,70vw,420px)}.sox-g{bottom:auto;height:clamp(280px,68vw,400px);top:clamp(16px,3vh,32px)}
 }
 @media(max-width:640px){
   .soc-l{grid-template-columns:1fr}.soc-i{aspect-ratio:16/10}
