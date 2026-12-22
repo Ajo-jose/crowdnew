@@ -32,18 +32,28 @@ const MEGA=(()=>{const T=[[-.86,0],[-.85,.08],[-.82,.13],[-.76,.16],[-.7,.165],[
 const PLAY=fit(extrude([[-.42,.62],[-.42,-.62],[.62,0]],.42),.95);
 const CURS=fit(extrude([[-.4,.7],[-.4,-.44],[-.13,-.19],[.05,-.64],[.22,-.57],[.04,-.13],[.4,-.13]],.3,.018),.95);
 const SHAPES=[MEGA,PLAY,CURS];
+/* how-we-work steps: listen (sound rings), create (spark), launch (rocket), optimise (rising bars) */
+const box=(cx,cy,cz,sx,sy,sz,d=70)=>{const P=[],S=[sx,sy,sz],C=[cx,cy,cz];for(let ax=0;ax<3;ax++)for(const sg of[1,-1]){const u=(ax+1)%3,v=(ax+2)%3,nu=Math.max(3,Math.round(S[u]*d)),nv=Math.max(3,Math.round(S[v]*d));
+  for(let i=0;i<=nu;i++)for(let k=0;k<=nv;k++){const p=[0,0,0],n=[0,0,0];p[ax]=C[ax]+sg*S[ax]/2;p[u]=C[u]-S[u]/2+S[u]*i/nu;p[v]=C[v]-S[v]/2+S[v]*k/nv;n[ax]=sg;P.push([...p,...n])}}return P};
+const rotX=(P,a)=>{const c=Math.cos(a),s=Math.sin(a);return P.map(p=>[p[0],p[1]*c-p[2]*s,p[1]*s+p[2]*c,p[3],p[4]*c-p[5]*s,p[4]*s+p[5]*c])};
+const LISTEN=fit(rotX([].concat(...[.22,.45,.68,.9].map((R,i)=>torus(0,R,.045,Math.round(60+R*90),10))).concat(lathe(y=>Math.sqrt(Math.max(0,.0144-y*y)),40,30,-.12,.12)),Math.PI/2),1);
+const CREATE=(()=>{const P=[];for(let i=0;i<8;i++){const a=i*Math.PI/4,r=i%2?.34:1;P.push([Math.cos(a)*r,Math.sin(a)*r])}return fit(extrude(P,.32,.02),.95)})();
+const LAUNCH=fit(rotZ([].concat(lathe(y=>y>.95?0:y>.45?.26*Math.sqrt(Math.max(0,1-((y-.45)/.5)**2)):y>-.6?.26:y>-.75?.17:0,90,170,-.75,.95),
+  ...[0,1,2].map(i=>{const a=i*TAU/3,c=Math.cos(a),s=Math.sin(a);return extrude([[.24,-.6],[.56,-.85],[.56,-.5],[.24,-.2]],.04,.02).map(p=>[p[0]*c-p[2]*s,p[1],p[0]*s+p[2]*c,p[3]*c-p[5]*s,p[4],p[3]*s+p[5]*c])})),-.5),1);
+const OPTIM=fit([].concat(...[[-.66,.5],[-.22,.85],[.22,1.25],[.66,1.7]].map(([x,h])=>box(x,-.85+h/2,0,.32,h,.32))),1);
+const STEPS=[LISTEN,CREATE,LAUNCH,OPTIM];
 /* resample to a fixed count so the hero can morph between shapes */
 const N=7000,res=P=>{const A=new Float32Array(N*6);for(let i=0;i<N;i++){const p=P[(Math.random()*P.length)|0];A.set(p,i*6)}return A};
 const L0=(()=>{const l=[-.45,.55,.7],n=Math.hypot(...l);return l.map(v=>v/n)})(),SR=' .:-=+*#%@';
-function Obj(box,shape,{morph=false,cell=8}={}){
-  const cv=$('canvas',box),ctx=cv.getContext('2d');let W=0,H=0,dp=1,cols=0,rows=0,zb,lb,sb;
-  const R=SHAPES.map(res);let cur=R[shape].slice(),tgt=R[shape],k=shape;
+function Obj(box,shape,{morph=false,cell=8,set=SHAPES}={}){
+  const box0=box;const cv=$('canvas',box),ctx=cv.getContext('2d');let W=0,H=0,dp=1,cols=0,rows=0,zb,lb,sb;
+  const R=set.map(res);let cur=R[shape].slice(),tgt=R[shape],k=shape;
   let ry=.6+shape*.9,t=0,mx=0,my=0,tx=0,ty=0,vis=false,raf=0,last=0;
   const size=()=>{dp=Math.min(devicePixelRatio||1,2);const w=box.clientWidth,h=box.clientHeight;W=Math.round(w*dp);H=Math.round(h*dp);cv.width=W;cv.height=H;
     cols=Math.max(24,Math.round(w/cell));rows=Math.max(24,Math.round(h/(cell*1.25)));zb=new Float32Array(cols*rows);lb=new Float32Array(cols*rows);sb=new Float32Array(cols*rows)};
   const draw=now=>{if(!W)size();const dt=last?Math.min(.05,(now-last)/1000):0;last=now;if(!RM){t+=dt;ry+=dt*.5}
     /* the megaphone sways around its side profile instead of spinning edge-on (as on Home) */
-    const yaw=k===0?Math.sin(t*.7)*.32:ry;
+    const yaw=(set===SHAPES||set===STEPS)&&k===0?Math.sin(t*.7)*.45:ry;
     tx+=(mx-tx)*.06;ty+=(my-ty)*.06;
     if(morph&&cur!==tgt){let d=0;for(let i=0;i<cur.length;i++){const v=tgt[i]-cur[i];cur[i]+=v*(RM?1:.09);d+=Math.abs(v)}if(d<.5)cur.set(tgt)}
     const a=yaw+tx*.9,cy=Math.cos(a),sy=Math.sin(a),tl=-.15+ty*.5,ct=Math.cos(tl),st=Math.sin(tl);
@@ -69,6 +79,10 @@ const setK=i=>{hk=i;hero.to(i);links.forEach((a,j)=>a.classList.toggle('on',j===
 links.forEach((a,i)=>{a.addEventListener('mouseenter',()=>{held=true;setK(i)});a.addEventListener('focus',()=>{held=true;setK(i)});a.addEventListener('mouseleave',()=>held=false);a.addEventListener('blur',()=>held=false)});
 if(!RM)setInterval(()=>{if(!held&&!document.hidden)setK((hk+1)%3)},3200);
 $$('.sos-v').forEach(b=>Obj(b,+b.dataset.m,{cell:9}));
+/* how we work: the sticky object morphs into the step in the middle of the screen */
+{const ob=Obj($('.sow-v'),0,{morph:true,cell:9,set:STEPS}),steps=$$('.sow-s'),num=$('.sow-k b');let cur=-1;
+ const act=i=>{if(i===cur)return;cur=i;ob.to(i);steps.forEach((s,k)=>s.classList.toggle('on',k===i));if(num)num.textContent='0'+(i+1)};act(0);
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)act(steps.indexOf(e.target))}),{rootMargin:'-45% 0px -45% 0px'});steps.forEach(s=>io.observe(s))}
 
 /* ================= (3) scramble-in type ================= */
 const GL='#%@*+=-:ABCDEFGHIJKLMNOPQRSTUVWXYZ';
@@ -124,11 +138,10 @@ const boot=()=>{const g=window.gsap,ST=window.ScrollTrigger,L=window.Lenis;if(!g
     const tw=g.to(tr,{x:()=>-dist(),ease:'none',scrollTrigger:{trigger:sec,pin:true,scrub:.6,start:'top top',end:()=>'+='+dist(),invalidateOnRefresh:true,
       onUpdate:s=>g.set('.sos-bar i',{scaleX:s.progress})}});
     window.__sosST=tw.scrollTrigger;
-    g.fromTo('.sow-line i',{scaleX:0},{scaleX:1,ease:'none',scrollTrigger:{trigger:'.sow-g',start:'top 85%',end:'bottom 60%',scrub:true}});
     return()=>{window.__sosST=null}});
   if(!RM){
     g.from('.soh-p,.soh-l li',{y:24,opacity:0,duration:.9,stagger:.08,delay:.2,ease:'power3.out'});
-    [['.sor-c',.1],['.sow-s',.1],['.soc-l li',.07],['.sol-r',0],['.sox-b',0]].forEach(([s,st])=>ST.batch(s,{start:'top 88%',once:true,onEnter:b=>g.from(b,{y:32,opacity:0,duration:.8,stagger:st,ease:'power3.out',overwrite:true})}));
+    [['.sor-c',.1],['.soc-l li',.07],['.sol-r',0],['.sox-b',0]].forEach(([s,st])=>ST.batch(s,{start:'top 88%',once:true,onEnter:b=>g.from(b,{y:32,opacity:0,duration:.8,stagger:st,ease:'power3.out',overwrite:true})}));
     $$('.sor-n').forEach(e=>{const n=+e.dataset.n,o={v:0};e.textContent='0%';ST.create({trigger:e,start:'top 90%',once:true,onEnter:()=>g.to(o,{v:n,duration:1.4,ease:'power2.out',onUpdate:()=>e.textContent=Math.round(o.v)+'%'})})});
   }
   addEventListener('load',()=>ST.refresh());document.fonts?.ready.then(()=>ST.refresh());
