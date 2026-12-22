@@ -79,9 +79,10 @@ const setK=i=>{hk=i;hero.to(i);links.forEach((a,j)=>a.classList.toggle('on',j===
 links.forEach((a,i)=>{a.addEventListener('mouseenter',()=>{held=true;setK(i)});a.addEventListener('focus',()=>{held=true;setK(i)});a.addEventListener('mouseleave',()=>held=false);a.addEventListener('blur',()=>held=false)});
 if(!RM)setInterval(()=>{if(!held&&!document.hidden)setK((hk+1)%3)},3200);
 $$('.sos-v').forEach(b=>Obj(b,+b.dataset.m,{cell:9}));
-/* how we work: the sticky object morphs into the step in the middle of the screen */
-{const ob=Obj($('.sow-v'),0,{morph:true,cell:9,set:STEPS}),steps=$$('.sow-s'),num=$('.sow-k b');let cur=-1;
- const act=i=>{if(i===cur)return;cur=i;ob.to(i);steps.forEach((s,k)=>s.classList.toggle('on',k===i));if(num)num.textContent='0'+(i+1)};act(0);
+/* how we work: chrome 3D icon per step (solutions/chrome.js, same chrome as the Home CTA logo); ASCII only if WebGL fails */
+{const steps=$$('.sow-s'),num=$('.sow-k b');let cur=-1,ob=null;window.__sowStep=0;
+ const act=i=>{if(i===cur)return;cur=i;window.__sowStep=i;ob&&ob.to(i);dispatchEvent(new CustomEvent('sow:step',{detail:i}));steps.forEach((s,k)=>s.classList.toggle('on',k===i));if(num)num.textContent='0'+(i+1)};act(0);
+ addEventListener('sow:fallback',()=>{if(!ob){ob=Obj($('.sow-v'),cur,{morph:true,cell:9,set:STEPS})}});
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)act(steps.indexOf(e.target))}),{rootMargin:'-45% 0px -45% 0px'});steps.forEach(s=>io.observe(s))}
 
 /* ================= (3) scramble-in type ================= */
