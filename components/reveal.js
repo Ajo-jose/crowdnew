@@ -11,7 +11,7 @@
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const SEL='h1.d,h2.d',SKIP='crowd-nav,crowd-footer,crowd-next,crowd-newsletter,crowd-logo-wall,.ft,.lw,.nx';
 const css=document.createElement('style');
-css.textContent='.rvt .wd,.rvt .mk.ch,.rvt .mi{display:inline-block!important}.rvt .mi{transform:translateY(150%);transition:transform .8s cubic-bezier(.7,0,.15,1)}.rvt.rvt-on .mi{transform:none;transition-delay:var(--d,0s)}'+
+css.textContent='.rvt .wd,.rvt .mk.ch,.rvt .mi{display:inline-block!important;text-indent:0}.rvt .mi{transform:translateY(150%);transition:transform .8s cubic-bezier(.7,0,.15,1)}.rvt.rvt-on .mi{transform:none;transition-delay:var(--d,0s)}'+
 '@media(prefers-reduced-motion:reduce){.rvt .mi{transform:none!important;transition:none!important}}';
 document.head.appendChild(css);
 /* same split as Home's maskChars: words stay whole, inline markup (<em>, <span class=or>) is kept, <br> is left alone */
