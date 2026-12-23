@@ -31,7 +31,9 @@ const boot=()=>{const g=window.gsap,ST=window.ScrollTrigger,L=window.Lenis;if(!g
   mm.add('(min-width:1101px)',()=>{
     /* (2) projects: sideways track under the pinned sector bar */
     const sec=$('.rsw'),tr=$('.rsw-tr');sec.classList.add('is-pin');
-    const dist=()=>Math.max(0,tr.scrollWidth-innerWidth);
+    /* panels are sized to the visible width (no scrollbar), so every step is exactly one screen */
+    const vw=()=>sec.style.setProperty('--vw',document.documentElement.clientWidth+'px');vw();ST.addEventListener('refreshInit',vw);
+    const dist=()=>Math.max(0,tr.scrollWidth-document.documentElement.clientWidth);
     const tw=g.to(tr,{x:()=>-dist(),ease:'none',scrollTrigger:{trigger:sec,pin:true,scrub:.6,start:'top top',end:()=>'+='+dist(),invalidateOnRefresh:true,onUpdate:s=>g.set('.rsw-bar i',{scaleX:s.progress})}});
     cases.forEach((p,i)=>{const v=$('.rsw-v',p),o=i?{containerAnimation:tw,start:'left 85%',end:'left 35%'}:{start:'top 60%',end:'top top'};
       g.fromTo(v,{clipPath:'inset(8% 26% 8% 0%)'},{clipPath:'inset(0% 0% 0% 0%)',ease:'none',scrollTrigger:{trigger:p,scrub:true,...o}});
@@ -41,7 +43,7 @@ const boot=()=>{const g=window.gsap,ST=window.ScrollTrigger,L=window.Lenis;if(!g
       if(!i)p.classList.add('on');
       ST.create({trigger:p,containerAnimation:tw,start:i?'left 62%':'left 100%',end:'right 38%',onToggle:t=>p.classList.toggle('on',t.isActive||(!i&&t.progress===0))});
       $$('.rsw-n',p).forEach(e=>count(e,i?{trigger:p,containerAnimation:tw,start:'left 60%'}:{trigger:p,start:'top 50%'}))});
-    return()=>{sec.classList.remove('is-pin')}});
+    return()=>{sec.classList.remove('is-pin');ST.removeEventListener('refreshInit',vw);sec.style.removeProperty('--vw')}});
 
   mm.add('(max-width:1100px)',()=>{
     cases.forEach(p=>{g.fromTo($('.rsw-v',p),{clipPath:'inset(0% 0% 100% 0%)'},{clipPath:'inset(0% 0% 0% 0%)',duration:1.1,ease:'power3.out',scrollTrigger:{trigger:p,start:'top 85%',once:true}});

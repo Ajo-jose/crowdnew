@@ -58,15 +58,17 @@
 
 /* desktop stage: sector bar on top, projects travel sideways underneath */
 .rsw.is-pin{height:100vh;height:100svh;display:flex;flex-direction:column;overflow:hidden}
-.rsw.is-pin .rsw-f{flex:none;padding-top:clamp(84px,12vh,112px)}
+.rsw.is-pin .rsw-f{flex:none;padding-top:clamp(62px,8vh,80px)}
 .rsw.is-pin .rsw-l{flex:1;min-height:0;padding:0}
-.rsw.is-pin .rsw-tr{display:flex;height:100%;width:max-content;padding:0 var(--m);gap:clamp(24px,3vw,56px);will-change:transform}
-.rsw.is-pin .rsw-p{width:min(64vw,calc((100vh - 220px) * 1.25));height:100%;border:0;padding:0 0 clamp(44px,7vh,72px);grid-template-rows:minmax(0,1fr) auto;gap:clamp(16px,2.6vh,28px);opacity:.35;transition:opacity .6s}
+/* one project per viewport: panel = screen width minus margins, gap = both margins, so each step is exactly 100vw */
+.rsw.is-pin .rsw-tr{display:flex;height:100%;width:max-content;padding:0 var(--m);gap:calc(var(--m) * 2);will-change:transform}
+.rsw.is-pin .rsw-p{width:calc(var(--vw,100vw) - var(--m) * 2);height:100%;border:0;padding:0 0 clamp(44px,7vh,72px);grid-template-rows:minmax(0,1fr) auto;gap:clamp(16px,2.6vh,28px);opacity:.35;transition:opacity .6s}
 .rsw.is-pin .rsw-p.on{opacity:1}
 .rsw.is-pin .rsw-v{position:relative;overflow:hidden;display:block}
 .rsw.is-pin .rsw-m{position:absolute;inset:0;width:auto;aspect-ratio:auto}
-.rsw.is-pin .rsw-m2{inset:auto 0 0 auto;width:28%;height:46%;box-shadow:0 0 0 clamp(6px,.6vw,10px) var(--ink);z-index:1}
-.rsw.is-pin .rsw-t{font-size:var(--t-body-l)}
+.rsw.is-pin .rsw-m2{inset:auto 0 0 auto;width:22%;height:50%;box-shadow:0 0 0 clamp(6px,.6vw,10px) var(--ink);z-index:1}
+.rsw.is-pin .rsw-t{font-size:var(--t-lead)}
+.rsw.is-pin .rsw-c{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}
 .rsw.is-pin .rsw-n{font-size:clamp(40px,min(4.4vw,7vh),76px)}
 .rsw.is-pin .rsw-bar{display:block;position:absolute;left:var(--m);right:var(--m);bottom:clamp(16px,3vh,28px);height:2px;background:var(--line)}
 .rsw-bar i{position:absolute;inset:0;background:var(--or);transform-origin:0 50%;transform:scaleX(0)}
