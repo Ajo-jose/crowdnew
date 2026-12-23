@@ -1,7 +1,7 @@
 /* Results page behaviour.
    (1) Hero collage: on desktop the stage pins while the side images drift out and the centre image grows to fill the screen.
    (2) Projects: split screen on desktop. The section pins; scrolling moves the gallery on the right and slides the matching project in on the left.
-   (3) Numbers: count-ups, with the sticky ASCII object changing shape per number.
+   (3) Numbers: count-ups in ruled rows.
    Sector tags dim the other projects and jump to the first match. Reduced motion: static layout, final numbers, still shapes. */
 (()=>{
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -16,12 +16,6 @@ tags.forEach(b=>b.addEventListener('click',()=>{const s=b.dataset.sec;
   msg.textContent=s==='all'?'':n?`${n} ${n>1?'projects':'project'} in ${b.textContent}.`:`No projects in ${b.textContent} yet. All work stays visible below.`;
   if(first>=0&&goTo)goTo(first)}));
 thumbs.forEach((t,i)=>t.addEventListener('click',()=>goTo&&goTo(i)));
-
-/* numbers: the object takes a new shape for each count (rings, rocket, bars) */
-const box=$('.rsn-v'),items=$$('.rsn-i'),SHAPE=[0,2,3];
-let ob=null;if(box&&window.CrowdAscii)ob=CrowdAscii.steps(box,{cell:9});
-let cur=-1;const act=i=>{if(i===cur)return;cur=i;ob&&ob.to(SHAPE[i]);items.forEach((x,k)=>x.classList.toggle('on',k===i))};act(0);
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)act(items.indexOf(e.target))}),{rootMargin:'-45% 0px -45% 0px'});items.forEach(x=>io.observe(x));
 
 const boot=()=>{const g=window.gsap,ST=window.ScrollTrigger,L=window.Lenis;if(!g||!ST)return false;g.registerPlugin(ST);
   let l=null;if(L&&!RM){l=new L({lerp:.1});l.on('scroll',ST.update);g.ticker.add(t=>l.raf(t*1000));g.ticker.lagSmoothing(0)}
