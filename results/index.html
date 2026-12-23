@@ -13,7 +13,6 @@
 
 <!-- 1 · HERO: title, then a collage that opens up into the first case -->
 <section class="rsh" aria-labelledby="rsh-h">
-  <div class="rsh-g" id="rshg" aria-hidden="true"></div>
   <div class="rsh-t">
     <h1 id="rsh-h" class="rsh-h d">Work that <em class="rs-o">moved the numbers.</em></h1>
     <p class="rsh-p">Campaigns, launches and content for brands in more than 40 markets. Here is what they did for the business.</p>
@@ -166,12 +165,6 @@
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
 <script src="/results/rs.js" defer></script>
-<script type="module">
-/* hero background: NeonGlyphs (React Bits) in brand orange and white, behind the title */
-import { neonGlyphs } from '/components/neon-glyphs.js';
-const hg=document.getElementById('rshg');
-if(hg)neonGlyphs(hg,{colors:['#FF5F0F','#FF8A4C','#FFFFFF'],cellSize:16,depth:12,tilt:25,turn:0,perspective:60,sway:.5,density:.1,speed:.15,trails:.25,glow:.75,scramble:.5,fade:.75,aberration:.5,opacity:.7,mouseInteraction:true,burstOnClick:true});
-</script>
 <script type="module">
 /* contact background: PatternWaves, the same as the Solutions contact block */
 import { patternWaves } from '/components/pattern-waves.js';
