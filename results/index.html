@@ -9,7 +9,7 @@
 <div class="grain" aria-hidden="true"></div>
 <crowd-nav home="/"></crowd-nav>
 <main>
-<!-- Results page. Prefix: rs (hero rsh, sector tags rst, case chapters rsc, numbers rsn, contact rsx). Styles /results/rs.css, behaviour /results/rs.js -->
+<!-- Results page. Prefix: rs (hero rsh, sector tags rst, projects rsw, numbers rsn, contact rsx). Styles /results/rs.css, behaviour /results/rs.js -->
 
 <!-- 1 · HERO: title, then a collage that opens up into the first case -->
 <section class="rsh" aria-labelledby="rsh-h">
@@ -43,53 +43,108 @@
   <p class="rst-m" aria-live="polite"></p>
 </section>
 
-<!-- 3 · FEATURED CASE STUDIES: pinned horizontal chapters on desktop, stacked on tablet and phone -->
-<section class="rsc" id="work" aria-label="Featured case studies">
-  <div class="rsc-track">
-    <article class="rsc-p" data-sec="destinations" aria-labelledby="rsc-h0">
-      <div class="rsc-v">
-        <figure class="rsc-m"><img src="/a/case-costa-app.jpg" alt="Costa Coffee app campaign in the UAE" width="1800" height="964" loading="lazy" decoding="async"></figure>
-        <figure class="rsc-s"><img src="/a/case-costa-muffin.jpg" alt="Costa Coffee social content" width="1562" height="900" loading="lazy" decoding="async"></figure>
-      </div>
-      <div class="rsc-c">
-        <span class="rsc-k">01 / 03 · UAE</span>
-        <span class="rsc-n" data-n="151">151%</span>
-        <p class="rsc-r">more app downloads than forecast</p>
-        <h3 id="rsc-h0" class="rsc-h d">Costa Coffee</h3>
-        <p class="rsc-d">An app launch built for UAE coffee drinkers, at a 36% lower cost per download.</p>
-        <a class="pill cta" href="/results/costa-coffee/">See the case <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 12L12 4M5.5 4H12V10.5"/></svg></a>
-      </div>
-    </article>
-    <article class="rsc-p" data-sec="destinations" aria-labelledby="rsc-h1">
-      <div class="rsc-v">
-        <figure class="rsc-m"><img src="/a/case-premier-2.jpg" alt="Premier Inn hotel campaign" width="1800" height="1015" loading="lazy" decoding="async"></figure>
-        <figure class="rsc-s"><img src="/a/case-premier.jpg" alt="Premier Inn guest content" width="1345" height="1800" loading="lazy" decoding="async"></figure>
-      </div>
-      <div class="rsc-c">
-        <span class="rsc-k">02 / 03 · Hospitality</span>
-        <span class="rsc-n" data-n="68">68%</span>
-        <p class="rsc-r">more direct bookings</p>
-        <h3 id="rsc-h1" class="rsc-h d">Premier Inn</h3>
-        <p class="rsc-d">Guests booking direct instead of through travel sites, at a 27% lower cost per booking.</p>
-        <a class="pill cta" href="/results/premier-inn/">See the case <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 12L12 4M5.5 4H12V10.5"/></svg></a>
+<!-- 3 · PROJECTS: split screen. Desktop: pinned; scrolling moves the gallery (right) and slides the active project in (left). Tablet/phone: vertical list. -->
+<section class="rsw" id="work" aria-label="Projects">
+  <div class="rsw-l">
+    <article class="rsw-p" data-sec="destinations" data-i="0" aria-labelledby="rsw-h0">
+      <div class="rsw-v"><figure class="rsw-m"><img src="/a/case-costa-app.jpg" alt="Costa Coffee app campaign in the UAE" width="1800" height="964" style="object-position:66% 50%" loading="lazy" decoding="async"></figure><figure class="rsw-m rsw-m2"><img src="/a/case-costa-muffin.jpg" alt="Costa Coffee social content" width="1562" height="900" style="object-position:60% 50%" loading="lazy" decoding="async"></figure></div>
+      <div class="rsw-c">
+        <div class="rsw-a">
+          <span class="rsw-k">01 / 06 · UAE</span>
+          <h3 id="rsw-h0" class="rsw-h d"><img class="rsw-lg" src="/a/cl/cl-7.svg" alt="" width="100" height="26"><span>Costa Coffee</span></h3>
+          <p class="rsw-t">An app launch for a diverse UAE</p>
+          <p class="rsw-d">Reached 12 audience segments across the UAE, in their own languages.</p>
+        </div>
+        <div class="rsw-b">
+          <ul class="rsw-s"><li><span class="rsw-n" data-n="151" data-s="%">151%</span><span>more app downloads than forecast</span></li><li><span class="rsw-n" data-n="36" data-s="%">36%</span><span>lower cost per download</span></li></ul>
+          <ul class="rsw-sv" aria-label="Services"><li>Campaigns</li><li>Social Media</li><li>Search</li></ul>
+          <a class="pill cta" href="/results/costa-coffee/">See the case <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 12L12 4M5.5 4H12V10.5"/></svg></a>
+        </div>
       </div>
     </article>
-    <article class="rsc-p" data-sec="industrial" aria-labelledby="rsc-h2">
-      <div class="rsc-v">
-        <figure class="rsc-m"><img src="/a/case-sumsub.jpg" alt="Sumsub campaign in APAC" width="1800" height="1016" loading="lazy" decoding="async"></figure>
-        <figure class="rsc-s"><img src="/a/case-sumsub-2.jpg" alt="Sumsub event content" width="1800" height="1224" loading="lazy" decoding="async"></figure>
+    <article class="rsw-p" data-sec="industrial" data-i="1" aria-labelledby="rsw-h1">
+      <div class="rsw-v"><figure class="rsw-m"><img src="/a/case-sumsub.jpg" alt="Sumsub campaign in APAC" width="1800" height="1016" style="object-position:42% 40%" loading="lazy" decoding="async"></figure><figure class="rsw-m rsw-m2"><img src="/a/case-sumsub-2.jpg" alt="Sumsub event content" width="1800" height="1224" style="object-position:38% 40%" loading="lazy" decoding="async"></figure></div>
+      <div class="rsw-c">
+        <div class="rsw-a">
+          <span class="rsw-k">02 / 06 · APAC</span>
+          <h3 id="rsw-h1" class="rsw-h d"><img class="rsw-lg" src="/a/sumsub-mark.svg" alt="" width="100" height="26"><span>Sumsub</span></h3>
+          <p class="rsw-t">Demand generation across Asia-Pacific</p>
+          <p class="rsw-d">A regional programme that turned compliance teams into buyers.</p>
+        </div>
+        <div class="rsw-b">
+          <ul class="rsw-s"><li><span class="rsw-n" data-n="250" data-s="%">250%</span><span>growth in APAC revenue</span></li><li><span class="rsw-n" data-n="4.2" data-s="x">4.2x</span><span>return on ad spend</span></li></ul>
+          <ul class="rsw-sv" aria-label="Services"><li>Campaigns</li><li>Lead Generation</li></ul>
+          <a class="pill cta" href="/results/sumsub/">See the case <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 12L12 4M5.5 4H12V10.5"/></svg></a>
+        </div>
       </div>
-      <div class="rsc-c">
-        <span class="rsc-k">03 / 03 · APAC</span>
-        <span class="rsc-n" data-n="250">250%</span>
-        <p class="rsc-r">growth in APAC revenue</p>
-        <h3 id="rsc-h2" class="rsc-h d">Sumsub</h3>
-        <p class="rsc-d">Demand generation across Asia-Pacific markets, with a 4.2x return on ad spend.</p>
-        <a class="pill cta" href="/results/sumsub/">See the case <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 12L12 4M5.5 4H12V10.5"/></svg></a>
+    </article>
+    <article class="rsw-p" data-sec="destinations" data-i="2" aria-labelledby="rsw-h2">
+      <div class="rsw-v"><figure class="rsw-m"><img src="/a/case-premier-2.jpg" alt="Premier Inn hotel campaign" width="1800" height="1015" style="object-position:42% 40%" loading="lazy" decoding="async"></figure><figure class="rsw-m rsw-m2"><img src="/a/case-premier.jpg" alt="Premier Inn guest content" width="1345" height="1800" style="object-position:50% 38%" loading="lazy" decoding="async"></figure></div>
+      <div class="rsw-c">
+        <div class="rsw-a">
+          <span class="rsw-k">03 / 06 · Hospitality</span>
+          <h3 id="rsw-h2" class="rsw-h d"><img class="rsw-lg" src="/a/cl/cl-2.svg" alt="" width="100" height="26"><span>Premier Inn</span></h3>
+          <p class="rsw-t">More guests booking direct</p>
+          <p class="rsw-d">Guests booking with the hotel instead of through travel sites.</p>
+        </div>
+        <div class="rsw-b">
+          <ul class="rsw-s"><li><span class="rsw-n" data-n="68" data-s="%">68%</span><span>more direct bookings</span></li><li><span class="rsw-n" data-n="27" data-s="%">27%</span><span>lower cost per booking</span></li></ul>
+          <ul class="rsw-sv" aria-label="Services"><li>Campaigns</li><li>Social Media</li></ul>
+          <a class="pill cta" href="/results/premier-inn/">See the case <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 12L12 4M5.5 4H12V10.5"/></svg></a>
+        </div>
+      </div>
+    </article>
+    <article class="rsw-p" data-sec="destinations" data-i="3" aria-labelledby="rsw-h3">
+      <div class="rsw-v"><figure class="rsw-m"><img src="/a/wide-si.jpg" alt="Miraggio launch visual" width="1100" height="450" style="object-position:50% 50%" loading="lazy" decoding="async"></figure><figure class="rsw-m rsw-m2"><img src="/a/s7-bw.jpg" alt="Miraggio content" width="480" height="480" style="object-position:50% 50%" loading="lazy" decoding="async"></figure></div>
+      <div class="rsw-c">
+        <div class="rsw-a">
+          <span class="rsw-k">04 / 06 · Resort</span>
+          <h3 id="rsw-h3" class="rsw-h d"><span>Miraggio</span></h3>
+          <p class="rsw-t">A resort launch people watched</p>
+          <p class="rsw-d">Launch-week film and social that filled the first season.</p>
+        </div>
+        <div class="rsw-b">
+          <ul class="rsw-s"><li><span class="rsw-n" data-n="3.1" data-s="M">3.1M</span><span>video views in launch week</span></li><li><span class="rsw-n" data-n="42" data-s="%">42%</span><span>uplift in store visits</span></li></ul>
+          <ul class="rsw-sv" aria-label="Services"><li>Campaigns</li><li>Film</li></ul>
+          <a class="pill cta" href="/results/miraggio/">See the case <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 12L12 4M5.5 4H12V10.5"/></svg></a>
+        </div>
+      </div>
+    </article>
+    <article class="rsw-p" data-sec="destinations" data-i="4" aria-labelledby="rsw-h4">
+      <div class="rsw-v"><figure class="rsw-m"><img src="/a/s6-bw.jpg" alt="Al Forsan visual" width="480" height="480" style="object-position:50% 50%" loading="lazy" decoding="async"></figure><figure class="rsw-m rsw-m2"><img src="/a/s5-bw.jpg" alt="Al Forsan content" width="480" height="480" style="object-position:50% 50%" loading="lazy" decoding="async"></figure></div>
+      <div class="rsw-c">
+        <div class="rsw-a">
+          <span class="rsw-k">05 / 06 · Abu Dhabi</span>
+          <h3 id="rsw-h4" class="rsw-h d"><span>Al Forsan</span></h3>
+          <p class="rsw-t">A new generation at the stables</p>
+          <p class="rsw-d">Content that brought a younger audience to a heritage venue.</p>
+        </div>
+        <div class="rsw-b">
+          <ul class="rsw-s"><li><span class="rsw-n" data-n="9" data-s="M">9M</span><span>reach with a new generation</span></li><li><span class="rsw-n" data-n="54" data-s="%">54%</span><span>growth in engagement</span></li></ul>
+          <ul class="rsw-sv" aria-label="Services"><li>Social Media</li><li>Content</li></ul>
+          <a class="pill cta" href="/results/al-forsan/">See the case <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 12L12 4M5.5 4H12V10.5"/></svg></a>
+        </div>
+      </div>
+    </article>
+    <article class="rsw-p" data-sec="destinations" data-i="5" aria-labelledby="rsw-h5">
+      <div class="rsw-v"><figure class="rsw-m"><img src="/a/s4-bw.jpg" alt="Games of the Future visual" width="480" height="480" style="object-position:50% 50%" loading="lazy" decoding="async"></figure><figure class="rsw-m rsw-m2"><img src="/a/s8-bw.jpg" alt="Games of the Future content" width="480" height="480" style="object-position:50% 50%" loading="lazy" decoding="async"></figure></div>
+      <div class="rsw-c">
+        <div class="rsw-a">
+          <span class="rsw-k">06 / 06 · Global</span>
+          <h3 id="rsw-h5" class="rsw-h d"><img class="rsw-lg" src="/a/cl/cl-11.svg" alt="" width="100" height="26"><span>Games of the Future</span></h3>
+          <p class="rsw-t">A new kind of games, seen worldwide</p>
+          <p class="rsw-d">Global launch campaign for a phygital sports event.</p>
+        </div>
+        <div class="rsw-b">
+          <ul class="rsw-s"><li><span class="rsw-n" data-n="120" data-s="M">120M</span><span>global impressions</span></li><li><span class="rsw-n" data-n="85" data-s="%">85%</span><span>ticket sell-through</span></li></ul>
+          <ul class="rsw-sv" aria-label="Services"><li>Campaigns</li><li>Events &amp; Live Coverage</li></ul>
+          <a class="pill cta" href="/results/games-of-the-future/">See the case <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 12L12 4M5.5 4H12V10.5"/></svg></a>
+        </div>
       </div>
     </article>
   </div>
-  <div class="rsc-bar" aria-hidden="true"><i></i></div>
+  <div class="rsw-r" aria-label="Project gallery"><ol class="rsw-tr"><li><button type="button" class="rsw-g" data-i="0" aria-label="Show Costa Coffee"><img src="/a/case-costa-app.jpg" alt="" style="object-position:66% 50%" loading="lazy" decoding="async"><span>01</span></button></li><li><button type="button" class="rsw-g" data-i="1" aria-label="Show Sumsub"><img src="/a/case-sumsub.jpg" alt="" style="object-position:42% 40%" loading="lazy" decoding="async"><span>02</span></button></li><li><button type="button" class="rsw-g" data-i="2" aria-label="Show Premier Inn"><img src="/a/case-premier-2.jpg" alt="" style="object-position:42% 40%" loading="lazy" decoding="async"><span>03</span></button></li><li><button type="button" class="rsw-g" data-i="3" aria-label="Show Miraggio"><img src="/a/wide-si.jpg" alt="" style="object-position:50% 50%" loading="lazy" decoding="async"><span>04</span></button></li><li><button type="button" class="rsw-g" data-i="4" aria-label="Show Al Forsan"><img src="/a/s6-bw.jpg" alt="" style="object-position:50% 50%" loading="lazy" decoding="async"><span>05</span></button></li><li><button type="button" class="rsw-g" data-i="5" aria-label="Show Games of the Future"><img src="/a/s4-bw.jpg" alt="" style="object-position:50% 50%" loading="lazy" decoding="async"><span>06</span></button></li></ol></div>
+  <div class="rsw-bar" aria-hidden="true"><i></i></div>
 </section>
 
 <!-- 4 · NUMBERS: clients, markets, campaigns (PLACEHOLDER figures until confirmed) -->
