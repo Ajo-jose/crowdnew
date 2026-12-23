@@ -6,7 +6,6 @@
 
 /* HERO: title, then the collage stage (pinned on desktop while it opens) */
 .rsh{position:relative;padding:clamp(110px,16vh,170px) 0 0}
-.rsh-g{position:absolute;left:0;right:0;top:0;height:clamp(420px,62vh,640px);z-index:0;pointer-events:none}
 .rsh-t{position:relative;z-index:1}
 .rsh-c{z-index:1}
 .rsh-t{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(24px,4vw,72px);align-items:end;padding:0 var(--m)}
