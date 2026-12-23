@@ -9,7 +9,7 @@
 <div class="grain" aria-hidden="true"></div>
 <crowd-nav home="/"></crowd-nav>
 <main>
-<!-- Results page. Prefix: rs (hero rsh, sector tags rst, projects rsw, numbers rsn, contact rsx). Styles /results/rs.css, behaviour /results/rs.js -->
+<!-- Results page. Prefix: rs (hero rsh, sectors + projects rsw, numbers rsn, contact rsx). Styles /results/rs.css, behaviour /results/rs.js -->
 
 <!-- 1 · HERO: title, then a collage that opens up into the first case -->
 <section class="rsh" aria-labelledby="rsh-h">
@@ -30,22 +30,18 @@
   </div>
 </section>
 
-<!-- 2 · SECTOR TAGS: highlight the matching cases (nothing is hidden) -->
-<section class="rst" aria-labelledby="rst-h">
-  <h2 id="rst-h" class="rst-h">Filter by sector</h2>
-  <ul class="rst-l">
-    <li><button type="button" class="pill on" data-sec="all" aria-pressed="true">All work</button></li>
-    <li><button type="button" class="pill" data-sec="destinations" aria-pressed="false">Destinations, Places &amp; Experiences</button></li>
-    <li><button type="button" class="pill" data-sec="energy" aria-pressed="false">Energy, Sustainability &amp; Infrastructure</button></li>
-    <li><button type="button" class="pill" data-sec="industrial" aria-pressed="false">Industrial &amp; B2B Technology</button></li>
-    <li><button type="button" class="pill" data-sec="education" aria-pressed="false">Education, Knowledge &amp; Talent</button></li>
-  </ul>
-  <p class="rst-m" aria-live="polite"></p>
-</section>
-
-<!-- 3 · PROJECTS: split screen. Desktop: pinned; scrolling moves the gallery (right) and slides the active project in (left). Tablet/phone: vertical list. -->
+<!-- 2+3 · SECTORS + PROJECTS: sector links stay visible at the top; desktop pins and scrolls the projects sideways. Tablet/phone: vertical list. -->
 <section class="rsw" id="work" aria-label="Projects">
-  <div class="rsw-l">
+  <nav class="rsw-f" aria-label="Sectors">
+    <h2 class="rsw-fl">Sectors</h2>
+    <ul>
+      <li><a class="pill" href="/sectors/destinations/">Destinations, Places &amp; Experiences <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 12L12 4M5.5 4H12V10.5"/></svg></a></li>
+      <li><a class="pill" href="/sectors/energy/">Energy, Sustainability &amp; Infrastructure <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 12L12 4M5.5 4H12V10.5"/></svg></a></li>
+      <li><a class="pill" href="/sectors/industrial-b2b/">Industrial &amp; B2B Technology <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 12L12 4M5.5 4H12V10.5"/></svg></a></li>
+      <li><a class="pill" href="/sectors/education/">Education, Knowledge &amp; Talent <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 12L12 4M5.5 4H12V10.5"/></svg></a></li>
+    </ul>
+  </nav>
+  <div class="rsw-l"><div class="rsw-tr">
     <article class="rsw-p" data-sec="destinations" data-i="0" aria-labelledby="rsw-h0">
       <div class="rsw-v"><figure class="rsw-m"><img src="/a/case-costa-app.jpg" alt="Costa Coffee app campaign in the UAE" width="1800" height="964" style="object-position:66% 50%" loading="lazy" decoding="async"></figure><figure class="rsw-m rsw-m2"><img src="/a/case-costa-muffin.jpg" alt="Costa Coffee social content" width="1562" height="900" style="object-position:60% 50%" loading="lazy" decoding="async"></figure></div>
       <div class="rsw-c">
@@ -142,8 +138,7 @@
         </div>
       </div>
     </article>
-  </div>
-  <div class="rsw-r" aria-label="Project gallery"><ol class="rsw-tr"><li><button type="button" class="rsw-g" data-i="0" aria-label="Show Costa Coffee"><img src="/a/case-costa-app.jpg" alt="" style="object-position:66% 50%" loading="lazy" decoding="async"><span>01</span></button></li><li><button type="button" class="rsw-g" data-i="1" aria-label="Show Sumsub"><img src="/a/case-sumsub.jpg" alt="" style="object-position:42% 40%" loading="lazy" decoding="async"><span>02</span></button></li><li><button type="button" class="rsw-g" data-i="2" aria-label="Show Premier Inn"><img src="/a/case-premier-2.jpg" alt="" style="object-position:42% 40%" loading="lazy" decoding="async"><span>03</span></button></li><li><button type="button" class="rsw-g" data-i="3" aria-label="Show Miraggio"><img src="/a/wide-si.jpg" alt="" style="object-position:50% 50%" loading="lazy" decoding="async"><span>04</span></button></li><li><button type="button" class="rsw-g" data-i="4" aria-label="Show Al Forsan"><img src="/a/s6-bw.jpg" alt="" style="object-position:50% 50%" loading="lazy" decoding="async"><span>05</span></button></li><li><button type="button" class="rsw-g" data-i="5" aria-label="Show Games of the Future"><img src="/a/s4-bw.jpg" alt="" style="object-position:50% 50%" loading="lazy" decoding="async"><span>06</span></button></li></ol></div>
+  </div></div>
   <div class="rsw-bar" aria-hidden="true"><i></i></div>
 </section>
 

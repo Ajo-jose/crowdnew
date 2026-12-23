@@ -1,5 +1,5 @@
-/* Results page. Prefix: rs (hero rsh, sector tags rst, projects rsw, numbers rsn, contact rsx). Orange only.
-   Motion ideas (3): the hero collage opens into the first case, pinned split-screen projects, count-ups with the ASCII object.
+/* Results page. Prefix: rs (hero rsh, sectors + projects rsw, numbers rsn, contact rsx). Orange only.
+   Motion ideas (3): the hero collage opens into the first case, projects travelling sideways under a pinned sector bar, count-ups with the ASCII object.
    Titles rise and body text scrambles through the global /components/reveal.js. */
 .rs-o{font-style:normal;color:var(--or)}
 .rsw .pill svg,.rsx .pill svg{width:14px;height:14px;flex:none}
@@ -24,20 +24,19 @@
 .rsh-i6{--x:61%;--y:13%;--w:13%;--a:8/5}
 .rsh-i7{--x:94%;--y:58%;--w:7%;--a:1/1}
 
-/* SECTOR TAGS */
-.rst{padding:clamp(56px,10vh,110px) var(--m) clamp(24px,5vh,48px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(16px,4vw,64px);align-items:start}
-.rst-h{margin:12px 0 0;font-size:var(--t-body);font-weight:400;color:#9aa0a5;white-space:nowrap}
-.rst-l{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
-.rst-l .pill{background:none;color:#fff;cursor:pointer;font-family:inherit;transition:color .25s,background-color .25s,border-color .25s}
-.rst-l .pill:hover,.rst-l .pill.on{background:var(--or);border-color:var(--or);color:var(--ink)}
-.rst-l .pill:focus-visible{outline:2px solid var(--or);outline-offset:3px}
-.rst-m{grid-column:2;margin:0;font-size:var(--t-small);color:#9aa0a5;min-height:1.4em}
-
-/* PROJECTS: split screen. .is-pin (desktop, motion allowed) = pinned stage; otherwise a plain vertical list */
+/* SECTORS + PROJECTS. Sector links sit at the top and stay visible (pinned on desktop, sticky on phone).
+   .is-pin (desktop, motion allowed) = pinned stage with a sideways track; otherwise a vertical list */
 .rsw{position:relative}
+.rsw-f{display:flex;align-items:center;gap:clamp(14px,2vw,28px);padding:clamp(56px,9vh,96px) var(--m) clamp(18px,3vh,28px)}
+.rsw-fl{margin:0;font-size:var(--t-body);font-weight:400;color:#9aa0a5;white-space:nowrap}
+.rsw-f ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.rsw-f .pill{color:#fff;text-decoration:none;white-space:nowrap}
+.rsw-f .pill svg,.rsw .pill svg,.rsx .pill svg{width:14px;height:14px;flex:none}
+.rsw .pill{transition:color .25s,background-color .25s,border-color .25s}
+.rsw .pill:hover,.rsw .pill:focus-visible{background:var(--or);border-color:var(--or);color:var(--ink)}
+.rsw .pill:focus-visible{outline:2px solid var(--or);outline-offset:3px}
 .rsw-l{padding:0 var(--m)}
-.rsw-p{display:grid;gap:clamp(18px,3vh,28px);padding:clamp(32px,6vh,56px) 0;border-top:1px solid var(--line);transition:opacity .5s,filter .5s}
-.rsw-p.dim{opacity:.22;filter:grayscale(1)}
+.rsw-p{display:grid;gap:clamp(18px,3vh,28px);padding:clamp(32px,6vh,56px) 0;border-top:1px solid var(--line)}
 .rsw-v{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
 .rsw-v::-webkit-scrollbar{display:none}
 .rsw-m{flex:none;width:min(86%,1100px);aspect-ratio:16/9;margin:0;overflow:hidden;background:#1a1a1a;scroll-snap-align:start}
@@ -54,29 +53,22 @@
 .rsw-n{font-size:var(--t-num);line-height:.9;letter-spacing:-.05em;color:var(--or);font-variant-numeric:tabular-nums}
 .rsw-sv{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
 .rsw-sv li{border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:4px 12px;font-size:var(--t-cap);color:#d8d8d8}
-.rsw .pill{color:#fff;text-decoration:none;transition:color .25s,background-color .25s,border-color .25s}
-.rsw .pill:hover,.rsw .pill:focus-visible{background:var(--or);border-color:var(--or);color:var(--ink)}
-.rsw .pill:focus-visible{outline:2px solid var(--or);outline-offset:3px}
-.rsw-r,.rsw-bar{display:none}
+.rsw .pill.cta{color:#fff}
+.rsw-bar{display:none}
 
-/* desktop stage */
-.rsw.is-pin{height:100vh;height:100svh;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,.45fr);overflow:hidden}
-.rsw.is-pin .rsw-l{position:relative;overflow:hidden;padding:0}
-.rsw.is-pin .rsw-p{position:absolute;inset:0;padding:clamp(84px,12vh,118px) clamp(20px,3vw,48px) clamp(40px,7vh,72px) var(--m);border:0;grid-template-rows:minmax(0,1fr) auto;gap:clamp(18px,3vh,32px);visibility:hidden}
-.rsw.is-pin .rsw-p.on{visibility:visible}
+/* desktop stage: sector bar on top, projects travel sideways underneath */
+.rsw.is-pin{height:100vh;height:100svh;display:flex;flex-direction:column;overflow:hidden}
+.rsw.is-pin .rsw-f{flex:none;padding-top:clamp(84px,12vh,112px)}
+.rsw.is-pin .rsw-l{flex:1;min-height:0;padding:0}
+.rsw.is-pin .rsw-tr{display:flex;height:100%;width:max-content;padding:0 var(--m);gap:clamp(24px,3vw,56px);will-change:transform}
+.rsw.is-pin .rsw-p{width:min(64vw,calc((100vh - 220px) * 1.25));height:100%;border:0;padding:0 0 clamp(44px,7vh,72px);grid-template-rows:minmax(0,1fr) auto;gap:clamp(16px,2.6vh,28px);opacity:.35;transition:opacity .6s}
+.rsw.is-pin .rsw-p.on{opacity:1}
 .rsw.is-pin .rsw-v{position:relative;overflow:hidden;display:block}
 .rsw.is-pin .rsw-m{position:absolute;inset:0;width:auto;aspect-ratio:auto}
-.rsw.is-pin .rsw-m2{inset:auto 0 0 auto;width:26%;height:44%;box-shadow:0 0 0 clamp(6px,.6vw,10px) var(--ink);z-index:1}
-.rsw.is-pin .rsw-r{display:block;position:relative;overflow:hidden;border-left:1px solid var(--line)}
-.rsw-tr{list-style:none;margin:0;padding:0 clamp(16px,2vw,36px);display:flex;flex-direction:column;gap:clamp(14px,2.6vh,26px);will-change:transform}
-.rsw-g{all:unset;box-sizing:border-box;position:relative;display:block;width:100%;aspect-ratio:4/3;overflow:hidden;cursor:pointer;background:#1a1a1a;transform:scale(.8);opacity:.35;filter:grayscale(1);transition:transform .6s cubic-bezier(.2,.7,.2,1),opacity .6s,filter .6s}
-.rsw-g img{width:100%;height:100%;object-fit:cover;display:block}
-.rsw-g span{position:absolute;left:10px;top:8px;font-size:var(--t-cap);color:#fff;mix-blend-mode:difference}
-.rsw-g:hover{opacity:.7}
-.rsw-g.on{transform:none;opacity:1;filter:none;outline:1px solid var(--or);outline-offset:4px}
-.rsw-g.dim{opacity:.12}
-.rsw-g:focus-visible{outline:2px solid var(--or);outline-offset:4px}
-.rsw.is-pin .rsw-bar{display:block;position:absolute;left:var(--m);width:calc(60% - var(--m));bottom:clamp(16px,3vh,28px);height:2px;background:var(--line)}
+.rsw.is-pin .rsw-m2{inset:auto 0 0 auto;width:28%;height:46%;box-shadow:0 0 0 clamp(6px,.6vw,10px) var(--ink);z-index:1}
+.rsw.is-pin .rsw-t{font-size:var(--t-body-l)}
+.rsw.is-pin .rsw-n{font-size:clamp(40px,min(4.4vw,7vh),76px)}
+.rsw.is-pin .rsw-bar{display:block;position:absolute;left:var(--m);right:var(--m);bottom:clamp(16px,3vh,28px);height:2px;background:var(--line)}
 .rsw-bar i{position:absolute;inset:0;background:var(--or);transform-origin:0 50%;transform:scaleX(0)}
 
 /* NUMBERS: intro left, ruled rows right (number | label) */
@@ -103,10 +95,11 @@
   .rsh-c{height:auto;aspect-ratio:4/5;max-height:80vh}
   .rsh-i0{--w:64%}.rsh-i1{--x:13%;--y:20%;--w:22%}.rsh-i2{--x:22%;--y:84%;--w:20%}.rsh-i3{--x:88%;--y:22%;--w:20%}.rsh-i4{--x:78%;--y:82%;--w:34%}
   .rsh-i5,.rsh-i6,.rsh-i7{display:none}
-  .rst{grid-template-columns:1fr;gap:14px}.rst-h{margin:0}.rst-m{grid-column:1}
-  .rst-l{flex-wrap:nowrap;overflow-x:auto;margin:0 calc(var(--m)*-1);padding:0 var(--m) 4px;scrollbar-width:none;scroll-snap-type:x proximity}
-  .rst-l::-webkit-scrollbar{display:none}.rst-l li{flex:none;scroll-snap-align:start}.rst-l .pill{white-space:nowrap}
 }
 @media(max-width:900px){.rsn{grid-template-columns:1fr}}
+@media(max-width:1100px){
+  .rsw-f{position:sticky;top:0;z-index:5;background:var(--ink);flex-direction:column;align-items:flex-start;gap:10px;padding-top:clamp(40px,7vh,64px);padding-bottom:14px}
+  .rsw-f ul{flex-wrap:nowrap;overflow-x:auto;max-width:100%;margin:0 calc(var(--m)*-1);padding:0 var(--m) 2px;scrollbar-width:none}
+  .rsw-f ul::-webkit-scrollbar{display:none}.rsw-f li{flex:none}}
 @media(max-width:640px){.rsn-i{grid-template-columns:1fr;gap:6px}.rsn-t{grid-column:1;grid-row:2;margin:0}.rsw-c{grid-template-columns:1fr}.rsw-m{aspect-ratio:4/3}}
-@media(prefers-reduced-motion:reduce){.rsw-p,.rsw-g{transition:none}}
+@media(prefers-reduced-motion:reduce){.rsw-p{transition:none}}
