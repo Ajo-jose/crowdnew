@@ -29,7 +29,7 @@ grid.innerHTML=OF.map((o,i)=>{const tel=o.p?o.p.replace(/[^+\d]/g,''):'',map=o.a
  return `<li class="wwo-c${o.hq?' hq':''}" data-i="${i}">
 <div class="wwo-top"><span>${o.g} · <span class="wwo-tm" data-tz="${o.tz}">${tm(o.tz)}</span></span><span class="wwo-tag">${o.hq?'HQ office':'Sales office'}</span></div>
 <h3 class="wwo-n d"><a class="wwo-lk" href="${url}">${o.n}</a></h3>
-<p class="wwo-who">${o.who?`${o.who}<span>${o.t}</span>`:'&nbsp;<span>&nbsp;</span>'}</p>
+<p class="wwo-who" data-scramble="off">${o.who?`${o.who}<span>${o.t}</span>`:'&nbsp;<span>&nbsp;</span>'}</p>
 <div class="wwo-r">${o.p?`<a href="tel:${tel}">${ico.ph}<span>${o.p}</span></a>`:''}${o.a?`<a href="${map}" target="_blank" rel="noopener">${ico.pin}<span>${o.a}</span></a>`:''}</div>
 <div class="wwo-ft" aria-hidden="true"><span>View office</span><span class="wwo-ar">${ARW}</span></div></li>`}).join('');
 setInterval(()=>$$('.wwo-tm').forEach(e=>e.textContent=tm(e.dataset.tz)),30000);
