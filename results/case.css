@@ -1,0 +1,42 @@
+/* Case study template. Prefix: cs (hero csh, approach heading csa, contact csx). Orange only.
+   Approach: shared split-show component (/components/split-show.css).
+   Motion ideas (3): hero result count-up + photo opening on scroll, split-screen approach steps, PatternWaves contact. */
+.cs-o{font-style:normal;color:var(--or)}
+
+/* HERO: client + result */
+.csh{padding:clamp(120px,18vh,190px) 0 0}
+.csh-b{display:inline-block;margin:0 var(--m) clamp(20px,3.6vh,36px);font-size:var(--t-small);color:#9aa0a5;text-decoration:none;transition:color .25s}
+.csh-b:hover,.csh-b:focus-visible{color:var(--or)}
+.csh-b:focus-visible{outline:2px solid var(--or);outline-offset:3px}
+.csh-g{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(24px,4vw,72px);align-items:end;padding:0 var(--m)}
+.csh-lg{display:block;height:clamp(22px,2.2vw,34px);width:auto;margin-bottom:clamp(16px,3vh,28px)}
+.csh-h{margin:0;font-size:var(--t-hero);line-height:.9}
+.csh-p{margin:clamp(18px,3.2vh,32px) 0 0;max-width:40ch;font-size:var(--t-body-l);line-height:1.4;color:#d8d8d8}
+.csh-n{display:block;font-size:var(--t-mega);line-height:.82;letter-spacing:-.06em;color:var(--or);font-variant-numeric:tabular-nums}
+.csh-rl{margin:12px 0 0;font-size:var(--t-lead);line-height:1.15;color:#fff;max-width:16ch}
+.csh-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,48px);margin:clamp(40px,7vh,72px) var(--m) 0;padding:clamp(16px,2.6vh,24px) 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.csh-meta dt{font-size:var(--t-small);color:#9aa0a5;margin-bottom:6px}
+.csh-meta dd{margin:0;font-size:var(--t-body);color:#fff}
+.csh-meta a{color:#fff;text-decoration:underline;text-decoration-color:rgba(255,255,255,.35);text-underline-offset:4px;transition:color .25s,text-decoration-color .25s}
+.csh-meta a:hover,.csh-meta a:focus-visible{color:var(--or);text-decoration-color:var(--or)}
+.csh-m{margin:clamp(40px,7vh,72px) 0 0;height:min(90vh,56.25vw);overflow:hidden;background:#1a1a1a}
+.csh-m img{width:100%;height:100%;object-fit:cover;object-position:66% 50%;display:block}
+
+/* APPROACH heading (the steps themselves are the shared split screen) */
+.csa{padding:clamp(72px,14vh,160px) var(--m) 0}
+.csa-h{margin:0;font-size:var(--t-h2);line-height:.88;letter-spacing:-.05em}
+.csa+.ssw .ssw-l>.ssw-p:first-child{border-top:0}
+
+/* CONTACT: same block as Results and Solutions, PatternWaves behind */
+.csx{position:relative;overflow:hidden;min-height:clamp(420px,70vh,720px);display:flex;flex-direction:column;justify-content:center;padding:clamp(72px,14vh,160px) var(--m)}
+.csx>h2,.csx>.csx-b{position:relative;z-index:1}
+.csx-g{position:absolute;inset:0;overflow:hidden}
+.csx h2{margin:0 0 clamp(20px,3.6vh,36px);font-size:var(--t-h2);line-height:.9;letter-spacing:-.05em;max-width:12ch}
+.csx-b{display:flex;flex-wrap:wrap;gap:10px}
+.csx .pill svg{width:14px;height:14px;flex:none}
+
+@media(max-width:900px){
+  .csh-g{grid-template-columns:1fr;align-items:start}
+  .csh-h{font-size:var(--t-hero-page-m)}
+  .csh-meta{grid-template-columns:1fr;gap:14px}
+  .csh-m{height:auto;aspect-ratio:4/3}}
