@@ -35,7 +35,7 @@
 .ssw.is-pin .ssw-v{position:relative;overflow:hidden;display:block;height:100%}
 .ssw.is-pin .ssw-m{position:absolute;inset:0;width:auto;aspect-ratio:auto}
 .ssw.is-pin .ssw-m2{display:none}
-.ssw.is-pin .ssw-c{height:100%;min-height:0;grid-template-columns:1fr;align-content:space-between;gap:clamp(20px,4vh,40px);padding:clamp(24px,4vh,48px) clamp(24px,2.6vw,48px);background:#181818;overflow:hidden}
+.ssw.is-pin .ssw-c{height:100%;min-height:0;grid-template-columns:1fr;align-content:space-between;gap:clamp(20px,4vh,40px);padding:clamp(4px,1vh,12px) 0 0 clamp(20px,2.6vw,48px);overflow:hidden} /* open column, no box */
 .ssw.is-pin .ssw-h{font-size:clamp(28px,min(3vw,5.4vh),54px)}
 .ssw.is-pin .ssw-lg{height:.7em}
 .ssw.is-pin .ssw-n{font-size:clamp(40px,min(4vw,7vh),84px)}
